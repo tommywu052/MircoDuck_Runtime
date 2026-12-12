@@ -56,6 +56,7 @@ python tools/radxa_media/mobile_local.py --duck YOUR_DUCK_IP --duck-port 8097 --
 | `tools/radxa_media/` | 掌上 UI、HTTP/WebSocket gateway、鏡頭、音訊、控制交接 |
 | `tools/duck_web_voice/` | 語音模型介面、DSP、播放與 Azure Realtime 整合 |
 | `tools/duck_autod/`、`tools/duck_navigation/` | 額外自主／導航 adapter 原始碼 |
+| `tools/duck_map_navigation/`、`tools/duck_mapping/native/` | 自主 adapter 所依賴的導航介面、原生 mapping 與 pinned upstream sources |
 | `config/` | 不含個別機器校正值的範例設定與 systemd 範例 |
 | `scripts/` | UI 預覽、發佈完整性檢查、telemetry 記錄器 |
 | `docs/` | 安裝、功能、架構、驗證與來源紀錄 |

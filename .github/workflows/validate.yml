@@ -21,3 +21,7 @@ jobs:
       - run: rustup toolchain install stable --profile minimal && rustup default stable
       - run: cargo check --locked -p robotd -p webd -p robotctl -p padd
         working-directory: controller
+      - run: cargo check --locked
+        working-directory: tools/radxa_media/native_laser
+      - run: cargo check --locked
+        working-directory: tools/duck_autod/native

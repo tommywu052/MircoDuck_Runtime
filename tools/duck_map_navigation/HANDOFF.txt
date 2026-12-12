@@ -1,0 +1,1000 @@
+Duck 1 map navigation — 2026-11-15
+
+Update: map-route-v2 (after real trial 20261115-101202-ea32b6)
+The first trial stopped during turn settling, before forward walking, because
+the runtime applied the entire 15 cm planning envelope again to the actual pose.
+The final native sample showed ~1.4 cm translation. Replay against the matching
+map version reproduces that stop. It was a map clearance gate, not a ToF stop.
+Per user request, the 5 cm planning allowance can now be used during execution:
+runtime collision checks use the existing 10 cm body envelope; goal/route planning
+keeps 15 cm. Starts already in that allowance can exit it along a verified known-
+free lead-in, expanding clearance back to 15 cm within the first 5 cm of travel.
+Cross-track >5 cm and map corrections >8 cm / 0.20 rad now produce recorded
+diagnostics rather than stopping. Native control continues and replans at stops.
+Actual body collision, invalid localization/telemetry, confirmed ToF stops,
+browser ownership and operator Stop remain enforced.
+Failed segment results, exact last checked pose/ToF assessment, warnings and
+start/end map grids are now retained in each route folder.
+
+UI: http://192.168.31.152:8093/
+Mapping recorder: http://192.168.31.152:8095/
+RGB/ToF: http://192.168.31.152:19543/rgbd
+
+Operator workflow
+1. Keep Duck standing with the joystick centred; open/reload the navigation UI.
+2. Check the blue position/heading against the actual room. Optionally mark the
+   current position as the test origin. This does not reset map localization.
+3. Select a nearby known-free goal by clicking the map or entering map X/Y metres.
+   Preview checks the entire swept disc, including unknown cells and map edges.
+4. Press Start explicitly. The robot turns and walks using the deployed native
+   controller. Each leg is at most 30 cm; it settles, reads map feedback and
+   plans the next leg. The operator does not need to press Start at each stop.
+5. Stop remains available. Closing/losing the controlling page stops the route.
+   Do not move the robot by hand while the route is active.
+6. Arrival means <= 8 cm estimated map error; measure actual end position to
+   validate physical accuracy. No physical autonomous walking was performed
+   during development/deployment of this feature.
+
+Implementation
+- map_navigation.py: independent map pose, occupancy grid and ToF readers; route
+  supervisor; HTTP APIs. MapFeed aligns mapd monotonic reception timestamps with
+  robot telemetry reception history (robot.state.t has a different epoch).
+- planner.py: known-space A*, conservative centre candidates, swept-disc checks
+  against actual cell rectangles, line-of-sight simplification. Exact actual
+  start/end coordinates are retained; no snapping robot pose to a cell centre.
+- leg_navigation.py: preserved deployed turn-pulse-r7.1 and outlier-confirm-r5
+  manager, with one optional command filter hook. Actual commands and native
+  controller proposals are separately recorded. Native duck-nav-core unchanged.
+- navigation_tof.py: independent read-only tof.stream subscription. Reuses the
+  deployed forward_assist.py, ground_filter.py and tof_kinematics.py from
+  /opt/robot/voice/current/tools/radxa_media (fallback /home/radxa/radxa-media),
+  /var/lib/radxa-voice/body-mask.json and
+  /etc/robot/duck1-tof-floor-profile.json. It evaluates current measured velocity,
+  head joints and gravity on each new depth frame; it does not rely on the voice
+  status's cached last gamepad assessment. No changes to the voice service.
+- navigation.html: real map, robot heading, test-origin marker, goal, safe-centre
+  overlay, route preview, explicit Start and Stop, browser heartbeat.
+- demo-map.json: historical 53-node actual grid, used only for offline tests/demo.
+  Production always obtains its map from mapd.
+
+Control semantics and limits
+- This is stop-based map matching plus leg-odometry propagation, not OpenVINS/VIO.
+  Mapd cannot guarantee every stop produces an accepted match. No physical
+  accuracy or global relocalization guarantee follows from the software tests.
+- Per-leg transform remains fixed. Map corrections affect the next leg; a
+  >8 cm translation or >0.20 rad yaw correction is logged for later review.
+- Planner disc radius is an initial 15 cm envelope: assumed 10 cm body radius
+  plus 5 cm tracking allowance. It is not a measured swept-foot calibration.
+- Tracking offset over 5 cm is logged, not a forced stop. Invalid localization,
+  stale telemetry, blocked body path, ToF blocked/unknown, or browser heartbeat
+  loss stops; no automatic retry.
+- ToF warning caps forward command at 0.18 or 0.08 using the existing filter's
+  warning/confirmation rules. Confirmed near obstacle stops the route.
+- Native telemetry freshness/watchdog/ownership checks stay in force. No new
+  board-temperature threshold. The robot's native protections stay in force.
+- The existing core's 8 cm minimum individual target means very short corners
+  may be rejected. Initial tests should use open-space nearby goals.
+- The map service remains in its existing SLAM mode; opening the UI acquires a
+  named ToF ranging lease, so upstream may add nodes/refine the map at stops.
+  It is not a frozen localization-only map. Closing all UI clients expires the
+  navigation lease (other services' leases remain independent).
+- A marked test origin is relative display metadata, not a way to relocate a
+  lost robot or restore localization after carrying/rebooting it.
+
+Deployment and recovery
+python tools/duck_map_navigation/deploy.py --apply
+Credentials via RADXA_PASSWORD or interactive prompt, never stored by script.
+The installer checks no active navigation/joystick action, backs up map and unit,
+creates a versioned /opt/duck-navigation-ui/releases/map-route-<timestamp>, and
+updates only /etc/systemd/system/duck-navigation-ui.service.d/95-map-navigation.conf.
+Original ExecStartPre/Post cleanup and control-owner.json recovery are retained.
+The original /opt/duck-navigation-ui/nav_web.py and duck-nav-core are untouched.
+On health failure it restores the previous override and restarts the old UI.
+For manual rollback, restore the previous override from the recorded deployment
+stage or remove this specific override to use the original service, then reload
+systemd and restart duck-navigation-ui only when no route is active.
+
+Logs
+/var/lib/duck-navigation-ui/runs/map-routes/<run>/request.json
+/var/lib/duck-navigation-ui/runs/map-routes/<run>/result.json
+/var/lib/duck-navigation-ui/runs/map-routes/<run>/map-trace.jsonl
+/var/lib/duck-navigation-ui/runs/segments/<run>/{commands,trace}.jsonl
+Local deployment reports: output/duck_map_navigation_deployments/
+Local tests/static evidence: output/duck_map_navigation_audit_20261115/
+Browser screenshots: output/playwright/duck-map-navigation/
+
+Tests
+Python unit tests: python -m unittest discover -s tools/duck_map_navigation -v
+For full native control integration, use Linux and set NAV_CORE to the built
+duck-nav-core executable. The 8 route tests use an in-memory kinematic plant;
+they do not constitute MuJoCo or physical navigation accuracy validation.
+Core source used for Linux test build remains at:
+output/duck_slam_takeover_20261114/snapshot/navigation-r7/
+WSL build: /home/tommywu/duck-map-nav-20261115/target/release/duck-nav-core
+WSL test working copy: /home/tommywu/duck-map-navigation/
+
+2026-11-15 map-route-v3: intermittent upper-right structural return
+- Run 20261115-101818-fa5cc9 stopped on raw zone 7 (row 1 col 8),
+  28--42 mm, 6/7 frames over 0.384 s; both map clearances passed.
+- Operator reports upper-right three zones can see the robot structure.
+  Confirmed rows 1, 2, 3 of column 8: raw zones 7, 15, 23.
+- Navigation excludes valid <=60 mm returns ONLY in configured body zones.
+  This is a provisional range bound, not calibrated body geometry; a genuine
+  obstacle in the same zone/range cannot be distinguished and is a blind area.
+  >60 mm returns and other zones retain the existing assessment.
+- Raw input remains unchanged; stop result includes latest 16 raw frames;
+  map trace records raw frame plus exclusions. Does not alter mapping or RGBD.
+- UI separates live ToF assessment from historical stop result.
+- Fusion currently has an 80 mm near-field split; near returns are listed
+  separately and not projected into the RGB overlay. Compare frame numbers.
+- Static follow-up: 122 frames, zone 7 at 421--456 mm, no valid <150 mm rays.
+  This does not establish the physical cause of the earlier return.
+
+2026-11-15 map-route-v4: user-confirmed return to first mapped position
+- Native mapd map.set_pose {x,y,yaw} updates the mapper itself; not a UI offset.
+  Requires fresh standing, uncommanded telemetry. Discards pending scans and
+  breaks the pre-carry chain; records an empty fixed pose node, preserving all
+  earlier scan cells and poses. Future odometry starts from the new anchor.
+- /api/map-start reads first saved graph position and retains current estimated
+  map yaw. UI button: 已放回建圖起點，校正位置. It clears previews and sets an anchor.
+  Heading is not independently measured by this operation. Boot/lost heading
+  needs explicit reconstruction/confirmation; do not assume yaw equals zero.
+- Applied first position (0.4426974028,0.2522024462), retained map/IMU yaw about
+  -1.284 rad. Operator first had held policy, then confirmed zero-speed standing.
+- Native deployment: output/duck_manual_origin/deployment.json; backup on robot
+  /var/backups/duck-manual-origin-20261115-103909. Restoring its override.conf to
+  /etc/systemd/system/mapd.service.d/80-mapping-session.conf and restarting mapd
+  rolls back executable selection; backup/map.json is the pre-change map.
+- UI deployment: output/duck_map_navigation_deployments/20261115-183939.
+  Verified pose and marked origin agree within millimetres; ToF clear, no blockers.
+  No walking command sent. Anchor marking itself remains in-memory across UI restarts.
+- Validation: mapper manual-anchor test; 12 mapd tests (1 unrelated ignored);
+  10 Python planner/API tests. Earlier 9 native navigation integration tests
+  were not rerun for this manual reset/UI change; route loop is unchanged.
+
+2026-11-15 map-route-v5: reconnect heartbeat after transient browser request failure
+- Run 20261115-104102-f24a05 stopped on browser_heartbeat_lost after ~30 cm.
+  Both map clearance checks passed; nearest retained ToF was 447 mm, no blockers.
+  User could not recall whether the browser was backgrounded. Exact network or
+  scheduling cause is unproven; do not describe it as a confirmed Wi-Fi fault.
+- Fixed client: one failed request no longer drops ownership/ceases heartbeats;
+  bounded 650 ms request timeout and single-flight retries. Never adopts another
+  route, never starts a new route, and server still stops after 1 s without heartbeat.
+  Background suspension can still stop the robot; keep page foreground for testing.
+- Reference origin persists across navigation UI restarts; this is reference-only,
+  not localization restoration. Map/epoch validation still applies.
+- JS regression check: output/duck_manual_origin/heartbeat-test.js (passed).
+  10 Python tests passed, 9 unchanged native integration tests skipped this round.
+- Deployment: output/duck_map_navigation_deployments/20261115-184456.
+- User has carried robot back again. Apply known first position only after standing;
+  at the initial attempt robot was held, so /api/map-start correctly made no change.
+
+2026-11-15 v6 deployed / v7 UI readiness prepared
+- Run 20261115-104701-ad178c reached estimated (0.414374,-0.349867)
+  for goal (0.39,-0.35), error 2.44 cm; ToF stopped final settling.
+  Raw zone 0 (row 1 col 1) was 118 mm, 6/7 confirmations over 0.321 s.
+  Both map clearance checks passed. Not a browser heartbeat stop.
+- v6 separates estimated within-goal-range from normal completion, retaining
+  the actual stop reason; loads previous result after service restart.
+  Deployed output/duck_map_navigation_deployments/20261115-184927.
+- Current inability to Start: robot reports manual motion. Read-only voice
+  status confirmed neutral=false, gamepad requested vx=-0.3, policy=walk.
+  Current ToF not blocked. Do not infer that user is touching the stick;
+  if they say centered, diagnose gamepad/raw inputs before loosening gates.
+- v7 adds explicit live readiness below Start (even with a valid preview),
+  keeps point selection available while manual control is active, and prevents
+  newly loaded historical results from deleting the next selected preview.
+  Actual movement / heartbeat / ToF / planner gates unchanged.
+- Validation: node tools/duck_map_navigation/test_navigation_ui.cjs passes.
+  Pending v7 deployment until manual command is released; no walking sent.
+
+- v7 DEPLOYED after user confirmed stick released: output/duck_map_navigation_deployments/20261115-185250. Live status: {"revision": "map-route-v7", "active": null, "can_start": true, "blockers": []}. Readiness UI verified served; no walking commands sent.
+
+2026-11-15 map-route-v8 direction-aware ToF and intermediate-waypoint handoff
+- Evidence: run 20261115-105557-5f8a22 planned a straight 0.585 m route.
+  First 30 cm leg overshot and realigned back toward its intermediate point,
+  producing many turn pulses before continuing to the final goal. Reported
+  final estimated error 2.34 cm is not independent hardware position validation.
+- Following run 20261115-105729-acec57 targeted (0.77,-0.02) behind its heading.
+  It issued only zero-translation +yaw pulses before ToF stopped it. Reported
+  position nevertheless drifted ~8.7 cm; yaw response did not converge yet.
+  Do not equate zero translation request with no physical translation. No
+  turn sign inversion or policy change was made from this evidence alone.
+- v8 uses the first path segment, not final goal bearing, to determine whether
+  a blocked-front route can start by turning. Requires >0.25 rad turn and full
+  planning footprint clearance. Front-only near ToF permits pure rotation;
+  any translation remains blocked until the actual sensor assessment clears.
+  Stale/unknown depth, head alignment and map body checks remain active.
+- Intermediate waypoints hand off after walking within 8 cm, with stop + 2 s
+  settling and fresh replanning; never chase a passed 30 cm intermediate point.
+  Existing faults cannot be overwritten with waypoint success. Final goal
+  still uses original controller and <=8 cm map arrival check.
+- Local tests: 12 Python unit/API tests, UI regression passed. Native demo
+  integration runs on separate temporary directory, no robot socket access.
+
+- Deployment intentionally pending: operator confirmed Duck is powered off for
+  charging. Live remains v7. Do not claim v8 is on the board. Deploy via
+  deploy.py --apply after it is online and idle; no walking during deployment.
+- First board demo batch passed reverse-target turn, waypoint handoff and
+  browser loss. Its old future-obstacle test expected a stop, but the new
+  handoff legitimately replanned around that future obstacle. Test now inserts
+  an obstacle inside the current body footprint to deterministically verify
+  an immediate stop; this updated case passes on local WSL native controller.
+- Logs and diagnosis: output/duck_manual_origin/recent-turns.txt,
+  direction-20261115-185952.json; no structural-mask changes in v8.
+
+- Final WSL validation: all 23 Python/native-controller tests PASS (83.259 s), no skips; UI regression and Python compilation PASS. Report: output/duck_manual_origin/v8-validation.json. Physical validation and v8 deployment still pending charging.
+
+2026-11-15 23:09 Asia/Taipei: v8 DEPLOYED and reboot origin calibrated
+- User powered up and explicitly confirmed BOTH original mapping position and
+  original mapping orientation. Boot state was lost, so did not reuse preboot yaw.
+- Deployment: output/duck_map_navigation_deployments/20261115-230900/deployment.json.
+- Applied first saved map node pose: x=0.4426974028, y=0.2522024462,
+  yaw=-0.7079423689 rad via /api/map-start with explicit yaw. API anchor's legacy
+  heading label says existing_estimate; this audit records actual source as
+  user-confirmed original heading from first map node, not scan relocalization.
+- Five read-only follow-ups: origin stable, ToF clear nearest 736 mm, blockers
+  empty, can_start=true, active=null. No walking commands sent.
+- Evidence: output/duck_manual_origin/v8-boot-before.json and
+  output/duck_manual_origin/v8-boot-origin-applied.json.
+- Physical validation of v8 turning / waypoint handoff remains pending user run.
+
+2026-11-15: User corrected original heading with a red arrow pointing map-down toward wall. Previous first-node yaw -40.56 degrees was not correct for current placement. At confirmed unchanged origin, applied explicit approximate yaw -90 degrees via /api/map-start; no motors moved. Do not treat this as measured extrinsic calibration. Evidence: output/duck_manual_origin/v8-wall-heading-correction.json. Use latest manual heading, not first-node yaw, for this physical wall-facing placement.
+
+2026-11-15 23:20 Asia/Taipei: map-route-v9 web recovery DEPLOYED
+- Run 20261115-151407-f9fedd: first leg ended intermediate_waypoint_reached,
+  then browser_heartbeat_lost during settling, remaining estimate 0.477 m.
+  ToF warning nearest 574 mm, no blockers; map/body clearance passed.
+- User reports web unresponsive while gamepad worked; unsure of tab visibility.
+  Real remote requests timed out, SSH/ICMP briefly unavailable; later recovered.
+  At a recovered snapshot: board localhost API 20 ms, remote API 266 ms.
+  These observations do not prove exact network/browser cause at stop time.
+- Confirmed client defect: unbounded GET/body read held fetching=true indefinitely
+  on a stuck request. GET status/grid now abort at 1500 ms and polling resumes.
+  Heartbeat still 250 ms/650 ms request timeout, server deadline still 1 s;
+  never restarts motion automatically after reconnect.
+- /api/state now returns compact browser payload (no full raw frames/history or
+  leg diagnostic arrays; display track capped at 300 samples with endpoints).
+  Full live status available at /api/diagnostics; full run evidence stays on disk.
+  Same recorded snapshot shrank 64506 -> 16409 bytes (74.6%).
+- New runs record heartbeat count, largest gap, last visibility, recent delays,
+  timeout age. Visibility is reported by browser, not independent ground truth.
+- Validation: 14 unit tests; UI stalled-body timeout/disconnect recovery tests;
+  two native-controller integration tests for lost heartbeat + multileg success.
+  Earlier 11 route cases not all rerun since control policy unchanged.
+- Deployment: output/duck_map_navigation_deployments/20261115-232016.
+  Eight live reads passed, 31-156 ms, no blockers/active route. This is a short
+  check, not proof of reliable Wi-Fi. No walking sent or origin reset.
+  Evidence: output/duck_manual_origin/v9-web-verification.json and
+  ui-connectivity-comparison.json. User must refresh page to load new client.
+
+2026-11-15: map-route-v10 output scheduling correction (validation/deploy pending)
+- Real v9 run 20261115-152144-fd6444, second leg 20261115-152155-905e0d:
+  control_output_stale at 122.025 ms versus 120 ms; telemetry age 22.112 ms.
+  Slowest command ACK 72.240 ms, core roundtrip 48.195 ms, core source gap
+  40.499 ms; no telemetry fault. Browser visible, max heartbeat gap 778 ms.
+  User confirms gamepad works. This implicates the navigation pipeline, not
+  failed motors or a browser lease loss. Precise scheduling cause unproven.
+- Publisher now selects latest output after acquiring command lock, checks
+  freshness immediately before send, and checks current ToF again at dispatch.
+- Any output over 120 ms is discarded and robot.stop acknowledged. While the
+  SAME active route/lease remains valid, a new fresh output can recover within
+  300 ms; persistent failure ends control_output_stale. This is not reconnect
+  auto-start, and never sends stale movement. Telemetry/health/manual/ToF/map
+  checks remain active. Native core gap/watchdog unchanged and can still abort.
+- Also detects expiration of an already-sent output if no new one is produced.
+  commands.jsonl logs hold events and source age at send; result timing records
+  holds/recovery, producer stage and stage age to diagnose future delays.
+- Dispatch regression tests cover zero/fresh recovery, persistent staleness,
+  lock contention, health failure during hold and aging of previously sent
+  output. Native integration injects 80 ms move ACK latency.
+- No change to map origin, native controller, physical pose or robot runtime.
+
+- v10 validation complete: all 31 unit/native-controller tests PASS in 90.520 s, no skips; UI regression PASS.
+- v10 DEPLOYED: output/duck_map_navigation_deployments/20261115-232830/deployment.json.
+- Post-deployment four API reads recorded in output/duck_manual_origin/v10-validation.json.
+- No walking commands sent or origin reset. Physical validation pending user Start; refresh navigation page first.
+
+2026-11-15 23:3x Asia/Taipei: v11 supervised coverage-quality logging
+- User reiterated: relax test restrictions and investigate records afterward;
+  do not introduce another coverage-wait gate. Supersedes the proposed transient
+  coverage pause/recovery, which was never deployed.
+- Actual stop 20261115-153248-e299e4: map estimate 12.6755 cm from goal;
+  fresh ToF seq 17820, corridor_valid=24, central counts {2:1,3:5,4:7,5:7},
+  nearest=278 mm, no blocking_cells. Unknown due solely to one central column
+  failing the two-return rule; immediately preceding assessment was warning.
+- CoverageMonitor converts ONLY fresh coverage-unknown with verified head/floor
+  into coverage_limited. It does not fabricate coverage or clear status, does
+  not pause, slow, or cancel the route, and does not expire after a timeout.
+  UI explicitly labels supervised testing/observation unknown; route traces
+  include original level, duration and distinct frame count.
+- Confirmed obstacles, stale/disconnected sensor, invalid pose/head/floor,
+  manual stop, robot health, control freshness and map/body checks unchanged.
+- No change to the shared forward-assist ground model or original handpad path.
+- Saved real stop: output/duck_manual_origin/coverage-stop-20261115-233351.json;
+  compact non-image regression fixture tools/duck_map_navigation/coverage-stop-fixture.json.
+
+- v11 DEPLOYED: output/duck_map_navigation_deployments/20261115-233705/deployment.json.
+- Validation: 23 unit tests and UI PASS; 3 selected native integration tests PASS (continuous coverage shortage completes, persistent actual obstacle stops, browser loss stops). No walking commands sent; origin untouched. Live status: {"revision": "map-route-v11", "active": null, "can_start": true, "blockers": [], "tof_level": "clear", "tests": {"unit_passed": 23, "native_selected_passed": 3, "ui": "PASS"}, "physical_test": "pending", "walking_commands_sent": false}
+
+2026-11-15 repeated physical return diagnostic (user notices repeatable bias):
+- Previous map return (0.87279,0.28021) versus start (0.44271,0.25221): 43.1 cm.
+- Latest pre-reset map return (0.73784,0.35777): about 31.35 cm from start.
+- Raw leg odom start (-0.449755,0.620124), return (-0.631755,0.872779): closure error 31.138 cm.
+- Applying initial map-minus-odom yaw -108.0618 deg predicts map return (0.739316,0.346951), only 1.092 cm from observed. Samples not simultaneous; approximate diagnostic.
+- Strong evidence primary discrepancy already in raw odometry, not just UI anchor offset. Repeatable systematic gait/turn/backward bias remains unisolated; do not call it purely random drift. Fixed rigid map transform alone preserves loop closure.
+- User invoked position reset during read-only investigation (manual-origins audit 1794757116.9449394), retaining yaw -1.49780357. Agent did not reset or command movement.
+- UI position-reset currently preserves estimated heading; no new direction calibration. Evidence output/duck_manual_origin/repeat-origin-analysis.json and repeat-manual-origins.jsonl.
+
+2026-11-15 23:4x: v12 board-owned accepted goals; browser liveness diagnostic only
+- Real run 20261115-153932-6b1ff6 stopped browser_heartbeat_lost, estimated
+  remaining 10.8869 cm. Last browser visibility visible; last received gap
+  max 0.482 s, then no heartbeat for 1.012 s. Native control/telemetry healthy,
+  no output holds or service restarts. User reports ALL web pages temporarily
+  inaccessible while gamepad still works. Do not attribute this to tab switching.
+- At recovery, all four ports 8090/8093/8095/19543 answered remotely in 140-219 ms,
+  locally in 25-52 ms. Subsequent 32 probes had no failures, max 359 ms.
+  Memory available 1455 MB, no swap use. Kernel logs show periodic Wi-Fi scans
+  but no demonstrated coincidence with this stop; exact outage cause unresolved.
+- Per user's repeated instruction to remove test-blocking gates: an accepted
+  goal now executes on board; no browser lease timeout abort. Browser heartbeat
+  still records gap, visibility, stale flag; screen/connection loss does NOT stop
+  an already accepted goal, and does NOT launch a new goal or resume ended ones.
+- Internal board supervisor still feeds native leg watchdog; missing supervisor
+  for >1 s stops with distinct control_supervisor_lost (not browser message).
+  Pose/command freshness, actual obstacle, map checks, manual stop unchanged.
+- UI explicitly says navigation continues during web disconnection and directs
+  user to onsite controller if web stop cannot be delivered. Stop API remains
+  available after refreshing page even without prior browser lease.
+- Evidence: output/duck_manual_origin/interruption-20261115-234103/.
+
+- Found an important pre-existing input ownership issue before finalizing v12:
+  Hardware.acquire pauses padd, so normal gamepad forwarding is unavailable
+  during navigation. Do not claim stick movement overrides active navigation.
+- Added independent read-only Linux evdev listener, opened before padd pause.
+  Xbox Wireless Controller event device (board /dev/input/event5 verified open)
+  face/shoulder/menu/stick-button press triggers gamepad_stop; B is recommended.
+  Axes/release/repeat do not stop. EOF/overflow triggers gamepad_input_lost.
+  Listener never grabs device or issues motion, and closes before padd restore.
+  Missing device aborts autonomous acquisition. Applies to hardware route mode;
+  Demo stays socket/input-free. UI gives explicit B-key stop guidance.
+- Tests: 23 unit tests + UI PASS; four selected native tests for board-owned
+  goal completion with no browser, operator stop with no browser, board
+  supervisor loss, map failure PASS; internal watchdog label retested after
+  clarification. Three POSIX event-stream tests PASS for B press, ignored axes/
+  release, disconnect/overflow. Hardware open/close succeeded read-only.
+- Actual physical B-key interruption of a moving Duck NOT yet exercised.
+- Final v12 post-deployment snapshot: {"revision": "map-route-v12", "execution_mode": "board_owned_goal", "active": null, "can_start": true, "blockers": [], "page_mentions_physical_stop": true, "page_removed_old_disconnect_claim": true, "walking_commands_sent": false}
+
+2026-11-15 23:47 repeated return worsened to 81.4 cm
+- User screenshot showed map (1.20,-0.04), delta (+.76,-.29); user position-reset
+  occurred before read-only capture, audit preserves exact before pose
+  (1.20232041047,-0.04021097564,-1.65340711426) at unix 1794757621.392342.
+- Prior physical origin raw (-.631755,.872779), latest raw (-.594860,1.678061):
+  raw closure 80.613 cm; map closure 81.396 cm. Initial transform predicts
+  (1.195820,-.035280), residual only .816 cm. Non-simultaneous readouts,
+  user-confirmed physical return, no independent motion capture.
+- Last route still 20261115-153932-6b1ff6 (v11 heartbeat stop), not a new v12
+  route. Its maximum per-leg map correction 4.95 mm, yaw correction 2.83 deg.
+  First leg turned through ~161 deg in multiple pulses and recorded ~10.77 cm
+  net translation before walking. Could be physical drift or odom bias; no
+  synchronized measured motion to distinguish. Full manual-return trajectory
+  was not recorded; cannot localize all drift to a particular part of return.
+- Increasing path-dependent errors (43.1,31.3,81.4 cm) cannot be solved by a
+  single UI translation/yaw offset. Navigation feedback is still leg odom +
+  ToF stop matching, not camera/IMU VIO. Loops/relocalizations remain zero.
+- Evidence saved output/duck_manual_origin/large-return-20261115-234712/.
+  Agent did not move robot, reset pose, or modify controller in this turn.
+
+2026-11-15 23:56 completed four-goal validation review; v13 display fix
+- Evidence: output/duck_manual_origin/navigation-review-20261115-235159/
+  includes diagnostics, recent-results, four map traces, service/kernel logs,
+  analysis.json, service-state.txt and post-deployment.json.
+- User physically observed three goals and return. All four routes 154713,
+  154801,154904,154939 arrived. Map estimated goal errors .69,7.49,6.32,3.32 cm;
+  final XY 5.85 cm from initial XY. Not independent physical ground truth.
+- Goals XY only. Return target (.43,.29) differs from anchor (.4427,.2522).
+  Final yaw 115.3 deg vs initial -94.74 deg; no arrival yaw constraint, so
+  this difference does not by itself establish yaw estimation drift.
+- 1781 trace checks all ToF fresh; maximum sampled age 121 ms. All six leg
+  runs have no telemetry fault/output hold. Four services active, no restart
+  during runs. Browser heartbeat max gaps 1.811,1.566,.494,.373 s, visible.
+- Kernel Wi-Fi scan 23:47:17 overlaps first run. Existing heartbeat delays
+  lack timestamps, and no client fetch error archive: cannot prove scan,
+  radio, browser scheduling or server latency as transport root cause.
+- Confirmed UI defect: /api/grid failure entered same catch as /api/state,
+  falsely marking fresh pose/ToF unavailable. v13 separates single-flight
+  asynchronous map-layer refresh; previous map stays with explicit warning,
+  pose/ToF continue polling. State failure now says browser cannot retrieve
+  ToF state, not proven sensor disconnection. UI states XY-only goals.
+- Added wall/monotonic timestamp to heartbeat delayed-event records for
+  future correlation. No motion policy or timeout thresholds changed.
+- UI regression tests cover stalled grid, single flight, retained healthy
+  ToF/status, retry and recovery. Python 41 tests:23 passed,18 platform/native
+  skips; JS passed. No new motor run. Deployed idle v13, release/report
+  output/duck_map_navigation_deployments/20261115-235534/deployment.json.
+
+2026-11-16 00:03 timeout investigation and v14 arrival correction
+- User reported timeout at estimated 13.93 cm. Saved full diagnostics and trace
+  in output/duck_manual_origin/timeout-20261116-000324/; analysis.json gives
+  reproducible measurements. Route 20261115-160056-f62937, goal (.65,-.02).
+- First intermediate leg succeeded. Final leg ran 90.695 s, 50 turn pulses,
+  one walking phase then realignment. No telemetry faults/output holds;
+  all 2043 map-trace ToF samples fresh. Browser delays are not the stop cause.
+- Final map pose entered <=8 cm at t=3259.662 (17.388 s into final leg),
+  while native phase was turning; closest map distance 2.436 cm, 448 checks
+  within 8 cm. Supervisor applied arrival handoff only to intermediate
+  waypoints while walking; final goal was checked only BETWEEN native legs.
+  Native fixed-frame goal chasing continued until its 90 s deadline.
+- v14: supervise final map goal tolerance during every active leg phase,
+  request final_goal_reached stop, settle 2 s, then outer-loop recheck.
+  If settling/map correction puts pose outside tolerance, replan remaining
+  route instead of falsely claiming arrival. Preserve existing fault/stop
+  reasons. No increase in tolerance or deadline; native binary unchanged.
+- UI timeout description now names the 90 s single-leg deadline.
+- Three native integration regressions passed: final XY stop at map tolerance,
+  arrival while turning before walking, drift outside tolerance after stop
+  requires another leg. Full regression suite pending at this entry.
+
+- v14 full Linux/native suite:44/44 PASS in130.789s; browser JS PASS.
+  Idle deployment successful:output/duck_map_navigation_deployments/20261116-000737/deployment.json.
+  Readback confirms map-route-v14, no active run; no movement/origin reset
+  issued. Physical repeat still to be performed by user.
+
+2026-11-16 00:14 v15 fast-head ground uncertainty separated from orientation
+- Route 20261115-161029-95fccf failed at 34.99 cm in second leg arming phase.
+  Evidence: output/duck_manual_origin/head-stop-20261116-001142/.
+  ToF seq47251 fresh (~7 ms); pose age15ms. Actual ground error is fast head
+  movement >1.5 rad/s, not stale telemetry. ForwardAssist derives head_forward
+  from ground.pose, which GroundExclusion clears on fast motion. Thus floor
+  uncertainty became false head-away and terminal unknown. Last recorded
+  head rate2.83rad/s; geometry still points forward (also replayed on board).
+- v15 navigation-only raw-range fallback for that exact fast-head reason:
+  requires fresh state/ToF, valid current kinematics and forward visibility.
+  Does not subtract floor; uses all reliable non-structural rays. Any ray
+  <=150mm blocks translation. Adequate central raw rays with no near return
+  yields warning using existing .18 speed cap. No returns, genuinely turned
+  head, invalid pose, stale state and other faults are NOT overridden.
+  This is not certified clear space; ground_verified remains false.
+- Pose diagnostic records raw reason, current geometry result, raw coverage,
+  nearest range, age and no-floor status; map trace and UI expose it.
+  Shared floor filter and body exclusion configuration unchanged.
+- Unit tests replay captured event, upper/lower close obstruction, stale/
+  away/missing pose and no-return cases. 27 unit PASS (22 native/POSIX skips
+  on Windows), 7 selected Linux tests PASS incl native route with replayed
+  event and actual obstacle/map-loss failures. Browser JS PASS.
+- Deployed idle map-route-v15 with report
+  output/duck_map_navigation_deployments/20261116-001432/deployment.json.
+  Board replay uses actual installed floor profile; returns warning with
+  valid forward geometry. No motor command or origin reset issued; physical
+  navigation repeat remains user-run. verification.json stores readback.
+
+2026-11-16 offline v16 official-core migration (NOT DEPLOYED)
+- User confirms same geometry/ToF mounting as official alpha, policy differs.
+- Vendor commit 094d4bb4af31ec181156e1ea772437fdd7a55978; exact upstream
+  obstacle.rs + map.rs compiled by official_core. Official alpha kinematics.
+- official_navigation.py: nearest timestamp state pairing, 50 Hz hazard
+  reprojection, raw status/target-count adapter, structural cells 7/15/23
+  <=60 mm become UNKNOWN. No synthetic 255/clear for masked returns.
+- Production navigation no longer calls ForwardAssist, CoverageMonitor or
+  motion_pose_assessment. Legacy helpers kept only for recorded comparisons.
+- Map goal is transformed to odom/local leg EVERY control tick. Replaces
+  fixed native r7 target chasing with selected-goal follower based on official
+  pivot/steer/slow/progress rules. Existing 0.20 m/s cap and 8 cm tolerance
+  retained; no random wandering, no official 0.30 m/s startup kick.
+- Real blockage/unseen holds translation but preserves target-directed turn.
+  After 8 s without 10 cm progress, no_progress ends segment. No blind bypass.
+  Gate is applied ONCE at dispatch (not squared by producer + publisher).
+- UI keeps unknown observation age null separate from service freshness,
+  labels nearest obstacle as beak gap. Map age uses official 2 s envelope.
+- Validation: Linux route regressions49/49; new adapter/core13/13; native
+  upstream obstacle/map13 + odometry6 pass (2 diagnostics ignored); official
+  maploc sim10 pass (3 diagnostics ignored); JS UI passes.
+- MuJoCo: existing captured stand/walk ONNX/runtime, BAM native_m6 historical
+  HD1910 snapshot, 1 kHz physics, 50 Hz joints/ideal attitude/contact odom,
+  axial ToF15Hz with60ms latency. Truth translation only rendering/scoring.
+  Route(.5,0)->(1,.5)->(0,0), noise route, static-box detour all complete
+  without falls/collisions. Unexpected-box stop passes with no collision.
+- AFTER settling route actual goal errors11.13,15.90,5.44 cm (see JSON exact),
+  estimated each<=8cm. Detour actual error16.2cm. MuJoCo maploc connected but
+  ZERO accepted matches in sparse/narrow-view scene: cannot claim precise
+  localization or end-to-end map corrections demonstrated by that scene.
+  Separate official two-lap sim:14 accepted matches,6.8cm map vs26.9cm odom.
+- Report/evidence: output/duck_official_navigation/REPORT.txt, validation.json,
+  trajectories.png, final-*/navigation.json and navigation-trace.jsonl.
+- AArch64 Linux binary built via existing Windows Zig linker, glibc2.31,
+  output/duck_official_navigation/package/duck-official-core (+sha metadata).
+  Not executed on target; idle startup/ToF checks are still required.
+  deploy.py --official-core <that binary> --apply supports backup/rollback,
+  new release Environment points to helper; no native r7 dependency for maps.
+- Old runtime lacks shared t_ns: reception_fallback logged explicitly, NOT
+  exposure calibration. mapd reception-time adapter unchanged this turn.
+  Existing map/start and all robot services UNCHANGED. No robot connections
+  or motor commands this turn. User will power on before deployment.
+- Local Ubuntu22 apt cross-compiler install failed due pre-existing package
+  dependencies; did not repair unrelated packages. Built with existing Zig.
+
+Final v16 verification after matching production settling: verified-route/verified-noise/verified-detour plus final-blocked. Linux49/49 PASS (96.237s), adapter13/13 PASS, UI PASS. Actual settled route errors11.34,16.05,4.79cm; detour14.82cm. Prior values above are retained as earlier trials. Official geometry/ToF/head source matches upstream after CRLF normalization (geometry-provenance.json). Package ARM binary and source hashes verified; still NOT DEPLOYED.
+
+2026-11-16 02:33 v16 DEPLOYED after explicit user authorization
+- Release /opt/duck-navigation-ui/releases/map-route-20261116-023358;
+  backup /var/backups/duck-map-navigation-20261116-023358.
+- ARM official core running and accepting real ToF frames. Existing map retained.
+  robotd, mapd, tofd, navigation service active, zero NRestarts at inspection.
+  Static observation: 35/35 HTTP requests successful and fresh ToF observations.
+- User confirmed original physical position, same heading, neutral stand.
+  Applied first map XY (.4426974028,.2522024462) with -pi/2 heading, following
+  user's prior wall-facing correction, NOT first-node -40.56 degree heading.
+  This is manual initialization, not measured relocalization. No motor commands.
+- Static official-core ahead gap remains approximately144-147mm (beak reference),
+  blocked. Do NOT report all routes ready: forward starts are blocked; preview
+  of a turn-away route may allow rotation. Cause of this return not yet isolated.
+- Evidence: output/duck_map_navigation_deployments/20261116-023358/ including
+  deployment, board-verification, static-observation, origin-applied,
+  after-origin and final-diagnostics JSON. Hardware navigation repeat pending.
+- Video clarification: older final-blocked is an unmodeled STATIC box and mainly
+  reduced commands into policy deadband. Actual sudden-near-obstacle test added
+  in videos/surprise-near: appears t8, translation zero t8.06, no collision/fall.
+  Do not describe the older fixed-box case as a measured sudden-stop response.
+
+2026-11-16 02:43 v17 calibrated official core DEPLOYED
+- Root cause of live threshold chatter: v16 did not load the already validated
+  /etc/robot/duck1-tof-floor-profile.json; raw axial ranges also went directly
+  to the official slant-range projector. Bottom row cells58-63 became 6-7cm
+  high phantom hits, near the 15cm beak-gap threshold. Not the top-right mask.
+- Restored existing profile ONLY: pitch8.046921deg,roll5.337052deg,
+  height offset -0.0166151m, axial-to-slant conversion. No threshold relaxation.
+  kinematics Reprojector now has an explicit optional calibration; default
+  upstream behavior unchanged. obstacle.rs has a constructor integration seam;
+  actual confirmation/memory/corridor/stop algorithms unchanged. Thus do NOT
+  claim all vendored source is now byte-identical to upstream.
+- Same 102 measured frames replay: uncalibrated near-warning min151mm;
+  calibrated102/102 clear, nearest674mm. Earlier live stream had12 blocked
+  observations due remembered hits preceding this replay window.
+- Regression:16 adapter/core tests,13 upstream obstacle/map tests,7 kinematic
+  ToF tests PASS. New tests use physical fixture, verify reset preserves
+  calibration, reject invalid profiles, retain near wall/low obstacle stops.
+- Deployment: output/duck_map_navigation_deployments/20261116-024303/.
+  Backup /var/backups/duck-map-navigation-20261116-024303. Startup now verifies
+  actual profile name loaded. No motor commands; origin/map preserved.
+- AFTER deployment:12sec,601 robot states,106/106 official observations CLEAR,
+  ahead gap664-672mm. API can_start=true,blockers=[],active=None,standneutral.
+  Physical walking validation remains pending user's test.
+- Evidence: output/duck_official_navigation/live-obstacle-20261116-023849/,
+  paired.json,projection.json,replay-results.json,after-deploy.json.
+
+2026-11-16 02:55 v18 aligned + structural-ray mask DEPLOYED
+- User's stop was no_progress, route20261115-184513-47af75, failed segment
+  889af7. 752 samples/15.8s:39 turning/walking switches, local distance30cm
+  to12.57cm. No output hold, telemetry failure or transport stall. Official
+  wander adapter credited only10cm approach per8s despite8cm target tolerance;
+  walking began at39.75deg heading error and produced tight turning arcs.
+- GoalFollower v2 uses pivot/release hysteresis, 0.25s alignment settling,
+  2cm approach progress and angular progress while pivoting. Genuine stalled
+  progress still terminates. This is our selected-goal adaptation, not a claim
+  that upstream random wandering implements waypoint navigation.
+- MuJoCo exposed repeated short-corner selection. Grid.next_leg now looks
+  ahead along the polyline with swept clearance checks; no unchecked shortcut.
+- Actual policy/physics tests:short-turn,three-point return,detour,noise finish
+  without fall/contact. Truth errors:8.72cm;10.98/15.00/8.92cm;18.46cm;10.98cm.
+  Detour initially FAILED with settling loop; fixed run v18-detour-lookahead
+  completed91.4s. Three-point run142.64s is slower than original93.42s.
+  These are integration tests, not proof of physical precision or localization.
+- First v18 deployment025312 then static capture exposed raw zone7 mixed
+  returns3--730mm. Old <=60mm structural mask leaked repeatedly confirmed
+  hits. Replay183 paired frames:old81 blocked/102 warning,min beak gap8mm;
+  known occluded rays7,15,23 marked UNKNOWN:183 warning,min204mm. All statuses
+  of these three physical rays are now unknown; this loses their coverage,
+  does not turn them into free space. User confirmed front objects/persons;
+  do NOT label all front warnings false. Central12cm wall still blocks.
+- Regression20 adapter/core tests PASS with native core. Planner/legacy tests
+  28 pass,22 skipped (Windows POSIX input/native Linux route tests unavailable).
+  Replayed actual trajectory is counterfactual frozen input, not hardware proof.
+- FINAL deployment output/duck_map_navigation_deployments/20261116-025509/,
+  revision map-route-v18-aligned-mask. Native binary reuses package-v17.
+  Preserved current map pose(~.667,-.270,-2.504),anchor and map; NO origin reset
+  and NO walking commands. Do not tell user to reset origin unless physically
+  carried back. Backup /var/backups/duck-map-navigation-20261116-025509.
+- After final deployment12s601states111views:111 WARNING,0 BLOCKED,all fresh,
+  beak gap203--207mm. Warning is expected for user's confirmed nearby objects.
+  Physical walking validation pending. UI http://192.168.31.152:8093/.
+- Evidence output/duck_official_navigation/stop-review-20261116-024623/
+  routes/,legs/,controller-replay.json,after-v18.json,structure-replay.json,
+  after-v18-mask.json. Permanent fixtures short-turn-stop-fixture.json and
+  structure-mixed-return-fixture.json; sim outputs v18-short-turn,v18-route,
+  v18-detour-lookahead,v18-noise under output/duck_official_navigation/.
+
+2026-11-16 distance-reference clarification after user's RGBD screenshot
+- Read-only paired capture and exact calibrated per-zone projection saved in
+  output/duck_official_navigation/distance-reference-review/.
+- 93 paired frames:nearest corridor zone9 (row2,col2) in90 frames,zone1 in3.
+  Example seq19496:raw307mm;trunk X386.133mm;official fixed BEAK_M180mm
+  subtraction yields206.133mm. Sensor FK X72.630mm;projected forward component
+  from sensor313.502mm. Hit height191.719mm abovefloor,not a floor return.
+- User screenshot RGB outline~370mm is a region summary, not minimum corridor
+  clearance; individual whiteboard points~300--450mm match raw stream.
+- Do not call 206mm a physically measured beak gap. It is a model clearance
+  using upstream FIXED trunk-forward180mm, not dynamically measured beak tip.
+  Current sensor-to-assumed-tip offset107.37mm; needs physical geometry
+  confirmation before claiming exact actual clearance. No thresholds changed,
+  no deployment or robot motion in this distance-reference investigation.
+- Offline project-diagnostics now supports saved calibration; old uncalibrated
+  axial option retained. Built host binary only.
+
+2026-11-16 03:04 v19 model front DEPLOYED after user challenged readiness
+- User asked whether to carry Duck back. Answer:NO, remain current position,
+  heading,zero-speed stand for same-scene geometry comparison. No origin reset.
+- Found model already contains mouth_tip. Independent MuJoCo FK at captured
+  joints gives mouth X=.0745888881m,ToF X=.0726304342m. Upstream fixed BEAK_M
+  .18 was NOT literal mouth position at this posture. Earlier wording about
+  actual beak gap overstated validation; correct that in future explanations.
+- HeadFk now exposes mouth_tip_in_trunk. Upstream obstacle summary default
+  retains .18; explicit summary_with_front uses max(model mouth X,.10 existing
+  disc body radius) for this robot. Confirmation,memory,floor,15cmstop/45cmreact
+  thresholds unchanged. Wrapper model_front=True, reports actual reference.
+  This is model envelope clearance, NOT direct measured sensor range or exact
+  physical hull measurement. At this pose uses10cm;93-frame replay gap changes
+  204--206mm to284--286mm. Raw whiteboard~307mm unchanged. UI explicitly says
+  模型前緣剩餘空間（非感測器測距）. Cannot claim all vendor code unmodified.
+- Model front changes exposed another corner within8cm immediate-arrival loop
+  in MuJoCo. Both controller and route supervisor now use intermediate leg
+  tolerance min(8cm,max(2cm,0.4*initial leg distance)), final map goal remains8cm.
+  Leg controller revision pollen-selected-goal-v3. Initial v19-detour FAILED;
+  fixed v19-detour-short-corner completed75.78s,0fall/contact,trueerror18.14cm.
+  Do not claim accurate physical navigation from this sim outcome.
+- Regression23 Python adapter/core +13 Rust upstream tests PASS;legacy planner
+  28PASS22SKIP (POSIX/native Linux tests unavailable on this host).
+- v19-surprise at wallfront.4m stayed warning/deadband, did NOT meet close-stop
+  test; v19-surprise-near wallfront.3m appears8s,translation zero8.06s,0collision
+  or fall,stop-check.json pass. Honest distinction: far box is not near-stop.
+- Release output/duck_map_navigation_deployments/20261116-030441/deployment.json
+  backup /var/backups/duck-map-navigation-20261116-030441,revision
+  map-route-v19-model-front,binary output/duck_official_navigation/package-v19/.
+  Deploy verifies model_front reference and saved calibration. Map/currentpose
+  preserved;NO walking commands sent. Current pose~(.667,-.269,-2.504).
+- First12s capture after-v19.json:105warning/7unseen at elapsed.43--1.05s,
+  source age1.56--2.18s; no near-blocked. MapFeed leases ToF while observed,
+  release after3s idle. Startup/reacquisition is distinct from mid-run outage;
+  no tofd restart in journal. No general network reliability claim.
+- Warmup3.2s through read-only UI requests then12s capture:601states110views,
+  ALL fresh/warning,0blocked,281--285mm,maxsensorage90.3ms. Evidence
+  output/duck_official_navigation/distance-reference-review/after-v19-warm.json
+  and after-v19-warm-summary.json. Geometry fix deployed;hardware movement
+  validation remains pending user. Suggested next test:20--30cm in clear
+  direction from CURRENT pose;no need carry home for this test.
+
+2026-11-16 03:13 v20 stop/settle/replan DEPLOYED
+- User next stop:前方路線沒有足夠的身體通行空間,goal error95.90cm.
+  Route20261115-190935-12d7fc,goal(1.11,-.34),start(.488,.249,2.267),
+  stopped(.523,.419,-.963). First pivot drifted17.33cm per odometry;
+  no forward walking phase before stop. ToF clear~642mm;no telemetry/output
+  fault. Start/end grid hashes same704d1ee69ceafdcc. Current body clear,
+  old target(.706,.043) line invalid, BUT replanning same map gives safe path
+  through(.491,.370),(.541,.245) to originalgoal. Not a new ToF fault or
+  demonstrated physical collision;17cm is estimated translation,not尺量.
+- RouteManager now stops invalid old segment with reason route_replan,
+  waits for acknowledged stop +2s settling, then outer loop checks fresh map
+  and replans. Operator/emergency/fault stops retain precedence. Current-body
+  checks and segment swept clearance unchanged. No alternative route still
+  fails normally. Replan events logged in result;UI shows停穩重新規劃路線.
+- Board integration test caught residual leg.Manager min8cm rejecting a new
+  5.8cm corner. Manager now uses explicit controller minimum_goal_distance
+  (.025 for adaptive GoalFollower,legacy stays.08). Map final tolerance8cm
+  unchanged. This was missed by prior simulator-only route tests.
+- test_route_replan.py uses REAL captured map + production RouteManager and
+  GoalFollower with fake robot injecting first-pivot17cm drift. Completed
+  original goal after replan;manual stop during replan does not reacquire.
+  3 new tests PASS;23 core/adapter PASS;28 legacy tests PASS22SKIP.
+  This is supervisor integration simulation,not new MuJoCo/hardware proof.
+- Deployment output/duck_map_navigation_deployments/20261116-031352/,
+  backup /var/backups/duck-map-navigation-20261116-031352,
+  revision map-route-v20-route-replan. Native binary remains package-v19.
+  NO walking commands and NO origin/map reset. After:pose(.542,.412,-.885),
+  can_starttrue,blockers[],ToF freshclear533mm. User may refresh8093 and retry
+  same goal from current location;no need carry to origin.
+- Evidence output/duck_official_navigation/route-clearance-review/,
+  live.json,routes/,legs/,fetch.py;permanent route-clearance-fixture.json.
+
+2026-11-16 v21 map-boundary correction (validation/deployment below)
+- Latest route 20261115-191437-7ed25f stopped during pivot/replan settling.
+  Same grid f08dacff3d43a968, 25mm cells; nearest blocked square clearance
+  95.3mm at (.558234,.407697), only 4.7mm inside nominal 100mm disc.
+  ToF fresh clear ~809mm; operator confirms clear space/no physical contact.
+  These are map/odometry estimates, not measured physical clearance.
+- Grid current-pose/departure tolerance=min(res/2,12.5mm). Centre must still
+  be observed free. Departure clearance ramps back to requested radius at
+  slope 1; target/planning radius remains150mm. Deeper overlap stops.
+  Same rule applied to route check, planning and runtime segment validation.
+  Diagnostics retain nominal body_clearance_ok separately from accepted
+  body_boundary_accepted and body_boundary_tolerance_m.
+- UI legend distinguishes free cell from body-centre traversability. Sparse
+  map noise/pose error remain possible; this patch is not relocalization.
+- Permanent body-boundary-fixture.json records this actual stop. Tests cover
+  accepted marginal departure, rejection of deeper overlap/unknown centre,
+  unchanged goal clearance and production RouteManager fake-robot recovery.
+- Validation:5 production-route/recorded regressions PASS (66.76s),
+  23 official adapter/core PASS,28 legacy PASS/22 platform skips.
+  No new MuJoCo run or real walking validation for this patch.
+- DEPLOYED 20261116-032135; backup /var/backups/duck-map-navigation-20261116-032135.
+  Native binary remains package-v19. No walking commands/origin/map reset.
+  Live verification stored body-clearance-review/after-v21.json.
+
+2026-11-16 03:24 v22 optional gamepad DEPLOYED
+- User explicitly directs gamepad disconnection must not interrupt navigation.
+  Route20261115-192216-b75a18:0 telemetry samples,failed before movement;
+  start=end(.55286,.40447),remaining .77672m. Read-only sysfs snapshot has
+  no Xbox device,not duplicated nodes. Mandatory open per leg caused abort.
+- RouteManager now enables optional ManualStop monitoring. No gamepad is
+  required to start or continue. EOF/input overflow/missing/ambiguous devices
+  only update status and retry after0.5s; connected button press still stops.
+  Legacy required mode remains available but map navigation does not use it.
+  Browser stop,obstacle/control checks unchanged. Per-leg input transitions
+  logged in manual_stop_events; active UI reports input availability.
+- 3 new tests PASS:missing-start,EOF/overflow reconnect followed by stop press,
+  production route completion with missing input via fake backend/hardware
+  input branch.28 legacy PASS/22 platform skips. No hardware walking test.
+- Deployment20261116-032452,backup/var/backups/duck-map-navigation-20261116-032452.
+  Native package-v19 unchanged. Board2s read-only input probe:no stop callback
+  with missing gamepad,reader closes. No motion/origin reset/auto-resume.
+  Evidence output/duck_official_navigation/gamepad-input-review/after-v22.json.
+
+2026-11-16 03:32 v23 advisory map + no ToF warning slowdown DEPLOYED
+- Two user failures diagnosed together. Route192514-732d12 stopped while
+  turning,1.7cm estimated drift;nearest unknown square87.106mm,just below
+  prior87.5mm tolerance. ToF freshclear713mm. Expanding tolerance again would
+  only move threshold. Operator previously requested supervised test freedom.
+- Explicit --advisory-map deployed. Runtime map body/segment overlaps log
+  warnings,do not abort or force repeated replans. Executes previewed corners
+  in order with <=30cm sublegs;map feedback still updates goal each tick.
+  Preview target/rest route retain15cm clearance. If initial body overlap
+  prevents normal preview,only initial connector to a full-clearance cell may
+  use observed-free centre line. Centre on obstacle/unknown still rejected.
+  This is supervised testing,NOT collision-certified footprint navigation;
+  live forward ToF cannot guarantee side clearance. UI labels this plainly.
+  Strict default RouteManager behavior remains unless explicit flag supplied.
+- Route192657-a2aff3 no_progress last leg:requested vx.15,warning312mm scaled
+  to.094,actual telemetry position~2mm movement in8s. User explicitly requests
+  removing slowdown. gate_command now passes controller velocities unchanged
+  on warning;still zero translation at gap<150mm or observation age>1.5s/None.
+  Legacy warning filter also no longer slows. Warning display says不減速.
+  GoalFollower .15--.20 and no_progress timeout unchanged;not blindly disabled.
+- MuJoCo saved Duck1 policy + approximate native_m6:fixed .094 for6s =>1.25mm,
+  zero contact transitions; .15=>25.73cm,29/30 transitions,no falls. Generic
+  gait_pass false because fixed test expects >40cm;not used as pass criterion.
+  Final NO-SLOWDOWN goal .22m with box ahead:estimated7.87cm/true8.75cm goal
+  error,completed,no collision/fall. Target .8 beyond box:near hold then
+  no_progress,zero contacts/falls,expected_obstacle_hold_pass true. No physical
+  proof of accuracy. Evidence v23-no-slowdown-goal and -obstacle in reviewdir.
+- New production-supervisor fake-robot test injects4cm pivot drift beyond
+  boundary,logs overlaps,completes route.3 new advisory regressions PASS;
+  23 official tests PASS;28 legacy PASS/22skipped. Updated fixtures for status
+  fields and explicit user-requested changed slowdown expectations.
+- DEPLOYED20261116-033229,backup/var/backups/duck-map-navigation-20261116-033229.
+  Native package-v19 unchanged. No walking/origin reset/autoresume.
+  Read-only board probe warning312=>.2 unchanged,149=>zero,stale2s=>zero.
+  after-v23.json records live status. User refresh8093 and choose goal.
+
+
+2026-11-16 v24: persistent mapping/navigation modes DEPLOYED
+User requested freeze actual base map during navigation; updating the display alone is insufficient.
+Nav/UI: http://192.168.31.152:8093/ has 建圖／補掃 and 導航（固定底圖）.
+Mapd RPC map.set_mode {mode:mapping|navigation}; map.status includes mode.
+Navigation: read-only maploc tracking, temporary two-node solve preserves observed match axes;
+lost relocalization matches fixed map, requires two agreeing accepted stops, never grows/replaces map.
+Manual origin in navigation no longer adds map nodes. Mapping mode resumes with a fixed pose anchor.
+Mode and latest pose hint persist in same-name .mode.json sidecar; base JSON never rewritten in navigation.
+Mapping-to-navigation flushes pending stop and saves map before acknowledging. UI clears route preview.
+Recording start/stop on :8095 is independent of mapping mode; page now labels this and links to mode UI.
+Current mode NAVIGATION; no motor commands sent. Reboot localization still needs recognized scene or
+operator-confirmed original position AND heading. Do not claim map freeze fixes odometry drift.
+Release mapd /opt/duck-mapping/releases/map-modes-20261116-035212
+Release nav /opt/duck-navigation-ui/releases/map-modes-20261116-035212
+Backup /var/backups/duck-map-modes-20261116-035212
+Mapd override /etc/systemd/system/mapd.service.d/95-map-modes.conf overrides 80-mapping-session.conf.
+Deployment script tools/duck_mapping/deploy_map_modes.py; RADXA_PASSWORD required.
+Evidence output/duck_map_modes/20261116-035212/deployment.json
+Tests: maploc navigation_mode 2 passed (fixed graph/scans/grid, moving pose, accepted matches,
+manual anchor, carry/lost path, return to mapping); UI backend mode tests 3 passed;
+official obstacle/navigation regressions 23 passed; both HTML scripts syntax checked.
+Live: 12 samples, fixed map hash and grid/keyframes; fresh ToF; mapd restart preserved navigation mode.
+Base SHA256 8935f0793afc8961d0ea1f9baba87d0132df772e795777da8eef7b5e101e81ba
+
+2026-11-16 v24.1 origin recovery DEPLOYED
+User observed navigation could not start. map_mode=navigation, lost=boot, pose absent;
+map-start UI required pose, making post-reboot operator recovery inaccessible.
+User explicitly confirmed original physical position and original heading. Applied (.4426974,.2522024,-pi/2)
+via existing HTTP map-start; used prior wall-facing heading correction, NOT first-node -0.70794 yaw.
+Verified can_start=true, blockers=[]; user then started route20261115-195608-8eeae7.
+While route active UI deployment waited. Route ended no_progress with live ToF blocked;
+this is separate from the resolved initialization issue; do not call route arrival successful.
+New same-heading checkbox permits original-position recovery when pose absent. Backend uses
+persistent /var/lib/duck-navigation-ui/runs/map-routes/origin-heading.json matching map_id.
+Without checkbox, retains current heading; lost-without-confirmation still never guesses heading.
+Only nav UI restarted, NOT mapd; final observed pose(.750,-.361,-1.692), map mode navigation.
+Live near-front clearance131mm model-front; no origin reset after route. User must NOT reset at current goal.
+5 mode/recovery tests and23 official navigation regressions passed, JS syntax passed.
+
+2026-11-16 v24.2 stop clearance10cm DEPLOYED
+User explicitly requested reducing stop threshold to10cm from model front.
+STOP_MM=100 is shared by assessment and gate_command; <=100mm holds translation,
+>100mm permits it (fresh observations). Rotation preserved. No warning slowdown.
+Added unrounded clearance_mm for decision consistency at100.1mm; nearest_mm remains rounded display.
+UI displays active stop_mm. Geometry/front envelope and base map unchanged. Native package-v19
+only computes clearance; no rebuild needed. All30 focused tests passed incl threshold99,100,100.1,133,149mm,
+stale observation hold, official geometry, calibration and UI origin/mode regressions.
+Deploy script verifies stop_mm=100. Evidence output/duck_map_modes/stop-10cm-live.json.
+No movement commands issued; only navigation service restarted, not mapd or controller.
+
+2026-11-16 14:24 Asia/Taipei NEW MAP initialized at explicit user request.
+User confirmed new starting position/facing and zero-speed stand (initial held switched by user).
+Old442-node base kept byte-identical at /var/lib/duck-mapping/map-upstream-stops-20261115-041956.json.
+Additional backup /var/backups/duck-map-rebuild-20261116-142455; local evidence
+output/duck_map_modes/20261116-142455/rebuild.json + old-map.json.
+ACTIVE map /var/lib/duck-mapping/map-rebuild-20261116-142455.json, mode MAPPING persisted.
+Mapd95-map-modes.conf changed --map; added --tof-exclude-zones7,15,23 to mapping projection,
+aligning known physical occlusions with existing navigation exclusion; floor profile unchanged.
+First accepted/saved fixed node(-.1927740104,.1183454762,-.2897181353rad).
+New map frame remains robot odometry frame; reference-origin marks this actual start, not zeroing map.
+Origin-heading.json now tied to NEW map and its first fixed heading; old -pi/2 belongs ONLY to old map.
+Old origin files archived; navigation restarted to remove old previews/tracks; new anchor via api/origin.
+No motor commands. Initial keyframe accepted, scan collection continues. User now manually maps;
+freeze via Navigation mode after desired scans. Do not set mode Navigation before user finishes.
+Deployment helpers fixed to back up CURRENT map, and preserve effective mapd args on updates;
+no longer hard-code old map or drop structural mask. Helpers py_compile passed; not redeployed services.
+
+2026-11-16 second-map return drift / offline diagnostic audit (NO deployment or motor commands)
+Active map map-rebuild-20261116-144700.json, initial fixed node (.4231880917,.9706303388,-.3450568151).
+User reports manual physical return. Saved 30-node snapshot: raw leg odometry closure error .475637m;
+map .433057m. Original anchor unchanged. 21 post-movement stop matches in log, 6 accepted, none rank3,
+no loop closures. Raw robot/ToF capture 180.8s ends before final return; return covered by nodes/logs.
+Evidence output/duck_map_modes/20261116-144700/return-review/{diagnosis.json,map.json,mapd-clean.log,
+raw-recording.jsonl,motion-segments.json,match-audit.json,return-drift.png}.
+Offline example tools/duck_mapping/native/maploc/examples/diagnose_session.rs reconstructs cumulative
+path from DEFAULT isotropic odometry-edge information and runs real matcher against final saved graph.
+Important: final-pose audit, NOT exact historical candidate replay. Last composites 50/40deg <60deg;
+old-start candidates DO exist, so 3m path gate is not the final return blocker. Wide matches remain
+ambiguous (rank1, low margins); lowering span threshold alone is not justified. Matching final scan
+only against pre-movement scans can land 5.7cm from start but margin .049; alternative search centre
+returns another position 16.7cm away, margin .805 (required3). Do not auto-snap to operator origin.
+Actual robotd0.13.3-stable-gate uses platform open_microduck / bus hd1910; no motor-setting changes.
+Initial 48.6s stationary net drift .2mm/.01deg. Forward-only command interval runtime t1997.584..1998.983
+reports yaw -62.66deg; user UNSURE about physical turn. Not proof of IMU fault; no true measured
+segment lengths/angles => distance/gyro scale cannot be calibrated from command speed or closure.
+robot.t is process-relative (~13.149s offset to CLOCK_MONOTONIC receipt), not an absolute shared
+clock timestamp. Do not replace reception-based adapter timestamp with robot.t directly.
+Next meaningful hardware check: measured straight 50cm and measured body turn90deg, continuous raw
+capture spanning entire exercise; operator returns required known endpoints. No more blind rescan.
+
+2026-11-16 measured manual calibration trials (no robot parameters changed):
+Straight: output/duck_map_modes/odom-calibration-20261116-150400/straight-50cm-result.json.
+User confirmed actual50cm toB, little lateral deviation. Using last2s before commanded movement
+and settled3..5s after, raw odom forward .676038m, left .115816m, displacement .685886m,
+yaw change10.351deg. Initial recording-to-move standing shift~4.5cm excluded from those results.
+Two mistaken turn attempts were explicitly invalidated; keep straight data. Capture ended cleanly.
+Successful left90 retry: output/duck_map_modes/turn-calibration-20261116-151039/
+turn-90-result.json + raw-recording.jsonl. Operator confirmed physical left90 and stop.
+Recorded only rotation command, no translation/fall. Settled delta104.051deg (unwrap103.97deg),
+position shift .088327m (forward .020316,left .085959) NOT independently measured physical drift.
+Most notably last requested turn frame was about90.7deg from initial; estimated heading advanced
+another13.3deg after release, settled~1s. Do not conclude gyro scale error without separating actual
+coast/overshoot from attitude-filter settling and manual angle reference. Candidate90/104=.865
+NOT applied. New recording stopped and saved at operator completion. No map reset or deployment.
+
+TURN TRIAL GROUND-TRUTH CORRECTION: User says they released at the90deg line and may have
+continued turning. Settled actual angle is UNKNOWN. Thus104.1deg MUST NOT be treated as
+15.6% gyro scale error; remove candidate.865 correction. Applied yaw decays .640rad/s at
+last turn request to .198 at100ms, .00285 at500ms: release is not an instantaneous stop.
+Estimated yaw at release~90.7deg, settled104.1deg. Real coast versus filter settling cannot
+be separated with this capture alone. Next angle test must confirm stopped physical heading
+against reference (short taps near line if needed). No parameters deployed.
+
+2026-11-16 controlled A/B trial authorized by operator. No persistent service/config changes.
+0.10 fixed command produced virtually no movement; user confirmed no movement.
+Manual successful trial actually peaked .161 at start then cruised .110; average .106 hides startup.
+Retry .16 for .7s then .11, zero angular command: actual right turn confirmed by user.
+Stopped at estimated right30deg after1.36s motion; settled right41.14deg, forward1.74cm,left1.46cm.
+NOT completed50cm and not evidence for gyro/odom scale. Stop acknowledged3x; padd restored.
+Evidence C:/Users/User/OneDrive - NVIDIA Corporation/Documents/ChatGPT/open_microduck/output/duck_map_modes/controlled-ab-20261116-152740/operator-review.json, board/feedback.jsonl, trace.
+controlled_ab_trial.py now adds bounded heading/lateral correction; tested offline, NOT run yet.
+Await user physical return A facing B before next authorized trial; no more motion until confirmed.
+
+2026-11-16 v3 controlled A/B completed after user confirmed A/facingB/stand.
+Evidence C:/Users/User/OneDrive - NVIDIA Corporation/Documents/ChatGPT/open_microduck/output/duck_map_modes/controlled-ab-20261116-152943
+Motion7.12s, odom stop at forward.5041m,left.0898m,yaw-1.66deg.
+Settled forward.535m,left.106m,yaw+12.6deg; stop tail has~3.1cm and14.3deg.
+All3 stop acknowledgments, padd restored, no faults/falls or stale-output holds.
+Ground truth requested from user and pending. Do not claim physical50cm or derive scale yet.
+No robot service/configuration changed; script executed transiently with installed supervisor.
+
+2026-11-16 A/B v3 operator ground truth received: about6cm short of50cm B, left4cm, yawleft15deg.
+Thus physical forward~.44m,left~.04m,yaw~15deg. Odom settled .534989m,.106052m,12.604deg.
+Errors: forward+9.50cm,left+6.61cm,heading-2.40deg; position error11.57cm; physicalgoalerror7.21cm.
+Single-condition forward overestimate21.59%, measured/estimated ratio.82245; NOT applied as scale.
+Physical measurements approximate. Heading roughly agrees; this does not establish universal IMU accuracy.
+Earlier manual straight50cm estimated67.60cm: overestimate35.2%, ratio.7396, so constant scale unproven.
+Current evidence C:/Users/User/OneDrive - NVIDIA Corporation/Documents/ChatGPT/open_microduck/output/duck_map_modes/controlled-ab-20261116-152943/physical-measurement.json
+Robot remains at latest endpoint, notA. No further motion authorized by a new A confirmation yet.
+
+2026-11-16 ODOMETRY SOURCE CORRECTION AND V4 CANDIDATE (NO LIVE MOVEMENT):
+Earlier implication that deployedruntime usesALPHA16 was incorrect. Fetched exactmetadata revision3d88e8cc4762: upstreamodometry useslegacyV1.5 rectangle. Stable-gatebinary may include additional localpatches; no byte-identical sourceclaim.
+Alpha16 replay controlled44.30cm versusphysical~44cm; manual48.87cm versus~50cm. Lateralstill9.22cm versus~4cm. Legacyreplay notexact(2.2cm controlled;10.5cm manual); sampling/init/attitudereconstruction caveat. No globalscale applied.
+Staged /home/radxa/duck-ab-alpha16-v4-20261116-154325 (controlled_ab_trial.py,calibration_motion.py,corrected_odometry.py,duck-odometry-core).
+V4 requires --odometry-core path and --runtime active navigation release; run with --live onlyafteroperatorA/facingB/standconfirmation and supervisedstdinheartbeat. Paddownership/recovery remains installedleg.Manager.
+4 behavioraltests +11 estimator tests passed; MuJoCo savedpolicy complete,no fall,heading-.084deg,truthgoalerror6.45cm.300 boardread-onlysamples,maxinterval29ms; alloriginalfields exceptXY retained.
+Production map/navigation NOT changed; no motorssentthisrevision. Awaiting userAconfirmation forhardwaretrial. Evidence output/duck_map_modes/odometry-fix-review/candidate-report.json.
+
+2026-11-16 V4 LIVE TRIAL FAILED: user authorized A/facingB/zero stand. Run20261116-074648-2e92b6.
+Stopped departure_from_straight after4.30s walking; estimated forward32.41cm,left16.52cm,yawleft30.91deg. Settled38.08cm,left22.14cm,yawleft25.24deg. These are estimates, not physical measurements.
+User confirms walked diagonally FIRST, then stepped on an object and slipped. Slip timestamp unknown. EXCLUDE from distance-scale calibration.
+Applied rightyaw approximately-.4 reached runtime, but yaw continued left. Cruise.15 differs from previousv3 .11; do not assume stronger forward improves tracking. Need measured mixed-command response, not guessed gain/scale.
+Three stop acknowledgments; restore_error null; no transport holds or telemetry faults. No final heading trim because departure guard ended run. Production unchanged.
+Evidence output/duck_map_modes/controlled-ab-v4-20261116-154643/operator-review.json and board/segments/20261116-074648-2e92b6/trace.jsonl. Robot at unknown physical endpoint; no further motion until reposition confirmed.
+
+2026-11-16 short separated response tests after A confirmation: response-test-20261116-155842 (run075845-5d0ed5) forward .16 yaw0 stopped at~.62s/15deg; settled yawright21.37deg before right pulse. User confirms actual right~40deg final, NO slip/collision. Right-.65/.35s added~18.72deg right. All stops acknowledged.
+Left-only response-left-20261116-160042 (run080047-56a5c6): +.65/.35s with zero translation; applied positive confirmed, final yawRIGHT12.37deg. Complete means sequence complete ONLY, NOT directional success. Do not claim signs validated or use short pulses as a reliable trim primitive. Physical direction confirmation for left-only pending; user says no manual motion.
+Earlier left attempt160011 issued no motor commands: rejected zero-distance nav goal; response controller now sets supported minimum_goal_distance=0. Metadata goal now0 instead of legacy50cm.
+No persistent deployment. User told no need to move back A and no further activation during analysis. Evidence output/duck_map_modes/odometry-fix-review/response-hardware-review.json. Next: investigate startup/stop dynamics and sustained turn response before rerunning50cm; never infer distance scale from these short trials.
+
+2026-11-16 continued work after user asked why stopped. Key evidence: successful manual left also initially right1.36deg at.48s, left6.61deg at.82s; .35s pulses are not reliable steady response probes.
+Sustained-measured-turn-v2-left live run080609-277766: +.65, zero XYcommand; initialright13.94deg, thenleft15.73deg after2.36s, settledleft17.064deg; estimated translation6.17cm. Direction response observed, exactphysical angle/translation not independently measured.3 stopsack; no restoreerror.
+V5StraightTrial prepared: cruise restored.11/start.16; finalheading continuous.65 until measured3deg band or2.5s max; settle then5deg acceptance; no improvement=>turn_response_unconfirmed rather than repeatblindpulses.
+9 behavioraltests pass; updatedMuJoCo corrects modeL2threshold.05 and keepsEMAinstandobs. V5 simtruth(.44508,-.00348),yaw-4.39deg,no fall,goalerror5.50cm,odomerror7.92cm. Do not claim precisephysical50cm orperfectestimator.
+Both boardpolicySHA256 and allpolicyconfig fields match savedsim snapshots. Local stablebinarypatches/motor/friction stillnotfullymodeled. Productionunchanged. AwaitingasyncA/facingB/stand confirmation forv5 fulltrial. New supervisor launcher tools/duck_mapping/launch_motion_trial.py --experiment straight --live; credentialsenv/getpass; boundedheartbeats andartifactcollection.
+
+2026-11-16 user confirmed A/facingB and asked whether gait is intrinsically variable. V5 live run080905-055190, folderstraight-20261116-160901. Walk9.10s to estimatedx.5023,y.1620; settled beforetrimx.5187,y.1724,yawleft5.8875deg.
+V5 unnecessarily corrected5.9deg because5deg tolerance. -.65turn reached band in.259s, stop tail settledright16.21deg; x.52393,y.18178. Resultturn_response_unconfirmed is actuallyovershoot.3stopsack,restored, no timingfail. Await user actualdistance/lateral/yaw andslip report; do NOT useestimatedXYasgroundtruth.
+V6 localfix: finalheading completion tolerance10deg provisional; explicit settled_heading_overshoot reason ifcorrection reverses/worsens.6controller+4measuredturn tests pass. Replayv5inputs stopsbeforetrimwithsettled_position_residual; doesnotclaimgoalarrival. Production unchanged; no moremotion while awaitingphysicalmeasurement.
+
+2026-11-16 V5 groundtruth received: operator says overshotB~6cm,left9cm,headingright<10deg. Thusapproxactual(.56,.09); slip/collision status NOT specified.
+Newalpha16settledXY[0.5239274058563436, 0.18177543558741152],oldruntimefinalXY[0.6684770411215458, 0.19372980777903534]; newforwarderror-0.03607m,lateralerror0.09178m; newXYerror0.09861m; actualgoalmiss0.10817m.
+Forwardestimate improvedthisrun; lateralstilloverestimated. Not a passforprecise50cmarrival, no globalfactor oryawbiasfitted. V6localonly skipsunnecessarysmallangletrim; fullnavigationprecisionunresolved. User atendpoint, nofurthermotionissued. Evidence straight-20261116-160901/physical-measurement.json.
+Offline replay latestV5 recordedinputs: alpha16 exactly reproduces livecorrectedXY(.523927,.181775). alpha4(.507902,.167571), legacyreconstructed(.614004,.200895); alloverstateleftversusphysical~.09m. Alpha16 live/replay agreement checks adapter consistency; nativelegacy differs fromreconstruction, donotclaimexactnativeequivalence. No modelselectionfromsinglerun. Evidence straight-20261116-160901/contact-replay-comparison.json.
+
+2026-11-16 continued offline investigation; no new physical motion or persistent deployment.
+Raw source imu.rs at metadata revision shows exported gravity uses componentwise median3,
+while fresh.imu.quat goes directly into native odometry. Reconstructed gravity+odom yaw is
+therefore approximate during gait. This is NOT proof it causes all lateral error; ideal-IMU
+MuJoCo also had lateral drift. Current board telemetry lacks raw trunk quaternion.
+Audit helper now prefers official robot.state.imu.quat when supplied and labels legacy
+fallback approximate; rejects malformed supplied quaternion rather than silently falling back.
+Head IMU is not used. 20 Rust tests pass, 4 reference/benchmark tests ignored; 10 Python
+controller tests pass. Replayed 973+708 recorded frames exactly preserve prior positions.
+Only Windows audit helper rebuilt. ARM helper and production services unchanged.
+Offline contact diagnostic rejects refreshing pending anchor at confirmation: 56cm physical
+trial becomes34.88cm estimated versus52.39cm baseline; 44cm trial becomes28.76 versus44.31.
+Do not remove switch displacement merely because lateral error becomes smaller.
+Evidence attitude-source-validation.json and contact-diagnostic-*.json under odometry-fix-review.
+Next: locate exact custom stable-gate build source and expose its existing raw trunk quaternion
+with sample timing; read-only verification first. Do not overwrite custom robotd with upstream,
+read I2C concurrently, or claim current map/VIO independently corrects XY. User stays at previous
+endpoint; no A reset needed during offline work. V6 small-angle trim fix is local and tested,
+not a claim that lateral localization is solved. One new A/B trial only after useful change
+and a fresh physical A/facingB confirmation.
+
+2026-11-16 V6 live trial after fresh operator A/facing B/zero stand/clear route confirmation.
+Run20261116-082536-747123, folder straight-20261116-162531. Terminated departure_from_straight
+at estimated left0.200273m, forward0.452044m, yawleft8.849deg before reaching estimated50cm.
+Settled estimate forward0.457412m,left0.194141m,yawleft16.110deg. Stop tail yaw+7.261deg.
+Final heading trim NEVER exercised; this is NOT a passed test of V6 final heading behavior.
+3 stop acknowledgments, no restore error, no output holds/telemetry fault. Command maxRTT7.42ms.
+243/395 walking samples commanded right-.4; final applied right-.39999995 confirms delivery.
+Do not infer actual trajectory or drift cause solely from estimated pose. Physical endpoint,
+heading and slip/collision report requested and pending. No further movement or A reset requested.
+Production unchanged. review-pending-measurement.json contains summary and timing evidence.
+
+2026-11-16 V6 operator measurement: 4cm short of B, left13.5cm, yawleft~15deg.
+Approxphysical(.46,.135). Newestimate(.457412,.194141),yaw16.1099deg => forwarderror-0.259cm,
+leftoverestimate5.914cm,headingerror1.110deg. Actualgoalmiss14.080cm. Slip/collision not specified.
+Physical report confirms real left drift as well as lateral estimator overstatement.
+Mixed right-.4 requests reached runtime and partially reduced heading from~19deg to~9deg;
+continued positive heading while advancing accumulated lateral displacement; stop added~7.26deg.
+No turn-gain change or distance multiplier applied. User remains endpoint; no new motion request.
+Offline audit simulate_command_response.py added: fixed-policy-input sweep and --trace request replay.
+Exact V6 request replay in approximate MuJoCo gives physical(.223147,-.018101),yawRIGHT26.418deg
+versus measured hardware(.46,.135),yawLEFT15deg. This falsifies assuming present sim plant predicts
+this hardware response. No fall is NOT validation of navigation accuracy. Initial gait phase,
+motor/friction/sensors and custom runtime patches remain unaligned; no single cause established.
+Do not use simulated mixed-.65 success to deploy larger turn gain. v6-sim-hardware-response-gap.json
+contains provenance/comparison. Existing fixed sweep response.json is authoritative; its older
+generic summary used default walk_start3 instead of5, so those generic speed metrics are invalid.
+Script now passes correct start/end window and marks replay command source explicitly.

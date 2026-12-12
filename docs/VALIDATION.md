@@ -4,7 +4,7 @@ Performed locally on the prepared source tree, without robot motion or Azure req
 
 | Check | Result |
 | --- | --- |
-| Linux cargo check, locked dependencies | robotd, webd, robotctl and padd passed |
+| Linux cargo check, locked dependencies | robotd, webd, robotctl, padd, tof, native laser and autonomous brain passed |
 | Linux Rust unit tests | duck-control 108; duck-ipc-proto 49; robotd 111 — 268 passed |
 | Python handheld gateway tests | 32 passed; lease ownership, validation, disconnect/deadman and stream handling |
 | Linux local subprocess transport | 9 passed |

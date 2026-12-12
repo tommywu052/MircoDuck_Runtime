@@ -2256,6 +2256,1032 @@
     "release_sha256": "f4ee71e88b3bbfc930eec57d2e6c3862bf5b77c742d2ec652362e06971b508f9"
   },
   {
+    "path": "tools/duck_map_navigation/HANDOFF.txt",
+    "source": "tools/duck_map_navigation/HANDOFF.txt",
+    "sha256": "e91cbda89acd0155903296cb771bba4d00a62fd37f35c011fe7a132982f56148",
+    "release_sha256": "8df449291c641f71a6e917cfb3d7bcc893b54eea2d7f5f57119b175fc41d96aa"
+  },
+  {
+    "path": "tools/duck_map_navigation/RL_NAVIGATION.txt",
+    "source": "tools/duck_map_navigation/RL_NAVIGATION.txt",
+    "sha256": "988f8706c4615a4f7aad007927aee038c6fc7804a9e5e2e2e8b1ed09c0b8c0d9",
+    "release_sha256": "44fbc58d95e0e8226c00a0e40854b7bf7e93b9da36c5d3ea6d41ac37c3e87cbf"
+  },
+  {
+    "path": "tools/duck_map_navigation/annotate_goal_video.py",
+    "source": "tools/duck_map_navigation/annotate_goal_video.py",
+    "sha256": "b1e06dcce047239356e2aad8d1c89b9d7c51e2d620f340de6a5dc03c85790eff",
+    "release_sha256": "b1e06dcce047239356e2aad8d1c89b9d7c51e2d620f340de6a5dc03c85790eff"
+  },
+  {
+    "path": "tools/duck_map_navigation/arrival_stand_sim.py",
+    "source": "tools/duck_map_navigation/arrival_stand_sim.py",
+    "sha256": "46a95e73bda61e0f6882aa1cabf0b35a38353cad5758f9954cd911d9a7ba75d6",
+    "release_sha256": "46a95e73bda61e0f6882aa1cabf0b35a38353cad5758f9954cd911d9a7ba75d6"
+  },
+  {
+    "path": "tools/duck_map_navigation/assemble_navigation_replay.py",
+    "source": "tools/duck_map_navigation/assemble_navigation_replay.py",
+    "sha256": "d5a4208ce23afb9f9206b2ca78ec9a5508b90cb32deec246c19dc1bb4b26296b",
+    "release_sha256": "d5a4208ce23afb9f9206b2ca78ec9a5508b90cb32deec246c19dc1bb4b26296b"
+  },
+  {
+    "path": "tools/duck_map_navigation/board_point_bridge.py",
+    "source": "tools/duck_map_navigation/board_point_bridge.py",
+    "sha256": "378150d75517d146e77b79203cb9546487ff9de915c9e62e662ea3555cab0b81",
+    "release_sha256": "378150d75517d146e77b79203cb9546487ff9de915c9e62e662ea3555cab0b81"
+  },
+  {
+    "path": "tools/duck_map_navigation/board_point_session.py",
+    "source": "tools/duck_map_navigation/board_point_session.py",
+    "sha256": "477fb9694ff3a24b0c44c407272b264bfb653d5632de1cf466eacffd6afb6bed",
+    "release_sha256": "477fb9694ff3a24b0c44c407272b264bfb653d5632de1cf466eacffd6afb6bed"
+  },
+  {
+    "path": "tools/duck_map_navigation/body_occlusion.py",
+    "source": "tools/duck_map_navigation/body_occlusion.py",
+    "sha256": "5123bde4625f71d7589d5a46d523e447f997b15fefb498531b909fc5263504c5",
+    "release_sha256": "5123bde4625f71d7589d5a46d523e447f997b15fefb498531b909fc5263504c5"
+  },
+  {
+    "path": "tools/duck_map_navigation/calibrated_native_command.py",
+    "source": "tools/duck_map_navigation/calibrated_native_command.py",
+    "sha256": "dee7e89a01c36d04e20e5858fba88441135e05377d8ccf5fb91844810a8d1408",
+    "release_sha256": "dee7e89a01c36d04e20e5858fba88441135e05377d8ccf5fb91844810a8d1408"
+  },
+  {
+    "path": "tools/duck_map_navigation/compare_response_curves.py",
+    "source": "tools/duck_map_navigation/compare_response_curves.py",
+    "sha256": "dae61fae24c6ac5a9a92d6dc335f42e762b25eb6665031de871013272b1d17f0",
+    "release_sha256": "dae61fae24c6ac5a9a92d6dc335f42e762b25eb6665031de871013272b1d17f0"
+  },
+  {
+    "path": "tools/duck_map_navigation/continue_official_field_training.py",
+    "source": "tools/duck_map_navigation/continue_official_field_training.py",
+    "sha256": "08d2f7fd26c34fa94389679a488be9a1ccd76c8f650d36107d223644bf193209",
+    "release_sha256": "08d2f7fd26c34fa94389679a488be9a1ccd76c8f650d36107d223644bf193209"
+  },
+  {
+    "path": "tools/duck_map_navigation/controller_selection.js",
+    "source": "tools/duck_map_navigation/controller_selection.js",
+    "sha256": "a033d5a12d356dbe9876beb81f3f039d2dc1875f24a611dc6fce7e7e665dd84b",
+    "release_sha256": "a033d5a12d356dbe9876beb81f3f039d2dc1875f24a611dc6fce7e7e665dd84b"
+  },
+  {
+    "path": "tools/duck_map_navigation/evaluate_isaac_navigation.py",
+    "source": "tools/duck_map_navigation/evaluate_isaac_navigation.py",
+    "sha256": "54d5ffe04c09c16f135bc14085741548ccf0bfa722513b5d69f73cb36ea15487",
+    "release_sha256": "54d5ffe04c09c16f135bc14085741548ccf0bfa722513b5d69f73cb36ea15487"
+  },
+  {
+    "path": "tools/duck_map_navigation/evaluate_r9d_candidates.py",
+    "source": "tools/duck_map_navigation/evaluate_r9d_candidates.py",
+    "sha256": "df5ee0a9d5b4ef0556dadb4a7c9d8dc34acc37244711b3ef62cf802125fea5f8",
+    "release_sha256": "df5ee0a9d5b4ef0556dadb4a7c9d8dc34acc37244711b3ef62cf802125fea5f8"
+  },
+  {
+    "path": "tools/duck_map_navigation/evaluate_sustained_response.py",
+    "source": "tools/duck_map_navigation/evaluate_sustained_response.py",
+    "sha256": "5d5bdd530be8929521c9ba40fe7e8860bc693864649262d3fa28ac9e5a448f8f",
+    "release_sha256": "5d5bdd530be8929521c9ba40fe7e8860bc693864649262d3fa28ac9e5a448f8f"
+  },
+  {
+    "path": "tools/duck_map_navigation/evaluate_transition_response.py",
+    "source": "tools/duck_map_navigation/evaluate_transition_response.py",
+    "sha256": "d181555ba6073f5482d3f7340e2263caf1a128b353c2b89f8b0ac40f60b3557f",
+    "release_sha256": "d181555ba6073f5482d3f7340e2263caf1a128b353c2b89f8b0ac40f60b3557f"
+  },
+  {
+    "path": "tools/duck_map_navigation/export_duck1_walker.py",
+    "source": "tools/duck_map_navigation/export_duck1_walker.py",
+    "sha256": "f8d8332e393d3e0dcffd713f69b4373987465c4a4595856768ee6a0af9b4f1d8",
+    "release_sha256": "f8d8332e393d3e0dcffd713f69b4373987465c4a4595856768ee6a0af9b4f1d8"
+  },
+  {
+    "path": "tools/duck_map_navigation/export_rl_checkpoint.py",
+    "source": "tools/duck_map_navigation/export_rl_checkpoint.py",
+    "sha256": "6c63df055eb24afc62d8f133f1eeed8e26000f3923417bade80d8b4eb4156b06",
+    "release_sha256": "6c63df055eb24afc62d8f133f1eeed8e26000f3923417bade80d8b4eb4156b06"
+  },
+  {
+    "path": "tools/duck_map_navigation/export_stand_handoff.py",
+    "source": "tools/duck_map_navigation/export_stand_handoff.py",
+    "sha256": "c892b5a628172383ddf9e4304ab1965a4b8ead066245e26f95a759f19ef20332",
+    "release_sha256": "c892b5a628172383ddf9e4304ab1965a4b8ead066245e26f95a759f19ef20332"
+  },
+  {
+    "path": "tools/duck_map_navigation/fault_review_video.py",
+    "source": "tools/duck_map_navigation/fault_review_video.py",
+    "sha256": "06c617e269449c9fdccab9da77b27025069a6d57cb2cdeba5192a387790c0e76",
+    "release_sha256": "06c617e269449c9fdccab9da77b27025069a6d57cb2cdeba5192a387790c0e76"
+  },
+  {
+    "path": "tools/duck_map_navigation/fetch_official_navigation_assets.py",
+    "source": "tools/duck_map_navigation/fetch_official_navigation_assets.py",
+    "sha256": "98cec5793ab0cd3afd67dee8bd1344da235e265985528e91bf22565a50c176cf",
+    "release_sha256": "98cec5793ab0cd3afd67dee8bd1344da235e265985528e91bf22565a50c176cf"
+  },
+  {
+    "path": "tools/duck_map_navigation/finalize_arrival_stand_review.py",
+    "source": "tools/duck_map_navigation/finalize_arrival_stand_review.py",
+    "sha256": "828582fd150727b8a7915e7d313df30390f0d889ba8f44e58931a94966f8b428",
+    "release_sha256": "828582fd150727b8a7915e7d313df30390f0d889ba8f44e58931a94966f8b428"
+  },
+  {
+    "path": "tools/duck_map_navigation/finalize_proven_r8h.py",
+    "source": "tools/duck_map_navigation/finalize_proven_r8h.py",
+    "sha256": "dfe8cd962b14c1bb233469951fc42942c3c088249a14aafd4dbcb27c7bdc79b2",
+    "release_sha256": "dfe8cd962b14c1bb233469951fc42942c3c088249a14aafd4dbcb27c7bdc79b2"
+  },
+  {
+    "path": "tools/duck_map_navigation/finish_rl_validation.py",
+    "source": "tools/duck_map_navigation/finish_rl_validation.py",
+    "sha256": "6d5aed7a9b25c42d5a80ceadd3d95a60cdb2be15eb09cdbd0ab36dbc2abea11b",
+    "release_sha256": "6d5aed7a9b25c42d5a80ceadd3d95a60cdb2be15eb09cdbd0ab36dbc2abea11b"
+  },
+  {
+    "path": "tools/duck_map_navigation/finish_turn_envelope_navigation.py",
+    "source": "tools/duck_map_navigation/finish_turn_envelope_navigation.py",
+    "sha256": "f0aa6664f85db2bca6a354dc323b1c7a2ac60e26975fa3adfb662a21600ba8c5",
+    "release_sha256": "738b5255864eda6247ed865aa1965338479134bd4000e46d3b82fe5e93066bd9"
+  },
+  {
+    "path": "tools/duck_map_navigation/fit_native_response_curve.py",
+    "source": "tools/duck_map_navigation/fit_native_response_curve.py",
+    "sha256": "4fde97710700f072894a75ac5f491d8f9ba07be0e6029e6a0e68f7e77948214e",
+    "release_sha256": "4fde97710700f072894a75ac5f491d8f9ba07be0e6029e6a0e68f7e77948214e"
+  },
+  {
+    "path": "tools/duck_map_navigation/gyro_response_control.py",
+    "source": "tools/duck_map_navigation/gyro_response_control.py",
+    "sha256": "fb11c9c19d6b1e4cc8ebd7816687607d38443f3218c32efddbb3d9d780c28c84",
+    "release_sha256": "fb11c9c19d6b1e4cc8ebd7816687607d38443f3218c32efddbb3d9d780c28c84"
+  },
+  {
+    "path": "tools/duck_map_navigation/isolated_handoff_probe.rs",
+    "source": "tools/duck_map_navigation/isolated_handoff_probe.rs",
+    "sha256": "8b49618c6c2c8f2822c80087683e79bf5b25615592d8a643df4d4e160e71d89b",
+    "release_sha256": "0ea974c467d4574c04bac9404c26c71e44f29c1088835918a8c71f2dcf5d4401"
+  },
+  {
+    "path": "tools/duck_map_navigation/leg_navigation.py",
+    "source": "tools/duck_map_navigation/leg_navigation.py",
+    "sha256": "97f3f97eb2d4cd4c26adb390114fc78ac06f4b09440a02acc0543a0894104c22",
+    "release_sha256": "af8a1a676c0cfe8db5d617e91513649070eef189d76fefd83df3c01ce6116323"
+  },
+  {
+    "path": "tools/duck_map_navigation/localization_confidence.py",
+    "source": "tools/duck_map_navigation/localization_confidence.py",
+    "sha256": "0c6d41eea04b3ceee99dd6f3478d32375cdafd11c4ad8da7421c722c4c101e1c",
+    "release_sha256": "0c6d41eea04b3ceee99dd6f3478d32375cdafd11c4ad8da7421c722c4c101e1c"
+  },
+  {
+    "path": "tools/duck_map_navigation/manual_stop.py",
+    "source": "tools/duck_map_navigation/manual_stop.py",
+    "sha256": "039a08acb5a52488f65d68225f4af88bf6bcf28e32acd683687edb4f237e62ba",
+    "release_sha256": "361c36a1ee94da56f441e85d6266a70a342859ec2790236f62721e2db84788a3"
+  },
+  {
+    "path": "tools/duck_map_navigation/map_navigation.py",
+    "source": "tools/duck_map_navigation/map_navigation.py",
+    "sha256": "2864f62b7a1af28ce57010f175011fe42c37b80b79ae11fe4e57d8942220315e",
+    "release_sha256": "a958f14b0b170bc694ba8124840d62928dea39c1c1ad50b6b5286983be1f5c31"
+  },
+  {
+    "path": "tools/duck_map_navigation/metric_review.py",
+    "source": "tools/duck_map_navigation/metric_review.py",
+    "sha256": "d234c16afd4921c5c6e572f835b8e233a9ab0dd437d7e05e3ef68033ecdcd2f1",
+    "release_sha256": "d234c16afd4921c5c6e572f835b8e233a9ab0dd437d7e05e3ef68033ecdcd2f1"
+  },
+  {
+    "path": "tools/duck_map_navigation/metric_review_video.py",
+    "source": "tools/duck_map_navigation/metric_review_video.py",
+    "sha256": "e629a19a5caf5a6edf2758498a1d65aec5a63dbbc3219dbab0e3b45b466be1bd",
+    "release_sha256": "e629a19a5caf5a6edf2758498a1d65aec5a63dbbc3219dbab0e3b45b466be1bd"
+  },
+  {
+    "path": "tools/duck_map_navigation/native_command_transfer.py",
+    "source": "tools/duck_map_navigation/native_command_transfer.py",
+    "sha256": "0a4acbdc2c2c77d9bf6821b62f9feb0d9a12e72d47d9677e15fe9e108960fd4b",
+    "release_sha256": "0a4acbdc2c2c77d9bf6821b62f9feb0d9a12e72d47d9677e15fe9e108960fd4b"
+  },
+  {
+    "path": "tools/duck_map_navigation/native_handoff.py",
+    "source": "tools/duck_map_navigation/native_handoff.py",
+    "sha256": "797d167e06355246d83ebfedb942148c827bfe2b964ed74279f6a5baa61d51cf",
+    "release_sha256": "797d167e06355246d83ebfedb942148c827bfe2b964ed74279f6a5baa61d51cf"
+  },
+  {
+    "path": "tools/duck_map_navigation/native_handoff_probe.rs",
+    "source": "tools/duck_map_navigation/native_handoff_probe.rs",
+    "sha256": "b2fd317480acffd4721258adc5a5ab9d4a5185c25d923efc41a64b6094ad9eac",
+    "release_sha256": "b2fd317480acffd4721258adc5a5ab9d4a5185c25d923efc41a64b6094ad9eac"
+  },
+  {
+    "path": "tools/duck_map_navigation/navigation.html",
+    "source": "tools/duck_map_navigation/navigation.html",
+    "sha256": "f4e3befc6459e1544f9730e03dac54b0962ba88eaf1894c727f6b52e224a1051",
+    "release_sha256": "51fc31b4ff872960ec023d99f46aa59d9248293d4fec245b4e3d0c95f3c0cd2a"
+  },
+  {
+    "path": "tools/duck_map_navigation/navigation_ablation_profiles.py",
+    "source": "tools/duck_map_navigation/navigation_ablation_profiles.py",
+    "sha256": "a90ede3e033aa9c91f0b053fdf95bbcef0cf972a1cd50fc338b84bb2c9a48df7",
+    "release_sha256": "a90ede3e033aa9c91f0b053fdf95bbcef0cf972a1cd50fc338b84bb2c9a48df7"
+  },
+  {
+    "path": "tools/duck_map_navigation/navigation_contact_audit.py",
+    "source": "tools/duck_map_navigation/navigation_contact_audit.py",
+    "sha256": "043b6f2007af2210ef5dfe10fccf4fe0fb388b35f41dc35c18ae3b0e39e6ee96",
+    "release_sha256": "043b6f2007af2210ef5dfe10fccf4fe0fb388b35f41dc35c18ae3b0e39e6ee96"
+  },
+  {
+    "path": "tools/duck_map_navigation/navigation_response_control.py",
+    "source": "tools/duck_map_navigation/navigation_response_control.py",
+    "sha256": "928421463612f0ea1b112cd6a40f168c486cb7302c3f1caa7a43c80c63da045e",
+    "release_sha256": "928421463612f0ea1b112cd6a40f168c486cb7302c3f1caa7a43c80c63da045e"
+  },
+  {
+    "path": "tools/duck_map_navigation/navigation_response_probe.py",
+    "source": "tools/duck_map_navigation/navigation_response_probe.py",
+    "sha256": "ca7778d647d5015194893b800d95b83082c80b9991c526ea0c40c3ee9e1e331b",
+    "release_sha256": "ca7778d647d5015194893b800d95b83082c80b9991c526ea0c40c3ee9e1e331b"
+  },
+  {
+    "path": "tools/duck_map_navigation/navigation_tof.py",
+    "source": "tools/duck_map_navigation/navigation_tof.py",
+    "sha256": "17a56d9a88c6db137823533ba29d6e94bb4ffb52d881b7e19520af24ce5bfe4b",
+    "release_sha256": "820a6e5b3cccfb6c2d9aed5ec75215d50d6950f959817b789eae7326340f01e2"
+  },
+  {
+    "path": "tools/duck_map_navigation/navigation_transition_probe.py",
+    "source": "tools/duck_map_navigation/navigation_transition_probe.py",
+    "sha256": "322023295d7631a56c5d3304cbb20cf509ab32910541930eaaa39ca14f988609",
+    "release_sha256": "322023295d7631a56c5d3304cbb20cf509ab32910541930eaaa39ca14f988609"
+  },
+  {
+    "path": "tools/duck_map_navigation/official_deployment_sim.py",
+    "source": "tools/duck_map_navigation/official_deployment_sim.py",
+    "sha256": "9cc71e520435da8ec9c8c2e71d1099399d7ef231596a528a9e59b1aba27f9eaa",
+    "release_sha256": "9cc71e520435da8ec9c8c2e71d1099399d7ef231596a528a9e59b1aba27f9eaa"
+  },
+  {
+    "path": "tools/duck_map_navigation/official_navigation.py",
+    "source": "tools/duck_map_navigation/official_navigation.py",
+    "sha256": "e2912f66a83be82d878759105c4fbd37d016ca9e14f52883a429d19d5cb60c66",
+    "release_sha256": "7e601e3e85159e95cc731016f961fbd5617918debd53223988f671062bc111ac"
+  },
+  {
+    "path": "tools/duck_map_navigation/optimize_proven_r8g.py",
+    "source": "tools/duck_map_navigation/optimize_proven_r8g.py",
+    "sha256": "3adf02ecda756579c2839128954f1094b0d8ecf22f5aa85a3a18da57f4737404",
+    "release_sha256": "3adf02ecda756579c2839128954f1094b0d8ecf22f5aa85a3a18da57f4737404"
+  },
+  {
+    "path": "tools/duck_map_navigation/optimize_proven_r8h.py",
+    "source": "tools/duck_map_navigation/optimize_proven_r8h.py",
+    "sha256": "08d15bb2edbceb102704e6bf095a218fb753b7707ae29cd87e4c44f0c1044979",
+    "release_sha256": "08d15bb2edbceb102704e6bf095a218fb753b7707ae29cd87e4c44f0c1044979"
+  },
+  {
+    "path": "tools/duck_map_navigation/package_fault_review.py",
+    "source": "tools/duck_map_navigation/package_fault_review.py",
+    "sha256": "ed8a41e7b258cdbf3eb62fa0ba6bf21c0f1728a6f4590524d50aa6ffb0b378ff",
+    "release_sha256": "19d1d64aa400afd968672a2d9b434fb63a18691c547ae7bb448bc4adc1cf0c6e"
+  },
+  {
+    "path": "tools/duck_map_navigation/package_navigation_videos.py",
+    "source": "tools/duck_map_navigation/package_navigation_videos.py",
+    "sha256": "22adabad0a7af132b8ed74d31aa6706042653e662cdb4b6c560dd21339c34ea8",
+    "release_sha256": "22adabad0a7af132b8ed74d31aa6706042653e662cdb4b6c560dd21339c34ea8"
+  },
+  {
+    "path": "tools/duck_map_navigation/planar_imu_yaw.py",
+    "source": "tools/duck_map_navigation/planar_imu_yaw.py",
+    "sha256": "91838605bc9945db9f50b4e8f29e0a0a2ea624bf53f3e6cbf5bc9f0736b0553b",
+    "release_sha256": "91838605bc9945db9f50b4e8f29e0a0a2ea624bf53f3e6cbf5bc9f0736b0553b"
+  },
+  {
+    "path": "tools/duck_map_navigation/planner.py",
+    "source": "tools/duck_map_navigation/planner.py",
+    "sha256": "16d38ddcf1930522be1bf3ffb9ea80f2b9c4381428d12b5e8b526dbe0861c8c2",
+    "release_sha256": "16d38ddcf1930522be1bf3ffb9ea80f2b9c4381428d12b5e8b526dbe0861c8c2"
+  },
+  {
+    "path": "tools/duck_map_navigation/prefetch_envelope_reference.py",
+    "source": "tools/duck_map_navigation/prefetch_envelope_reference.py",
+    "sha256": "04d4ef066d0b03a9ed3e2e45c4dd9527928b4e9f2ee6c367aed0e5ce507a8f36",
+    "release_sha256": "2afbdb1f0d97e25455ab928028001f6ef5c0d0198d57e4f970382dfacd388f44"
+  },
+  {
+    "path": "tools/duck_map_navigation/prefetch_feedback_reference.py",
+    "source": "tools/duck_map_navigation/prefetch_feedback_reference.py",
+    "sha256": "b7bc07cf4ede3eddfd72f167c87476c722edb55ed2dfea9df7512c1404824e9d",
+    "release_sha256": "b7bc07cf4ede3eddfd72f167c87476c722edb55ed2dfea9df7512c1404824e9d"
+  },
+  {
+    "path": "tools/duck_map_navigation/prefetch_focus_reference.py",
+    "source": "tools/duck_map_navigation/prefetch_focus_reference.py",
+    "sha256": "2b4750cf5a31fe634c296223d2696c04760ac7475f42d2c6a4372b36b67ac0be",
+    "release_sha256": "406c91cb8619772176b3d372940343c75aedd49f470e07119e1ff9ade346fd38"
+  },
+  {
+    "path": "tools/duck_map_navigation/proven_gait_sim.py",
+    "source": "tools/duck_map_navigation/proven_gait_sim.py",
+    "sha256": "b8b98a9c8bc1efefb8ef220e3c190199cbc33a9ef46a6df4ada2d3fdd6c49c8f",
+    "release_sha256": "b8b98a9c8bc1efefb8ef220e3c190199cbc33a9ef46a6df4ada2d3fdd6c49c8f"
+  },
+  {
+    "path": "tools/duck_map_navigation/proven_goal_commands.py",
+    "source": "tools/duck_map_navigation/proven_goal_commands.py",
+    "sha256": "a3e251e34d6dde7b51b8b3b2d49e549aa6e3c68dbcab615cc90965595a3a9558",
+    "release_sha256": "a3e251e34d6dde7b51b8b3b2d49e549aa6e3c68dbcab615cc90965595a3a9558"
+  },
+  {
+    "path": "tools/duck_map_navigation/proven_walker_probe.rs",
+    "source": "tools/duck_map_navigation/proven_walker_probe.rs",
+    "sha256": "d98290ca8e183a84eb77c6b0e66a15678207c552547c6b3219a3d9f2c4651245",
+    "release_sha256": "d98290ca8e183a84eb77c6b0e66a15678207c552547c6b3219a3d9f2c4651245"
+  },
+  {
+    "path": "tools/duck_map_navigation/refine_response_map.py",
+    "source": "tools/duck_map_navigation/refine_response_map.py",
+    "sha256": "0392d52d627c822a4b9d0814c1679861c7c20004097a0d6f6daab42ba57a7daf",
+    "release_sha256": "0392d52d627c822a4b9d0814c1679861c7c20004097a0d6f6daab42ba57a7daf"
+  },
+  {
+    "path": "tools/duck_map_navigation/relative_acceptance.py",
+    "source": "tools/duck_map_navigation/relative_acceptance.py",
+    "sha256": "1269470a22e2ada9bc33855e3c503dd1be1e8b2f5b4ae1442041d3f1fda40bb4",
+    "release_sha256": "1269470a22e2ada9bc33855e3c503dd1be1e8b2f5b4ae1442041d3f1fda40bb4"
+  },
+  {
+    "path": "tools/duck_map_navigation/rgbd_spikes.py",
+    "source": "tools/duck_map_navigation/rgbd_spikes.py",
+    "sha256": "ccee0a7b7bc592a85eb652a70f5ebcab7acc0799357f13ac230b93e69e102b59",
+    "release_sha256": "a366429c45bcea8ba7ea982eee960019421b711529094ac7ca4e3606ccf2ee9a"
+  },
+  {
+    "path": "tools/duck_map_navigation/rl_map_navigation.py",
+    "source": "tools/duck_map_navigation/rl_map_navigation.py",
+    "sha256": "2f349c9ca0c0d85c2a701bf4a77a9976142b376107e63ad7857c2bba40b79d06",
+    "release_sha256": "2f349c9ca0c0d85c2a701bf4a77a9976142b376107e63ad7857c2bba40b79d06"
+  },
+  {
+    "path": "tools/duck_map_navigation/rl_navigation.py",
+    "source": "tools/duck_map_navigation/rl_navigation.py",
+    "sha256": "64ceff703147e218bc121c58245e3220acd2de240ac18611262dfe9323381090",
+    "release_sha256": "64ceff703147e218bc121c58245e3220acd2de240ac18611262dfe9323381090"
+  },
+  {
+    "path": "tools/duck_map_navigation/rl_obstacle_fixtures.py",
+    "source": "tools/duck_map_navigation/rl_obstacle_fixtures.py",
+    "sha256": "9976a4e7b4a0ef53e09bd3df530b7df377aa57129dabac35aa8267071345da4d",
+    "release_sha256": "9976a4e7b4a0ef53e09bd3df530b7df377aa57129dabac35aa8267071345da4d"
+  },
+  {
+    "path": "tools/duck_map_navigation/rl_policy_server.py",
+    "source": "tools/duck_map_navigation/rl_policy_server.py",
+    "sha256": "ef6dec15eeba7532de09185791b9270e9360c8cbbdcd5b9b14fa8c472bce3aac",
+    "release_sha256": "ef6dec15eeba7532de09185791b9270e9360c8cbbdcd5b9b14fa8c472bce3aac"
+  },
+  {
+    "path": "tools/duck_map_navigation/rl_transport.py",
+    "source": "tools/duck_map_navigation/rl_transport.py",
+    "sha256": "5a98211667250f102c9bffa7e4ddfb68922d9226558a7f29905fcfa40adf5b23",
+    "release_sha256": "5a98211667250f102c9bffa7e4ddfb68922d9226558a7f29905fcfa40adf5b23"
+  },
+  {
+    "path": "tools/duck_map_navigation/rl_upstream.py",
+    "source": "tools/duck_map_navigation/rl_upstream.py",
+    "sha256": "d69076c62894b035a4a059bcc9b51c934fcf826347a78bc61065c1c601a738ee",
+    "release_sha256": "d69076c62894b035a4a059bcc9b51c934fcf826347a78bc61065c1c601a738ee"
+  },
+  {
+    "path": "tools/duck_map_navigation/rl_upstream_LICENSE.txt",
+    "source": "tools/duck_map_navigation/rl_upstream_LICENSE.txt",
+    "sha256": "932e8d7120d38062d68754314b8be64380bc8236eb012626f9c6c1353d6dc9df",
+    "release_sha256": "932e8d7120d38062d68754314b8be64380bc8236eb012626f9c6c1353d6dc9df"
+  },
+  {
+    "path": "tools/duck_map_navigation/rollback_isolated_handoff.py",
+    "source": "tools/duck_map_navigation/rollback_isolated_handoff.py",
+    "sha256": "6d056a9532312f431e9296a118770cf47f06ea0ed123dc020ece1960787f5338",
+    "release_sha256": "a8130859b507d36c93f0b5f87587f41baff221d7ee1fed4bb97b8006d61ce4bd"
+  },
+  {
+    "path": "tools/duck_map_navigation/rollback_native_handoff.py",
+    "source": "tools/duck_map_navigation/rollback_native_handoff.py",
+    "sha256": "bc4e39ba5c495cfd2c6d187e149d9155b7822615b1f1df02921120f56bbb6ec2",
+    "release_sha256": "bc4e39ba5c495cfd2c6d187e149d9155b7822615b1f1df02921120f56bbb6ec2"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_adapter_audit.py",
+    "source": "tools/duck_map_navigation/run_adapter_audit.py",
+    "sha256": "43716239b17d11b8f68010ef198610b054f1f7736b518f232c003d1c857ed1fe",
+    "release_sha256": "43716239b17d11b8f68010ef198610b054f1f7736b518f232c003d1c857ed1fe"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_corrected_training.py",
+    "source": "tools/duck_map_navigation/run_corrected_training.py",
+    "sha256": "3e0311e3d5c5bbad365ba83904bd252531699a020ae87f4c59de42ccfdb34ae2",
+    "release_sha256": "acfa1fe75b88e66b4f1cc4196a0981185e2c90835303c4b2f504e18f84086844"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_dense_response.py",
+    "source": "tools/duck_map_navigation/run_dense_response.py",
+    "sha256": "ea1a8cf0f23a76bb1a2a4a9b832deea22dfa48100133bb1457d84837fecc40fb",
+    "release_sha256": "ea1a8cf0f23a76bb1a2a4a9b832deea22dfa48100133bb1457d84837fecc40fb"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_envelope_validation.py",
+    "source": "tools/duck_map_navigation/run_envelope_validation.py",
+    "sha256": "c59e4974450b66c5b41fb969a07428fd5b41b8a431cd511b2c31d76c5a19c575",
+    "release_sha256": "b3fb24b3a5bdaf6ef9f4a55717396b99d5b07f1f1b7df8334cf24b06734f7fc3"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_feedback_stop_validation.py",
+    "source": "tools/duck_map_navigation/run_feedback_stop_validation.py",
+    "sha256": "073556bd2d24efdc9a0e8652b467e0d5e171dc13d5ea02b5666b63386a4990e3",
+    "release_sha256": "297b998cd043d7893caf00945ae1000e7fc7cd14cc26d2ca18a8b0e0c22a4b5c"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_feedback_validation.py",
+    "source": "tools/duck_map_navigation/run_feedback_validation.py",
+    "sha256": "079d737bcb24af4067e810c026208f6fbfe7fd4db81afcca1bc626039f26395e",
+    "release_sha256": "079d737bcb24af4067e810c026208f6fbfe7fd4db81afcca1bc626039f26395e"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_integral_response.py",
+    "source": "tools/duck_map_navigation/run_integral_response.py",
+    "sha256": "054565e285090b85ef192331e7870e8921b0b7a62f647bd6f9e317ca7066c22d",
+    "release_sha256": "054565e285090b85ef192331e7870e8921b0b7a62f647bd6f9e317ca7066c22d"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_official_baseline_comparison.py",
+    "source": "tools/duck_map_navigation/run_official_baseline_comparison.py",
+    "sha256": "4df937123d0fea1f8f4943f5f58b849382e1c297fd47727080eb29eb13c9a616",
+    "release_sha256": "4df937123d0fea1f8f4943f5f58b849382e1c297fd47727080eb29eb13c9a616"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_official_field_validation.py",
+    "source": "tools/duck_map_navigation/run_official_field_validation.py",
+    "sha256": "feda20ca8e6e1dd76652892e5ff7977c8699d934bd9a69751b158ff588e30dfc",
+    "release_sha256": "feda20ca8e6e1dd76652892e5ff7977c8699d934bd9a69751b158ff588e30dfc"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_pc_rl.py",
+    "source": "tools/duck_map_navigation/run_pc_rl.py",
+    "sha256": "beb252581c5d21baf875686c27ef892acc2532cc68ed927898627c36c59964f0",
+    "release_sha256": "beb252581c5d21baf875686c27ef892acc2532cc68ed927898627c36c59964f0"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_r6_diagnostics.py",
+    "source": "tools/duck_map_navigation/run_r6_diagnostics.py",
+    "sha256": "a487bee2032e802d61e95387cc94babe3facbafed589ec10e3a830c781f80331",
+    "release_sha256": "a487bee2032e802d61e95387cc94babe3facbafed589ec10e3a830c781f80331"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_r7_handoff_followup.py",
+    "source": "tools/duck_map_navigation/run_r7_handoff_followup.py",
+    "sha256": "a64a7d73dfd3cbe200d8b6863ab869579cd8e9f41531171b01c6b3ca0d4985ed",
+    "release_sha256": "a64a7d73dfd3cbe200d8b6863ab869579cd8e9f41531171b01c6b3ca0d4985ed"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_r7_hold_comparison.py",
+    "source": "tools/duck_map_navigation/run_r7_hold_comparison.py",
+    "sha256": "27d4b957b9ae256b54018afb075b2ff78a2aa86c9bc5d0abdd00fbc5e90c87d3",
+    "release_sha256": "27d4b957b9ae256b54018afb075b2ff78a2aa86c9bc5d0abdd00fbc5e90c87d3"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_r7_progress_review.py",
+    "source": "tools/duck_map_navigation/run_r7_progress_review.py",
+    "sha256": "5b5627f2ac4c0f9642f0c1f66933ac5813b14631d5660b39ffc700ac61f6dbd7",
+    "release_sha256": "5b5627f2ac4c0f9642f0c1f66933ac5813b14631d5660b39ffc700ac61f6dbd7"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_r9_response_validation.py",
+    "source": "tools/duck_map_navigation/run_r9_response_validation.py",
+    "sha256": "4ddb003ec97e4186fba20832616895a4b4cbb916d74c842088ca937f19db3923",
+    "release_sha256": "4ddb003ec97e4186fba20832616895a4b4cbb916d74c842088ca937f19db3923"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_response_curve.py",
+    "source": "tools/duck_map_navigation/run_response_curve.py",
+    "sha256": "b38d0c8ce94ab8cae9aa8e3d6f0606e515fcd150a3f9bc8c64e23508e3196bdc",
+    "release_sha256": "b38d0c8ce94ab8cae9aa8e3d6f0606e515fcd150a3f9bc8c64e23508e3196bdc"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_rl_training_job.py",
+    "source": "tools/duck_map_navigation/run_rl_training_job.py",
+    "sha256": "66f46ab52f1ab6ed3125e4014dd0f9686f4e63cc14a2d50fb3a9d463dd18f521",
+    "release_sha256": "66f46ab52f1ab6ed3125e4014dd0f9686f4e63cc14a2d50fb3a9d463dd18f521"
+  },
+  {
+    "path": "tools/duck_map_navigation/run_sustained_diagnostic.py",
+    "source": "tools/duck_map_navigation/run_sustained_diagnostic.py",
+    "sha256": "c7efce4c3fe3bb0dc98c8a9ac6bc2d4279a91f545762c6c71d68a36b93c77bfe",
+    "release_sha256": "c7efce4c3fe3bb0dc98c8a9ac6bc2d4279a91f545762c6c71d68a36b93c77bfe"
+  },
+  {
+    "path": "tools/duck_map_navigation/runtime_handoff.py",
+    "source": "tools/duck_map_navigation/runtime_handoff.py",
+    "sha256": "a78c53e71c18aabdd1452852d125360e813244c0ebc54169ddc78193aacec15a",
+    "release_sha256": "a78c53e71c18aabdd1452852d125360e813244c0ebc54169ddc78193aacec15a"
+  },
+  {
+    "path": "tools/duck_map_navigation/shadow_measured_rl.py",
+    "source": "tools/duck_map_navigation/shadow_measured_rl.py",
+    "sha256": "4da067e810198cd6d40882804ef37f652cc4cce940e6f1cfd2db8eb6c26425e3",
+    "release_sha256": "4da067e810198cd6d40882804ef37f652cc4cce940e6f1cfd2db8eb6c26425e3"
+  },
+  {
+    "path": "tools/duck_map_navigation/shared_control.py",
+    "source": "tools/duck_map_navigation/shared_control.py",
+    "sha256": "65aeac2896eb210969e24bea9d864dc8bed2088ad50b379a6ab32bca18fa939d",
+    "release_sha256": "80f6f46b0c1fd7f1d995d545f4f0916a6fe574b954067c09074a67b45eef1e7e"
+  },
+  {
+    "path": "tools/duck_map_navigation/shared_navigation.py",
+    "source": "tools/duck_map_navigation/shared_navigation.py",
+    "sha256": "7ad52c395f993badfb6a72a8b4efc66ee234ff304255690e6b7fa4ebf0eb393e",
+    "release_sha256": "7ad52c395f993badfb6a72a8b4efc66ee234ff304255690e6b7fa4ebf0eb393e"
+  },
+  {
+    "path": "tools/duck_map_navigation/sim_metric_rgb.py",
+    "source": "tools/duck_map_navigation/sim_metric_rgb.py",
+    "sha256": "16b3b5aea9057ef181c05f1fb4f34e9d2bae14f20005f3361622286b34b7f423",
+    "release_sha256": "16b3b5aea9057ef181c05f1fb4f34e9d2bae14f20005f3361622286b34b7f423"
+  },
+  {
+    "path": "tools/duck_map_navigation/sim_native_rgb.py",
+    "source": "tools/duck_map_navigation/sim_native_rgb.py",
+    "sha256": "167ab1ab41f7387d6e907777efe4a40167437d8cd73401ee133e234d11d9a25f",
+    "release_sha256": "167ab1ab41f7387d6e907777efe4a40167437d8cd73401ee133e234d11d9a25f"
+  },
+  {
+    "path": "tools/duck_map_navigation/sim_navigation_faults.py",
+    "source": "tools/duck_map_navigation/sim_navigation_faults.py",
+    "sha256": "52bb680850615ab03c4029ef67882acaced341a4b97963ec475e62d8bfc3e7a6",
+    "release_sha256": "52bb680850615ab03c4029ef67882acaced341a4b97963ec475e62d8bfc3e7a6"
+  },
+  {
+    "path": "tools/duck_map_navigation/sim_official_navigation.py",
+    "source": "tools/duck_map_navigation/sim_official_navigation.py",
+    "sha256": "e8ca84a5ac1cec7b1f78732adf2b0e0fcb98150abb12d9df59f743065ccfdc12",
+    "release_sha256": "e8ca84a5ac1cec7b1f78732adf2b0e0fcb98150abb12d9df59f743065ccfdc12"
+  },
+  {
+    "path": "tools/duck_map_navigation/sim_rl_navigation.py",
+    "source": "tools/duck_map_navigation/sim_rl_navigation.py",
+    "sha256": "40da6f0f7437ae451111998fd064b2e4b06614d966dd69cfebfaa72afcdcb1b8",
+    "release_sha256": "40da6f0f7437ae451111998fd064b2e4b06614d966dd69cfebfaa72afcdcb1b8"
+  },
+  {
+    "path": "tools/duck_map_navigation/static_model_probe.py",
+    "source": "tools/duck_map_navigation/static_model_probe.py",
+    "sha256": "0c4a2b371c4f0d3b5bf50a561d6f8f828fe9c2f7b7a18daf043600755b7e3e73",
+    "release_sha256": "0c4a2b371c4f0d3b5bf50a561d6f8f828fe9c2f7b7a18daf043600755b7e3e73"
+  },
+  {
+    "path": "tools/duck_map_navigation/summarize_hold_comparison.py",
+    "source": "tools/duck_map_navigation/summarize_hold_comparison.py",
+    "sha256": "e0a5e6ed09144ae11719f95ae6b7056fc7d4563667ecf593b40be4f0c158c44d",
+    "release_sha256": "e0a5e6ed09144ae11719f95ae6b7056fc7d4563667ecf593b40be4f0c158c44d"
+  },
+  {
+    "path": "tools/duck_map_navigation/unified_navigation.py",
+    "source": "tools/duck_map_navigation/unified_navigation.py",
+    "sha256": "5cd43e016cc6dd5463df900e635e7395886dfc901a14fe4ceca7d1c1addf2b32",
+    "release_sha256": "5cd43e016cc6dd5463df900e635e7395886dfc901a14fe4ceca7d1c1addf2b32"
+  },
+  {
+    "path": "tools/duck_map_navigation/upstream/LICENSE",
+    "source": "tools/duck_map_navigation/upstream/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "release_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+    "path": "tools/duck_map_navigation/upstream/autod__src__brain.rs",
+    "source": "tools/duck_map_navigation/upstream/autod__src__brain.rs",
+    "sha256": "2f290770a22cd1a2b500588f02e921c34e01534a1f7c3c309fa9c527d3dcc84d",
+    "release_sha256": "2f290770a22cd1a2b500588f02e921c34e01534a1f7c3c309fa9c527d3dcc84d"
+  },
+  {
+    "path": "tools/duck_map_navigation/upstream/autod__src__main.rs",
+    "source": "tools/duck_map_navigation/upstream/autod__src__main.rs",
+    "sha256": "99737d2e512a2cc7bb158642bf355e46ca9aa4c87ac668ee93a10e9d400321e7",
+    "release_sha256": "99737d2e512a2cc7bb158642bf355e46ca9aa4c87ac668ee93a10e9d400321e7"
+  },
+  {
+    "path": "tools/duck_map_navigation/upstream/autod__src__map.rs",
+    "source": "tools/duck_map_navigation/upstream/autod__src__map.rs",
+    "sha256": "abcb9801777c40c85d2e9c97075f3778d29c50cd712e74e1708c257a24136576",
+    "release_sha256": "abcb9801777c40c85d2e9c97075f3778d29c50cd712e74e1708c257a24136576"
+  },
+  {
+    "path": "tools/duck_map_navigation/upstream/autod__src__obstacle.rs",
+    "source": "tools/duck_map_navigation/upstream/autod__src__obstacle.rs",
+    "sha256": "2e3e16569bcfee6bfc15d4b54add948c087cfabc16694c01ad131c70f40518b5",
+    "release_sha256": "d9a5e4fe5bb62da5f243d54755bba0650293f3d4401fd676317ecae1193be300"
+  },
+  {
+    "path": "tools/duck_map_navigation/upstream/kinematics__src__tof.rs",
+    "source": "tools/duck_map_navigation/upstream/kinematics__src__tof.rs",
+    "sha256": "abacaefa9ce575829ab7c08c3331c47a49d54eab0e817e9502587cfe35a0a40e",
+    "release_sha256": "abacaefa9ce575829ab7c08c3331c47a49d54eab0e817e9502587cfe35a0a40e"
+  },
+  {
+    "path": "tools/duck_map_navigation/upstream/odometry/Cargo.toml",
+    "source": "tools/duck_map_navigation/upstream/odometry/Cargo.toml",
+    "sha256": "67eca960b2b2774656ca3e06491efa994eaa7f14bb41513053222dd91a571f7f",
+    "release_sha256": "67eca960b2b2774656ca3e06491efa994eaa7f14bb41513053222dd91a571f7f"
+  },
+  {
+    "path": "tools/duck_map_navigation/upstream/odometry/src/anchors.rs",
+    "source": "tools/duck_map_navigation/upstream/odometry/src/anchors.rs",
+    "sha256": "78c7cf86d09d27b1445fcb819aa7f01bbb0859481dbcea74ccd32e10d332f874",
+    "release_sha256": "78c7cf86d09d27b1445fcb819aa7f01bbb0859481dbcea74ccd32e10d332f874"
+  },
+  {
+    "path": "tools/duck_map_navigation/upstream/odometry/src/lib.rs",
+    "source": "tools/duck_map_navigation/upstream/odometry/src/lib.rs",
+    "sha256": "b32798676309cbbed8d84712d9217dc6da48e38e6e167fb45bb8de453c95c53b",
+    "release_sha256": "b32798676309cbbed8d84712d9217dc6da48e38e6e167fb45bb8de453c95c53b"
+  },
+  {
+    "path": "tools/duck_map_navigation/validate_handoff_pipeline.py",
+    "source": "tools/duck_map_navigation/validate_handoff_pipeline.py",
+    "sha256": "c440b32df17b0a059e9f15ea1b4713d15d81a341013371b56f30e18f0d5502f6",
+    "release_sha256": "c440b32df17b0a059e9f15ea1b4713d15d81a341013371b56f30e18f0d5502f6"
+  },
+  {
+    "path": "tools/duck_map_navigation/validate_rl_protocol.py",
+    "source": "tools/duck_map_navigation/validate_rl_protocol.py",
+    "sha256": "10e38e2b7cdc477248b9e148fb2509b381ffd89e67aad501d7b8cf4f22397b5d",
+    "release_sha256": "10e38e2b7cdc477248b9e148fb2509b381ffd89e67aad501d7b8cf4f22397b5d"
+  },
+  {
+    "path": "tools/duck_map_navigation/validate_unified_route.py",
+    "source": "tools/duck_map_navigation/validate_unified_route.py",
+    "sha256": "0071648a7ddd1f34a5b12c0c3f5a1ce73efaabb4205195990a31ce64e8c687cb",
+    "release_sha256": "0071648a7ddd1f34a5b12c0c3f5a1ce73efaabb4205195990a31ce64e8c687cb"
+  },
+  {
+    "path": "tools/duck_map_navigation/video_official_navigation.py",
+    "source": "tools/duck_map_navigation/video_official_navigation.py",
+    "sha256": "63b5d6a1302f5410e37d2cc4392efce6432c1be1eec7c52e60794a61841df9a3",
+    "release_sha256": "63b5d6a1302f5410e37d2cc4392efce6432c1be1eec7c52e60794a61841df9a3"
+  },
+  {
+    "path": "tools/duck_map_navigation/watch_navigation_review_videos.py",
+    "source": "tools/duck_map_navigation/watch_navigation_review_videos.py",
+    "sha256": "50a4f28197d9cd9ac43157365f1204f5c1513d1f86e31236ea9521fe82ea29aa",
+    "release_sha256": "50a4f28197d9cd9ac43157365f1204f5c1513d1f86e31236ea9521fe82ea29aa"
+  },
+  {
+    "path": "tools/duck_mapping/native/Cargo.lock",
+    "source": "tools/duck_mapping/native/Cargo.lock",
+    "sha256": "184c6c5de2d275f07b221ebcc13d3b20514cc7d704caa4ebbbcbb28773d1fc2f",
+    "release_sha256": "184c6c5de2d275f07b221ebcc13d3b20514cc7d704caa4ebbbcbb28773d1fc2f"
+  },
+  {
+    "path": "tools/duck_mapping/native/Cargo.toml",
+    "source": "tools/duck_mapping/native/Cargo.toml",
+    "sha256": "b8e84662e70bcbc9bd32051e5daefd5d5f91c62de8ff8569753902d9a86a3420",
+    "release_sha256": "7da694499a2317f1010b9016f2263a8e87f2b580c5df3a0c03264798c51631f9"
+  },
+  {
+    "path": "tools/duck_mapping/native/UPSTREAM.txt",
+    "source": "tools/duck_mapping/native/UPSTREAM.txt",
+    "sha256": "8580851077f054c81ef9e23a38617a0e330a02de809c8e316225fe735607bd63",
+    "release_sha256": "5a6a432a2e40e0f73963121265c1fd111b00506f0482f108989f6a14de5151da"
+  },
+  {
+    "path": "tools/duck_mapping/native/duck-ipc-proto/Cargo.toml",
+    "source": "tools/duck_mapping/native/duck-ipc-proto/Cargo.toml",
+    "sha256": "c0f16d448d0b4cd05c72272aa11a3e552d77425ff6d719724ebc5a3119452310",
+    "release_sha256": "896e5a60a53b76549f1ed7fda4d7df3a9058f3d6cb022a4c417e9034602e5e8f"
+  },
+  {
+    "path": "tools/duck_mapping/native/duck-ipc-proto/src/led.rs",
+    "source": "tools/duck_mapping/native/duck-ipc-proto/src/led.rs",
+    "sha256": "2f177a534e7bc86561b8cf3bfd301f5cdd57b9a5e4a936c0b38bd58075d43272",
+    "release_sha256": "580107f8d80735d34edd821129ce09539d59885bfe8a4b9744078015359c794f"
+  },
+  {
+    "path": "tools/duck_mapping/native/duck-ipc-proto/src/lib.rs",
+    "source": "tools/duck_mapping/native/duck-ipc-proto/src/lib.rs",
+    "sha256": "006438608d4f22c4702504fa5170596813f9634ec374200306bda29098e40b7c",
+    "release_sha256": "98e1d7359abb343ca4389366130efdb1ea6662b82a74cbab311b29def1807030"
+  },
+  {
+    "path": "tools/duck_mapping/native/duck-ipc-proto/src/vetbook.rs",
+    "source": "tools/duck_mapping/native/duck-ipc-proto/src/vetbook.rs",
+    "sha256": "992124af65122d7d3da6025b5ce79a4d4e310e2d416e4300f5497471104d3106",
+    "release_sha256": "5cb703ae5fe67531120995fff51399eb328663653be156c256768ee234a437ca"
+  },
+  {
+    "path": "tools/duck_mapping/native/kinematics/Cargo.toml",
+    "source": "tools/duck_mapping/native/kinematics/Cargo.toml",
+    "sha256": "b1b3b0e811052d9f580882d7b7f2f1189b91d6e48dda04cfe009279afb0bfde4",
+    "release_sha256": "a62537e0a9e2c12a34d469569e46d084623b27084b6a7c9289f8c2245fac7fbc"
+  },
+  {
+    "path": "tools/duck_mapping/native/kinematics/assets/alpha/robot_walk.xml",
+    "source": "tools/duck_mapping/native/kinematics/assets/alpha/robot_walk.xml",
+    "sha256": "e41f0619795a62a6f99a39c33230a7552064938ebe7b0a181368fdb5aaaef7a6",
+    "release_sha256": "078693dff3bcd5e69eb6cc483974178e1511a11f762b1a4dd00370bc5d58b8a8"
+  },
+  {
+    "path": "tools/duck_mapping/native/kinematics/src/hand.rs",
+    "source": "tools/duck_mapping/native/kinematics/src/hand.rs",
+    "sha256": "e581754042b92c1dd5c67158fbbe3607e4c8d5c24fdac5313a788937f1d67ea8",
+    "release_sha256": "ce6b4c01a88bfba34cc3f812c2b6ba9636851aa4bc931e74f8f515b452879a32"
+  },
+  {
+    "path": "tools/duck_mapping/native/kinematics/src/head.rs",
+    "source": "tools/duck_mapping/native/kinematics/src/head.rs",
+    "sha256": "3a3860a8b076be09af8e380aacb974f276ee866b327b8932ca09372e305c616b",
+    "release_sha256": "83261fe9f2648dec3e84da1c56305383a2dfb8f3ade92e788b2d2c7f23e12f25"
+  },
+  {
+    "path": "tools/duck_mapping/native/kinematics/src/lib.rs",
+    "source": "tools/duck_mapping/native/kinematics/src/lib.rs",
+    "sha256": "fda908b2cfce7387bb9366d82a4364581d645f3008e327739e62ce8f37d22d86",
+    "release_sha256": "790bad4e44a062b622de6e8134f4d9f98ac5fd4a642dafab9ae654ababe24986"
+  },
+  {
+    "path": "tools/duck_mapping/native/kinematics/src/math.rs",
+    "source": "tools/duck_mapping/native/kinematics/src/math.rs",
+    "sha256": "7a8a6d91c6e3540b02b27d98e72905a256534936b146ba21e878739286ddfa52",
+    "release_sha256": "d9f33b403eec5196e0f1d57f1ed5ab82b85c3efd1b2c2d081aef7c400eb9724f"
+  },
+  {
+    "path": "tools/duck_mapping/native/kinematics/src/mjcf.rs",
+    "source": "tools/duck_mapping/native/kinematics/src/mjcf.rs",
+    "sha256": "f61ea6e39a33fc8a29ac6eeda8a67b6b2b9c229e7c5bb71ae926f2f67f80bf95",
+    "release_sha256": "3a80ce0006e9e8c33be4f88c850516f7ea0ab0c90998be45fbd55700c2f67f2e"
+  },
+  {
+    "path": "tools/duck_mapping/native/kinematics/src/tof.rs",
+    "source": "tools/duck_mapping/native/kinematics/src/tof.rs",
+    "sha256": "1a3cd17767e60234e521e1c8cd1099b9f8a3c93a206e265c21edca15e88316d7",
+    "release_sha256": "285d2d3043163c78cb0aa14a6f54acd6bbe97b6b85d43541e0bda810662aa1dc"
+  },
+  {
+    "path": "tools/duck_mapping/native/kinematics/tests/fixtures/fk_alpha.json",
+    "source": "tools/duck_mapping/native/kinematics/tests/fixtures/fk_alpha.json",
+    "sha256": "ec47086927f1a0b6e35be3e98dbe09c0636fcac9c80eba4385666d007f9ef7ed",
+    "release_sha256": "dc7b69ac2c2bfe4c527f46bfec2ff7f5740cc4afb69676d9b4fa77f2d5885c2b"
+  },
+  {
+    "path": "tools/duck_mapping/native/kinematics/tests/fk_against_mujoco.rs",
+    "source": "tools/duck_mapping/native/kinematics/tests/fk_against_mujoco.rs",
+    "sha256": "d09027b0a3277023258b1ed2317717d202d51727ad29cfab2cb8f89b29af3e33",
+    "release_sha256": "0d5857a0e77d187316faa71e50dede6ebe448dfa94829e192598d6407ef9ada7"
+  },
+  {
+    "path": "tools/duck_mapping/native/kinematics/tests/perf_probe.rs",
+    "source": "tools/duck_mapping/native/kinematics/tests/perf_probe.rs",
+    "sha256": "a1dd792f9807528a04749a67921c76a1440363b7dd8a99d866d7e1f1b6f70e68",
+    "release_sha256": "df95426f45e23fa124c2f2cb81963ca0eb89f4e04803127c2a00f67cb0ce3891"
+  },
+  {
+    "path": "tools/duck_mapping/native/mapd/Cargo.toml",
+    "source": "tools/duck_mapping/native/mapd/Cargo.toml",
+    "sha256": "f85a2e595901045f43b738dd6cbebd2b7376cb2e7c146c4feaaaa10af42c2e6b",
+    "release_sha256": "2fd9df6d0f921b826ecdaae6edf925c2c9d95d11f468cbcf1062a645aa5ea490"
+  },
+  {
+    "path": "tools/duck_mapping/native/mapd/examples/floor_sim_eval.rs",
+    "source": "tools/duck_mapping/native/mapd/examples/floor_sim_eval.rs",
+    "sha256": "e9da8cd0022b63663dfe9f38de7b89143d12eaa884a55b3aca2eb4b64dcc068c",
+    "release_sha256": "e9da8cd0022b63663dfe9f38de7b89143d12eaa884a55b3aca2eb4b64dcc068c"
+  },
+  {
+    "path": "tools/duck_mapping/native/mapd/examples/inspect_capture.rs",
+    "source": "tools/duck_mapping/native/mapd/examples/inspect_capture.rs",
+    "sha256": "b7cbd68922d4d5c52ab7919ae75324ea4751dd6899844ea6ad4e4dc6f6c07056",
+    "release_sha256": "b7cbd68922d4d5c52ab7919ae75324ea4751dd6899844ea6ad4e4dc6f6c07056"
+  },
+  {
+    "path": "tools/duck_mapping/native/mapd/examples/replay_alpha.rs",
+    "source": "tools/duck_mapping/native/mapd/examples/replay_alpha.rs",
+    "sha256": "3bb028edce8bd0c0fc1ff127527062eebaca96af6016e4c4c6e43062feb245e5",
+    "release_sha256": "3bb028edce8bd0c0fc1ff127527062eebaca96af6016e4c4c6e43062feb245e5"
+  },
+  {
+    "path": "tools/duck_mapping/native/mapd/src/feed.rs",
+    "source": "tools/duck_mapping/native/mapd/src/feed.rs",
+    "sha256": "6a1f61615803a3a147dece4176132f52d80545d77234f4ec9fe0afc3dd5ee700",
+    "release_sha256": "6a1f61615803a3a147dece4176132f52d80545d77234f4ec9fe0afc3dd5ee700"
+  },
+  {
+    "path": "tools/duck_mapping/native/mapd/src/main.rs",
+    "source": "tools/duck_mapping/native/mapd/src/main.rs",
+    "sha256": "1b2cb53f2d4e4f5b4e2b76c052591f48bc4b9fa978d7d6c5cd60f072a6fa7182",
+    "release_sha256": "1b2cb53f2d4e4f5b4e2b76c052591f48bc4b9fa978d7d6c5cd60f072a6fa7182"
+  },
+  {
+    "path": "tools/duck_mapping/native/mapd/src/server.rs",
+    "source": "tools/duck_mapping/native/mapd/src/server.rs",
+    "sha256": "28962f5a6d37cfe83353ac82065e69612f7da447f0f0f824e38877d438f883a2",
+    "release_sha256": "818f64eedc8d2ed004705f3a0ccb0864055a36aa64242feb001d862c60ef6cd0"
+  },
+  {
+    "path": "tools/duck_mapping/native/mapd/src/stationary.rs",
+    "source": "tools/duck_mapping/native/mapd/src/stationary.rs",
+    "sha256": "55acbf6ff05024e6188c9397dbc6d12f41e8bc98d1ed906ca77b7c60e80b181a",
+    "release_sha256": "55acbf6ff05024e6188c9397dbc6d12f41e8bc98d1ed906ca77b7c60e80b181a"
+  },
+  {
+    "path": "tools/duck_mapping/native/mapd/src/store.rs",
+    "source": "tools/duck_mapping/native/mapd/src/store.rs",
+    "sha256": "6f8b924213bdd615e0319c4bc449f9a27af8c76795ee7fe8c60efd535a2e592d",
+    "release_sha256": "501bd30b94b408b806b3e5c37184e1eedc9439b7c3cf37167775ea7dd74b8118"
+  },
+  {
+    "path": "tools/duck_mapping/native/mapd/src/worker.rs",
+    "source": "tools/duck_mapping/native/mapd/src/worker.rs",
+    "sha256": "bb7958abbb013c5628c0e8ed4f92ab79b0250daba99b2f926a0bbcc40e63e1a7",
+    "release_sha256": "dcd954bc371cbcf746d7c01ca068bd330bc74015c1a863ab7478f76eb62572ee"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/Cargo.toml",
+    "source": "tools/duck_mapping/native/maploc/Cargo.toml",
+    "sha256": "4169f7b5a8ffa71757addf5344a81096b04d70af97cc2b3eddd341319eb29f19",
+    "release_sha256": "4d6ad02b4d150d945d4f96793e8ba126cd82949b6c360494ce8fca713c81899b"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/examples/diagnose_session.rs",
+    "source": "tools/duck_mapping/native/maploc/examples/diagnose_session.rs",
+    "sha256": "7703bf70de7eff5804f7809000e10371accc79b1f39580facc8b387c616e708b",
+    "release_sha256": "7703bf70de7eff5804f7809000e10371accc79b1f39580facc8b387c616e708b"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/examples/replay.rs",
+    "source": "tools/duck_mapping/native/maploc/examples/replay.rs",
+    "sha256": "1e7c5cd95f7072e948d90f0528e2ed106c39e124fc86c38652ba7b0f3dc84104",
+    "release_sha256": "568b2ebfc9021aa2d4933832ec31e2508efcc8bf7b726def0ba13324b5bdaa31"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/examples/replay_metric_feedback.rs",
+    "source": "tools/duck_mapping/native/maploc/examples/replay_metric_feedback.rs",
+    "sha256": "639c8a5cc909db435520ba13bd2dad73981591239a1221aa33f590692071faa3",
+    "release_sha256": "639c8a5cc909db435520ba13bd2dad73981591239a1221aa33f590692071faa3"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/src/field.rs",
+    "source": "tools/duck_mapping/native/maploc/src/field.rs",
+    "sha256": "f1649c02bde35988dd1b915b15f9b36ac147a8ca93072ee96b263d188cf9fab6",
+    "release_sha256": "bdab2cc8b6b7358fc4cadf8c535cb9be32535d04b2392616f68dd547a1d19381"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/src/graph.rs",
+    "source": "tools/duck_mapping/native/maploc/src/graph.rs",
+    "sha256": "d827ff24962672141ed22838656e17b76a57aca5607a96518b086615614b6715",
+    "release_sha256": "febce49ef8bdc073b7dce6602b8467bd4eea8f9fceb72a9c0e39d7732837dccb"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/src/grid.rs",
+    "source": "tools/duck_mapping/native/maploc/src/grid.rs",
+    "sha256": "9bff1200c1222ac474915b54b5b5ec8455584d6a0454fbcc019dd26bc7f9f3b7",
+    "release_sha256": "55e5f1db6eaa2f122ad402165bf79aee32d4ce761b1d78ae24ab55d7336715ce"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/src/input.rs",
+    "source": "tools/duck_mapping/native/maploc/src/input.rs",
+    "sha256": "1c57a6fac7f599ab58f15920f4a3a3ec404e72562f1f46b65364f9023dff577c",
+    "release_sha256": "aa95f0ee4164c7984f2426f097c837a1eaedc188f6a5dfe14a62b892705d0ad1"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/src/keyframe.rs",
+    "source": "tools/duck_mapping/native/maploc/src/keyframe.rs",
+    "sha256": "d65ff1976fb2f73fd619b9609e29b29c56bc1837d8869057225bd3d8ff86899c",
+    "release_sha256": "30d3ed39e09d0f199488ac88562df6801601f347932ad4dbf7f272161d417fca"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/src/lib.rs",
+    "source": "tools/duck_mapping/native/maploc/src/lib.rs",
+    "sha256": "aa50df1a36e86d4cb4c448fe61375485150b49bab2d3112f11ca67a1b65b67aa",
+    "release_sha256": "a496563f60022eae1c92692e0743605bdf3963b3e4363989958ae0b8f06ee329"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/src/mapper.rs",
+    "source": "tools/duck_mapping/native/maploc/src/mapper.rs",
+    "sha256": "8d5e0e2b4d348b8d134ae5533e7592179dc3d913366f4349f9995138b55e8225",
+    "release_sha256": "fbda924347af8c7e082cf0410bf0181a68bcacbb654c6fb49976864a59c21f5c"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/src/matcher.rs",
+    "source": "tools/duck_mapping/native/maploc/src/matcher.rs",
+    "sha256": "db4243b90a6ecb0d127549d777b278653770c23d9f85e1d69dcd405812f56645",
+    "release_sha256": "809b81e2329d6b85cba9625b0d4756bed2a20c5b39182637da3061670ade4f4e"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/src/metric.rs",
+    "source": "tools/duck_mapping/native/maploc/src/metric.rs",
+    "sha256": "129eb8e983ea7e2cedaef2b9994ae96416f0b96bff11f6a792c23a8d6e2572e6",
+    "release_sha256": "129eb8e983ea7e2cedaef2b9994ae96416f0b96bff11f6a792c23a8d6e2572e6"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/src/project.rs",
+    "source": "tools/duck_mapping/native/maploc/src/project.rs",
+    "sha256": "2c2df6e35730f64be2ad5ebe79525dbffb3ea98cd1faab09971958149c907d0f",
+    "release_sha256": "789eb36e81e897bee5d1e90d9bbd7f1bda167b737eddf9344ba60cc0c1450d9a"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/src/se2.rs",
+    "source": "tools/duck_mapping/native/maploc/src/se2.rs",
+    "sha256": "936c9eca953efacf099c3234cf2908107d11cf63145b43b11c213a72394330f8",
+    "release_sha256": "dabae487ae08bb4ee6efa98d12901e6570151ae1b5c578ef63286cd9b0d0ef6a"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/src/sim.rs",
+    "source": "tools/duck_mapping/native/maploc/src/sim.rs",
+    "sha256": "c412b79b093618a93dfc07df54e1269f6ab2d395ff98f487ccd17129181e4b46",
+    "release_sha256": "cc64e63b1249b2bd347f8888f5949c60cffe5e5bbb69d1410be696cdff8fb4b3"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/src/visual.rs",
+    "source": "tools/duck_mapping/native/maploc/src/visual.rs",
+    "sha256": "4b2cb8494eb51af12063c83a0fa6258eb2f2b3ad8f3146a5fa139314bf3b68f3",
+    "release_sha256": "075ed00d7a97175711c0f8a6ddd89fc5542202b7ee16bfe87d8d6a7cbc38f770"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/tests/known_pose.rs",
+    "source": "tools/duck_mapping/native/maploc/tests/known_pose.rs",
+    "sha256": "c1086dca64dd874a897f1a815f7cbcc27a2820f9e2c0fa1e1c9c6ea00781790e",
+    "release_sha256": "c1086dca64dd874a897f1a815f7cbcc27a2820f9e2c0fa1e1c9c6ea00781790e"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/tests/navigation_mode.rs",
+    "source": "tools/duck_mapping/native/maploc/tests/navigation_mode.rs",
+    "sha256": "c53716a9c6359a7ffa706718095549b21051ea475e4dd2f8d196bb44f466fe08",
+    "release_sha256": "c53716a9c6359a7ffa706718095549b21051ea475e4dd2f8d196bb44f466fe08"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/tests/scale.rs",
+    "source": "tools/duck_mapping/native/maploc/tests/scale.rs",
+    "sha256": "870ee14b6efac13576345a2543be513c108f091ba58f1c4b3e4de4030876b300",
+    "release_sha256": "17eb9053f74fa929612475b02b45e4400bf51d658b0d36f9f26c3683e3adc6e4"
+  },
+  {
+    "path": "tools/duck_mapping/native/maploc/tests/sim.rs",
+    "source": "tools/duck_mapping/native/maploc/tests/sim.rs",
+    "sha256": "be1d91241f1222b39f39cc8cfa95ec5e136b9d74b0c4b0af077ddd5086bd2f0d",
+    "release_sha256": "625f3acf818ef48d044a2e84222e7b071a537803aaedb1b5f22a5c582a6b64da"
+  },
+  {
+    "path": "tools/duck_mapping/native/robotd-params/Cargo.toml",
+    "source": "tools/duck_mapping/native/robotd-params/Cargo.toml",
+    "sha256": "372ab60ab0831460c3974b083598d5cc8afcc271f3ea4201e698c0a3057e5b60",
+    "release_sha256": "163bc5c7f12530b9d80084ebcc8a96e1d6f8811fae8252311363de24d9876f4b"
+  },
+  {
+    "path": "tools/duck_mapping/native/robotd-params/src/board.rs",
+    "source": "tools/duck_mapping/native/robotd-params/src/board.rs",
+    "sha256": "7199743abf0e1d79eb051b0e99a729624c07fe9a71b801aebe788b67759837ce",
+    "release_sha256": "70b82e531c43185840ada6117966942a2e14f1bb8765efc74757722abca1a3f1"
+  },
+  {
+    "path": "tools/duck_mapping/native/robotd-params/src/edit.rs",
+    "source": "tools/duck_mapping/native/robotd-params/src/edit.rs",
+    "sha256": "44d1b4c7c5e7d3d977530a03b3c795be021d28d2ad53f32f305627a46633621f",
+    "release_sha256": "5144153717c5c42602a5e237f5e48bc951b93e5194ea333fe45a6da85fe4c6b7"
+  },
+  {
+    "path": "tools/duck_mapping/native/robotd-params/src/label.rs",
+    "source": "tools/duck_mapping/native/robotd-params/src/label.rs",
+    "sha256": "dfaa2b8f252f5af1f39edb0727e4c7b0fd9d197ebc3a7bb71d93a72bebe28909",
+    "release_sha256": "934e19c530ea691247124682dc48893a00aca6fa719e420d9345dc5c4585e3a0"
+  },
+  {
+    "path": "tools/duck_mapping/native/robotd-params/src/lib.rs",
+    "source": "tools/duck_mapping/native/robotd-params/src/lib.rs",
+    "sha256": "b598b81555885b851a304c6a4308abb8825f0cce29d103b1b0b0db0be3d37bc8",
+    "release_sha256": "0ea51521ba9ff44e52d1cc594b0b7501a03f76f2667e0921f7e78799ca3bcc7f"
+  },
+  {
+    "path": "tools/duck_mapping/native/robotd-params/src/pad_axes.rs",
+    "source": "tools/duck_mapping/native/robotd-params/src/pad_axes.rs",
+    "sha256": "7530bf051ed9d2d11d7fb12a2a815a1da3ecff5e4ee2fbffc5e1727a564c797d",
+    "release_sha256": "caf33e52680b5381a85692e1b7aa1bea0acee18a993b968ba76686eb4607a14e"
+  },
+  {
+    "path": "tools/duck_mapping/native/robotd-params/src/registry.rs",
+    "source": "tools/duck_mapping/native/robotd-params/src/registry.rs",
+    "sha256": "5d20adcaa95dbb0fece6d1e6665da2bdbddf8f4da75be36924da5544625ed26e",
+    "release_sha256": "07cd63b1ee0ab5c4822103b9b6dc956e1f3d6f6550163d8d39e34aa0ce3a67b8"
+  },
+  {
+    "path": "tools/duck_mapping/native/robotd-params/src/serial.rs",
+    "source": "tools/duck_mapping/native/robotd-params/src/serial.rs",
+    "sha256": "25e4f1d65171eeadb083c6e3ee470d15c115626a5a7cb5ca4e0a84d50ef3fd76",
+    "release_sha256": "3057383ebb827019ac8cb909d947926b1cca913398883583785972358887a7d8"
+  },
+  {
     "path": "tools/duck_navigation/azure_vlm.py",
     "source": "tools/duck_navigation/azure_vlm.py",
     "sha256": "87e2a2c78ace07c36765cd7ecdc071bf2a635cc69d63f9437d28ac3179bad9b8",
@@ -3102,16 +4128,130 @@
     "release_sha256": "602c80498f19afc7fed60060cfb93292631eedbb31426a1b1af4550fb4c201b2"
   },
   {
+    "path": "tools/radxa_media/native_laser/Cargo.lock",
+    "source": "tools/radxa_media/native_laser/Cargo.lock",
+    "sha256": "c77be02100e73b4353027a9fe7ec5f3d2548b9ce92ec3dbaa8102aa1323c1ca7",
+    "release_sha256": "c77be02100e73b4353027a9fe7ec5f3d2548b9ce92ec3dbaa8102aa1323c1ca7"
+  },
+  {
     "path": "tools/radxa_media/native_laser/Cargo.toml",
     "source": "tools/radxa_media/native_laser/Cargo.toml",
     "sha256": "f2ff13d46a06192f5460706bc08428dd3181a3923df9008f72988d6352ec7f01",
     "release_sha256": "ec70e0c27beb6a37c2953b1e433cba872d6a36058b7b2be8a6f51ce3ff90e8db"
   },
   {
+    "path": "tools/radxa_media/native_laser/LICENSE",
+    "source": "tools/radxa_media/native_laser/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "release_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/NOTICE.txt",
+    "source": "tools/radxa_media/native_laser/NOTICE.txt",
+    "sha256": "facff910b5d29d447f95cf00d6a37443cdbe9de2c5b4abd59e0068a33c5d9c75",
+    "release_sha256": "facff910b5d29d447f95cf00d6a37443cdbe9de2c5b4abd59e0068a33c5d9c75"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/README.txt",
+    "source": "tools/radxa_media/native_laser/README.txt",
+    "sha256": "8f05ff936bce3dd2dfa173bfc7bb23559998c6578a2166623ed11555995a7d67",
+    "release_sha256": "8f05ff936bce3dd2dfa173bfc7bb23559998c6578a2166623ed11555995a7d67"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/src/compact.rs",
+    "source": "tools/radxa_media/native_laser/src/compact.rs",
+    "sha256": "697eb568fa0978469fbe6eecb003c38d9deecffe9d7ae4c22166ddeca161e60c",
+    "release_sha256": "697eb568fa0978469fbe6eecb003c38d9deecffe9d7ae4c22166ddeca161e60c"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/src/legacy_detect.rs",
+    "source": "tools/radxa_media/native_laser/src/legacy_detect.rs",
+    "sha256": "46286b821ae7c0c8f5a3f5491792be3fdeca8c55c0d341964582350619717049",
+    "release_sha256": "46286b821ae7c0c8f5a3f5491792be3fdeca8c55c0d341964582350619717049"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/src/main.rs",
+    "source": "tools/radxa_media/native_laser/src/main.rs",
+    "sha256": "0192932fd30bca692be5741e2ffb5acefc39661de3c3b03b534655acb20dd1a1",
+    "release_sha256": "0192932fd30bca692be5741e2ffb5acefc39661de3c3b03b534655acb20dd1a1"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/src/tracker.rs",
+    "source": "tools/radxa_media/native_laser/src/tracker.rs",
+    "sha256": "24b6c2554682197d6dab7f1a4db55384e321c24f754bd5d8e2af944cdee19e77",
+    "release_sha256": "24b6c2554682197d6dab7f1a4db55384e321c24f754bd5d8e2af944cdee19e77"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/src/types.rs",
+    "source": "tools/radxa_media/native_laser/src/types.rs",
+    "sha256": "70d1e510b43acb0c2dc6d700f0b03b74959b236f77c8ccc30d4f91be4e485b6e",
+    "release_sha256": "70d1e510b43acb0c2dc6d700f0b03b74959b236f77c8ccc30d4f91be4e485b6e"
+  },
+  {
     "path": "tools/radxa_media/native_laser/vendor/kinematics/Cargo.toml",
     "source": "tools/radxa_media/native_laser/vendor/kinematics/Cargo.toml",
     "sha256": "4c5b226711b65656d4b585ce9c700a5e924d52e306eea98d2cbad276c5125d38",
     "release_sha256": "7b868a5e663a0ca1ff0a226d13ed3f13c22d8b39c40e0b5b5ed46a71dc66e1de"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/vendor/kinematics/assets/alpha/robot_walk.xml",
+    "source": "tools/radxa_media/native_laser/vendor/kinematics/assets/alpha/robot_walk.xml",
+    "sha256": "078693dff3bcd5e69eb6cc483974178e1511a11f762b1a4dd00370bc5d58b8a8",
+    "release_sha256": "078693dff3bcd5e69eb6cc483974178e1511a11f762b1a4dd00370bc5d58b8a8"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/vendor/kinematics/src/hand.rs",
+    "source": "tools/radxa_media/native_laser/vendor/kinematics/src/hand.rs",
+    "sha256": "ce6b4c01a88bfba34cc3f812c2b6ba9636851aa4bc931e74f8f515b452879a32",
+    "release_sha256": "ce6b4c01a88bfba34cc3f812c2b6ba9636851aa4bc931e74f8f515b452879a32"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/vendor/kinematics/src/head.rs",
+    "source": "tools/radxa_media/native_laser/vendor/kinematics/src/head.rs",
+    "sha256": "e13f038568395e70b4a92cc5a8e116a27e1b8f414a32fd9a9168f4d1185e0ad2",
+    "release_sha256": "e13f038568395e70b4a92cc5a8e116a27e1b8f414a32fd9a9168f4d1185e0ad2"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/vendor/kinematics/src/lib.rs",
+    "source": "tools/radxa_media/native_laser/vendor/kinematics/src/lib.rs",
+    "sha256": "790bad4e44a062b622de6e8134f4d9f98ac5fd4a642dafab9ae654ababe24986",
+    "release_sha256": "790bad4e44a062b622de6e8134f4d9f98ac5fd4a642dafab9ae654ababe24986"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/vendor/kinematics/src/math.rs",
+    "source": "tools/radxa_media/native_laser/vendor/kinematics/src/math.rs",
+    "sha256": "d9f33b403eec5196e0f1d57f1ed5ab82b85c3efd1b2c2d081aef7c400eb9724f",
+    "release_sha256": "d9f33b403eec5196e0f1d57f1ed5ab82b85c3efd1b2c2d081aef7c400eb9724f"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/vendor/kinematics/src/mjcf.rs",
+    "source": "tools/radxa_media/native_laser/vendor/kinematics/src/mjcf.rs",
+    "sha256": "3a80ce0006e9e8c33be4f88c850516f7ea0ab0c90998be45fbd55700c2f67f2e",
+    "release_sha256": "3a80ce0006e9e8c33be4f88c850516f7ea0ab0c90998be45fbd55700c2f67f2e"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/vendor/kinematics/src/tof.rs",
+    "source": "tools/radxa_media/native_laser/vendor/kinematics/src/tof.rs",
+    "sha256": "abacaefa9ce575829ab7c08c3331c47a49d54eab0e817e9502587cfe35a0a40e",
+    "release_sha256": "abacaefa9ce575829ab7c08c3331c47a49d54eab0e817e9502587cfe35a0a40e"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/vendor/kinematics/tests/fixtures/fk_alpha.json",
+    "source": "tools/radxa_media/native_laser/vendor/kinematics/tests/fixtures/fk_alpha.json",
+    "sha256": "dc7b69ac2c2bfe4c527f46bfec2ff7f5740cc4afb69676d9b4fa77f2d5885c2b",
+    "release_sha256": "dc7b69ac2c2bfe4c527f46bfec2ff7f5740cc4afb69676d9b4fa77f2d5885c2b"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/vendor/kinematics/tests/fk_against_mujoco.rs",
+    "source": "tools/radxa_media/native_laser/vendor/kinematics/tests/fk_against_mujoco.rs",
+    "sha256": "0d5857a0e77d187316faa71e50dede6ebe448dfa94829e192598d6407ef9ada7",
+    "release_sha256": "0d5857a0e77d187316faa71e50dede6ebe448dfa94829e192598d6407ef9ada7"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/vendor/kinematics/tests/perf_probe.rs",
+    "source": "tools/radxa_media/native_laser/vendor/kinematics/tests/perf_probe.rs",
+    "sha256": "df95426f45e23fa124c2f2cb81963ca0eb89f4e04803127c2a00f67cb0ce3891",
+    "release_sha256": "df95426f45e23fa124c2f2cb81963ca0eb89f4e04803127c2a00f67cb0ce3891"
   },
   {
     "path": "tools/radxa_media/navila_adapter.py",

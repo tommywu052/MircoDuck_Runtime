@@ -1,0 +1,341 @@
+Duck 1 map localization + Isaac Lab ToF Navigation RL candidate
+=============================================================
+2026-11-26. Source revision: 802b8d5daa12b42c48ee205de506a07b08d412c1
+Source: isaac-sim/IsaacLab exp/microduck, microduck_obstacle and microduck_tof_nav.
+
+STATUS: R4 completed and FAILED official-field qualification. No active R4 training.
+Mixed: 0 arrivals / 96 completed episodes, 6 collisions; barrier: 0/96, 2 collisions.
+Both had zero falls. R4 actor/critic/PPO, rewards and ToF match upstream, but
+256*1500*24 gives only 1/64 of the tutorial's 16384*1500*24 samples. R4 also
+replaced the walker/motors and omitted presets=backlash (including observations).
+The field-only audit was NOT a complete reproduction audit. See
+audit_official_reproduction.py and output/duck_rl_navigation/official-field-r4-diagnostic.
+HD1910 BAM coefficients ARE loaded and match the current Training Studio fit;
+do not mislabel them as unchanged stock XL330 or assume staleness from filename.
+Full dynamics/gear-play/delay equivalence remains a separate test.
+Published stock backlash walker has now been downloaded/exported. The completed
+20 s x 16-env zero-residual comparison on upstream open layout yielded 16 arrivals
+for stock/backlash versus 1 for the Duck1 adapter; both had zero falls. This is
+low-level goal tracking, not RL avoidance. Diagnose the adapter before retraining.
+Do not deploy R4 or resume custom-scene qualification. Historical notes follow.
+
+Custom MuJoCo validation is deferred at the user's request. R3 completed at
+model_1007; official Isaac field evaluation is now the primary gate. Its pinned
+SimReady packages are downloaded and the field/task config equality audit passed.
+No pretrained 1343-input navigation checkpoint was supplied by upstream or user.
+R2 completed 500 additional iterations and was exported on ssh cam. The first
+14-case MuJoCo batch completed 10 cases; direct box bypass still stalls. R2's
+training endpoint fixture was invalid in 82 of 256 audited reset scenes.
+The custom endpoint generator was corrected in R3. That experiment is historical;
+the official-field task uses upstream goals unchanged. NOT READY.
+The existing successful walking policy and earlier rule-based goal navigation
+are not Navigation RL weights. Interface-only MuJoCo videos explicitly use
+zero residuals and MUST NOT be represented as RL obstacle-avoidance results.
+
+Architecture
+------------
+Board: existing maploc/RGB/leg pose -> selected destination -> PC request.
+PC: transform goal to body frame -> upstream velocity request -> ONNX residual.
+Board: fresh reply -> saved geometric ToF brake -> existing shared-control lease
+-> current walker. Manual takeover retains priority. No padd restart/replacement.
+Browser disconnect does not cancel the goal; PC timeout holds zero velocity.
+PC process restart invalidates its session and requires another explicit Start.
+No camera/RGB rotation is applied to the raw ToF grid or body heading.
+The head must use the neutral pose of the training checkpoint during navigation.
+
+Two selectable launch configurations
+------------------------------------
+--routing direct (comparison): destination guidance + learned local avoidance;
+no A*, no 30 cm stop/start segments. Displayed line is a bearing, not a checked path.
+--routing astar (candidate default): existing planner with continuous 45 cm lookahead.
+Both require the final selected destination to have observed body clearance.
+Candidate UI: port 8097. Existing port 8093 is not overwritten.
+Final heading is not yet enabled for this new candidate controller.
+
+Checkpoint contract
+-------------------
+float32 [1,1343] -> float32 [1,3]. Normalizer baked into ONNX. 50 Hz control;
+10 control-tick history entries, not 10 ToF frames. Mouth at joint index 9 removed.
+Raw axial ToF 8x8, meters, status 5/9; masked cells 7/15/23 become unknown.
+Measured velocities and imu.gyro required; never synthesize zeros to pass startup.
+Robot state and ToF timestamps share the board monotonic clock. PC clock is never
+subtracted from board clock. Board discards expired round-trip results.
+The runtime's actually applied command feeds the next policy observation.
+The trained walker must match the current robot policy by SHA256.
+
+Simulation
+----------
+python tools/duck_map_navigation/sim_rl_navigation.py --model PATH --manifest PATH
+  --scenario route --routing astar --slow-distance .08 --out OUTPUT --seconds 150 --video
+Cases: straight, route, detour, noise, restrained5, turn_translation, pc_faults.
+Add --routing astar for the comparison group. Omit to test direct goals.
+Truth is only used by sensor rendering and scoring, not goal feedback.
+Uses saved Duck 1 walk/stand policies and existing approximate MuJoCo motor model.
+Maploc+leg localization is exercised; RGB localization is not exercised here.
+Physical restraint and injected transport faults are explicitly labelled.
+Actual PC transport replay/disconnect behaviour also has separate protocol tests.
+
+--interface-only replaces the actor with ZERO residuals solely for contract/walker
+diagnosis. It never sets deployment_ready and is not an avoidance benchmark.
+Upstream slowdown within .5 m stalls this saved walker in the straight interface
+test. Candidate .12 m slowdown completes straight travel but stalls after the
+PC-fault sequence. The training candidate uses .08 m capture with no distance
+slowdown before capture. This deviation is explicit in the external training
+task and must be evaluated WITH trained navigation weights and true pose scoring.
+Capture timestamp and delivery timestamp are separate in the RL simulation;
+the 60 ms transport delay is included in sensor age and temporal map pairing.
+
+Deployment preparation
+----------------------
+prepare_rl_navigation.py creates board/pc source snapshots, hashes and ZIP locally.
+Without --model it deliberately creates a source-only NOT-READY bundle.
+With --model it embeds external ONNX tensors in one policy.onnx and checks shapes.
+Supply --walker for provenance. The script never contacts or moves a robot.
+
+Before enabling: evaluate actual trained model across all scenarios, record exact
+walker/model/config hashes and results, and complete manifest validation evidence.
+Do not set validation.deployment_ready simply because interface tests passed.
+The candidate UI stays disabled without a matching evaluated model manifest.
+
+Once model validation is completed, copy bundle to robot and run its installer:
+sudo python3 install_rl_candidate.py --walker /actual/current/walk.onnx --apply
+This installs only the separate candidate service; does not enable it at boot,
+change the walking policy, overwrite maps, or start robot movement.
+
+PC dependency environment: numpy, onnxruntime, onnx.
+python pc/rl_policy_server.py --model pc/policy.onnx --manifest pc/manifest.json
+Expose it only through SSH, e.g. ssh -N -R 8098:127.0.0.1:8098 radxa@192.168.31.152
+Open http://192.168.31.152:8097/ and confirm actual map origin/heading after reboot.
+Inspect readiness first; only the operator's Start acquires control and moves.
+Rollback: stop duck-rl-navigation.service; use original navigation UI.
+
+Training and reproducibility
+----------------------------
+User confirmed previous success was rule-based map navigation, not new RL.
+Isolated ssh cam WSL directory: /home/tommywu/duck_rl_navigation_20261125
+IsaacLab checkout is pinned to the revision above; existing training studio is
+unchanged. External task: isaac_duck1_training.py, Duck1-ToF-Navigation-v0.
+Frozen walk and stand ONNX were converted with export_duck1_walker.py and each
+checked against 1024 normalization-space inputs. Max errors: 2.63e-6 and 2.29e-5.
+Runtime action scale .7 walking / 1 standing and head/leg target lowpass retained.
+Existing native_m6 parameters are approximate; the robot geometry uses upstream
+MicroDuck USD. Training starts with primitive obstacles matching upstream slots
+and footprint sizes instead of downloaded SimReady visual meshes.
+Policy export uses upstream RSL model and Beta mean, including its collapse guard;
+export_rl_checkpoint.py checks 256 outputs against the training actor.
+The 10-iteration pilot only validates the training/export pipeline. Its real RL
+MuJoCo detour test times out and is not a hardware-release candidate.
+Artifacts: output/duck_rl_navigation/pilot-model and pilot-detour-capture-time.
+Do not substitute interface-only results for learned avoidance qualification.
+
+Training history and active batch (2026-11-25)
+--------------------------------------------
+Remote R1 was terminated after a prolonged GPU synchronization wait at iteration
+92 (Python stack: Adam._get_value). Root cause is not established. Keep its log.
+R2 ran 256 environments for 500 additional iterations from the pilot, with a
+fresh optimizer, seed 20261125, save interval 25, and no concurrent GPU evaluation.
+R2 results: output/duck_rl_navigation/trained-r2-validation; model_508.pt,
+ONNX SHA 9ae5ca84a563e9ad44312f4b311f290744511762d79f7c7a4aea7ce4b2088d3c.
+The custom 1.2 m training goals collided with the larger upstream field layout:
+82/256 footprint overlaps; 152/256 lacked 10 cm clearance (audit seed 20261126).
+R3 restores upstream 2.6 m goals and checks footprint clearance, extending the
+endpoint along the same ray up to 3.8 m when necessary. This is reset-only task
+generation; no privileged geometry goes to the policy. The same audit now has
+zero overlaps/close goals. Episode horizon is 60 s for the longer destinations.
+
+Control/validation corrections:
+- PC fault fixture goal moved from (1,0) to (.7,0) in the 1.2 m half-width room.
+  The original goal violated A* footprint clearance; keep old failures as evidence.
+- Stop settling can initiate ONE further approach after map matching shifts pose;
+  the 8 cm capture / 10 cm settled tolerances remain unchanged. A second miss ends.
+- Simulation exceptions are reported as exceptions, not timeouts. Invalid planned
+  endpoints fail preflight. Real ONNX HTTP timing/reconnect/replay tests are separate
+  from physics faults and synthetic observations do not prove navigation skill.
+- Added 5 s stale ToF and obstacle appearance/removal tests. The latter checks
+  stopped translation while blocked; permitted turning is not called a full stop.
+
+Corrected R2 regression: output/duck_rl_navigation/r2-corrected-full.
+Additional videos: r2-sudden-obstacle and r2-tof-delay under the same output root.
+R3 supervisor PID 1233942; remote training-job-r3.json / training-r3.log.
+R3 resumes model_508 for 500 more iterations; source snapshot training-source-r3.py.
+Local monitor: output/duck_rl_navigation/trained-r3-full-validation/pipeline.json.
+It fetches the R3 ONNX export, verifies hashes, runs 18 direct/A* cases and records
+videos. Monitor PID is recorded in pipeline.json; superseded monitor is explicitly
+marked in trained-r3-validation. Training does not run concurrent GPU evaluation.
+The waiting stage is bounded to two hours; all failures stay explicit. Neither
+process contacts Duck or approves deployment. Keep both PC and cam host running.
+Simulation still uses approximate motor dynamics / ideal IMU and excludes RGB;
+successful simulation is not centimeter-accuracy validation of real localization.
+
+Official-field-first correction (2026-11-25, user-directed)
+---------------------------------------------------------
+R3 completed at model_1007.pt; it is still a primitive-trained candidate.
+Stopped monitor PID 45436 before its custom-scene suite. Do not resume it until
+the official field is qualified. Custom MuJoCo cones/course are secondary only.
+isaac_official_field.py registers Duck1-OfficialField-Navigation-v0 directly
+from upstream config, retaining exact official assets, random layouts, rewards,
+goals, terminations, ToF and 20 s horizon. Only Duck 1 walker/stand adapter,
+joint filters/scales and existing approximate motors differ from stock.
+No A*, custom goals, substitute obstacles or custom residual clamp in this task.
+audit_official_field.py asserts these contracts; all comparisons passed.
+Download exact official SimReady revision 9d4556bfe80868c1d27a7a7ba1c2774e63e8cedd.
+R3 evaluation on that field is a transfer diagnostic, NOT an official-trained
+model. Preserve failures; do not call safe stopping a completed avoidance task.
+
+Official R3 transfer diagnostic, mixed seed 6174: 32 environments, 60 s each;
+97 completed episodes, zero goal arrivals, 23 collision events, zero falls.
+This is a failed qualification, not evidence that the upstream policy fails:
+R3 weights were trained in the custom primitive task with different commands.
+Official continuation PID 1246215 waits for the remaining diagnostic/video,
+then starts R4 fresh in the official field: 256 environments, 1500 iterations.
+This smaller batch is not equivalent to the tutorial's 16384-environment run;
+completion alone never means converged/qualified. R4 evaluates the official field
+after training, does not export a runtime-ready manifest or run custom scenes.
+Remote state: official-continuation.json, training-job-r4.json (once started).
+
+Official R3 diagnostic completed; barrier: 1/96 safe goal episodes, 8 collisions,
+zero falls. Official 20 s play video: zero arrivals, one collision and automatic
+reset. Video dependency corrected using uv run --extra video; 1000 frames checked.
+R4 was briefly stopped before training progress to repair video dependencies;
+old logs/state retained with .before_video_repair suffix. Current fresh R4
+supervisor is PID 1249820, training-job-r4.json; continuation PID 1246215 is
+superseded. Source/model evaluation manifest remains NOT READY.
+Local result/video: output/duck_rl_navigation/official-field-r3-diagnostic.
+
+Corrected hardware adapter and official-budget training (2026-11-26)
+------------------------------------------------------------------
+R4 failed official qualification: mixed 0/96 arrivals (6 collisions), barrier
+0/96 (2 collisions). Its HD1910 BAM core was already correct, but it omitted
+the backlash preset and used the saved Duck 1 walker plus runtime scaling.
+Do not describe the motor file as a generic old MicroDuck approximation.
+
+Controlled open-layout ablations, seed 6174, 16 environments, 20 seconds,
+all with the official backlash preset and zero RL residual:
+  saved walker + HD1910 + runtime scale/filter: 4/16 safe goal episodes, 0 falls
+  public walker + HD1910, no runtime scale/filter: 9/20 safe episodes, 9 falls
+  saved walker + stock motor, no scale/filter: 6/29 safe episodes, 18 falls
+  public walker + HD1910 + runtime scale/filter: 16/16 safe episodes, 0 falls
+  saved walker + HD + runtime + explicit fit armature: 4/16, 0 falls
+  saved walker + HD1910, no runtime scale/filter: 14/16, 0 falls
+Counts distinguish arrivals at any time from safe completed episodes.
+Evidence: output/duck_rl_navigation/corrected-r5/adapter-comparison.json.
+These are adapter diagnostics, not learned obstacle-avoidance qualification.
+
+Current durable job on cam / WSL:
+  /home/tommywu/duck_rl_navigation_20261125/corrected-training-r5b/state.json
+  Supervisor PID 1304044; source hashes frozen in state.json.
+  r5 was superseded BEFORE training to retain the official 0.5 m slowdown
+  contract in exported candidate metadata; its diagnostics were preserved.
+  r5b tests 32 environments on two seeds before training navigation.
+  Public walker is a new candidate, not the installed physical walking policy.
+  If it fails the wider preflight, the supervisor fine-tunes the published
+  walking checkpoint with the official rough-walking objective and HD adapter.
+  Navigation starts fresh: official PPO/rewards/ToF/fields, backlash preset,
+  4096 environments x 3000 iterations x 24 steps = 294,912,000 transitions.
+  Exact upstream commit: 802b8d5daa12b42c48ee205de506a07b08d412c1.
+  No custom obstacle geometry, reward changes, A* or custom short goals in training.
+
+Post-training sequence: three mixed-field seeds plus barrier seed, 32 env x
+60 seconds each; then official play video. Numerical ONNX checks and candidate
+export happen only after these gates pass. Failed results remain diagnostic.
+Existing map localization/A*/tight-arrival integration still requires separate
+testing with the EXACT selected walker, after official field qualification.
+Official arrival tolerance is 20 cm, not a claim of centimeter-level localization.
+The candidate manifest remains deployment_ready=false until integration review.
+No robot services or walking weights were changed; no robot commands were sent.
+
+R6: user-directed navigation training without the gait gate (2026-11-26)
+------------------------------------------------------------------------
+R5b's gait-only sequence was superseded. First fine-tuning round remains the
+selected walker: model_50498.pt, native export SHA256
+a2272feec6d911913be54103248ce336ffbcbca277f6fb7841994abeabcb74ef.
+Its two previous open-layout assessments total 63/64 safe completed goals and
+one fall. This is retained as a gait issue, NOT a claim of obstacle avoidance.
+Round 2 regressed to 44/64 and nine falls; do not select it because it is newer.
+
+run_corrected_training.py now accepts --selected-walker and --walker-evidence.
+It verifies/copies the PT, ONNX and external tensor data, audits the actual
+selected hardware/actor configuration, then DIRECTLY trains navigation.
+This path contains no open-layout preflight and no gait training calls.
+Official layout mixture/rewards/PPO remain intact (including any upstream open
+reference episodes); no custom replacement field or changed layout weights.
+
+Active remote job:
+  /home/tommywu/duck_rl_navigation_20261125/corrected-training-r6/state.json
+  Supervisor PID 1329195; navigation task Duck1-Corrected-Navigation-v1.
+  4096 environments, 3000 updates, fresh official navigation actor, seed 42.
+  HD1910 BAM, backlash preset, scale/filter and first-round walker retained.
+  Frozen walking actor; only the navigation actor/critic are trained.
+  Actual source/selection hashes and command list are in state.json.
+Local output: output/duck_rl_navigation/official-navigation-r6.
+Read-only result collector PID 172452; it also retrieves videos on completion.
+
+After training: three official mixed seeds, a barrier evaluation, and videos
+with explicit official barrier and slalom layouts. Failed evaluations still
+produce diagnostic videos; success is never inferred just from a saved model.
+Failure-event reports capture PRE-RESET poses, commands and whether the goal
+was already reached, separating locomotion falls from post-arrival falls.
+Unit tests verify pinned model identity, external ONNX data, copy isolation,
+and that a known gait failure does not block this navigation training path.
+Hardware deployment is still separate and was not performed.
+
+
+R6 completion review and follow-up
+R6 completed 3000 updates. Mixed: 209/341 completed safe arrivals, 126 collisions, 1 fall. Barrier: 90/99 safe, 8 collisions. Not qualified. Successful barrier/slalom videos are examples, not aggregate qualification.
+Official exp/microduck remains 802b8d5daa12b42c48ee205de506a07b08d412c1. Rewards/PPO/scene/ToF unchanged; selected R5b round-1 walker and HD1910/runtime adapter retained.
+Added per-layout/pre-failure ToF evidence; checkpoint selection now compares intermediate/final models using validation seeds before separate qualification. Early R6 model_1000 performed better in a short diagnostic; this is provisional.
+Added evaluation-only official nav_pad speed/brake profiles, with 1000-case exact output parity. At 32 env x20 s seed6374: cap-only 9/40 safe,28 collisions; cap+brake15/38 safe,19 collisions. Protection does not make R6 ready.
+Active cam supervisor PID1589613: /home/tommywu/duck_rl_navigation_20261125/r6-selection-validation/state.json. Comparing model_1000/model_2999, 32env x60s, fresh seeds7137/7237. No additional training or hardware deployment started. Local collector PID9396 may exit on completion; all results remain on cam.
+Review output/duck_rl_navigation/official-navigation-r6/completed-review.json and selection reports before choosing training changes.
+
+
+2026-11-27 R7 continuation and goal-video correction
+R6 diagnostic videos show latched entry into 20 cm, not final parking. Barrier first recorded entry 13 s; slalom 10 s; at 19 s both ~26 cm away. Annotated local MP4s: output/duck_rl_navigation/official-navigation-r6/{barrier,slalom}-goal-review.mp4. Legacy traces only 1 Hz.
+Long validation seeds 7137/7237: checkpoint1000 safe130/221, collisions72, falls1; checkpoint2999 safe136/235, collisions94, falls2. Selected1000, still not qualified.
+R7 detached cam/WSL supervisor1594349, state /home/tommywu/duck_rl_navigation_20261125/corrected-training-r7/state.json. Frozen R5b round1 walker; official obstacle recipe; seed43; 4096envs x 3000 additional updates; resume optimizer+normalizers. No robot access. Local collector134724; PC sleep does not stop cam training.
+New evaluator separates latched safe entry, last pre-reset position inside goal, and continuous final 1 s inside. Smoke4env x21s yielded4 safe entries but only1 held/retained; not a qualification result. New video trace50Hz with goal/trajectory/distance/inside-state overlay.
+After training compare initial checkpoint plus three new snapshots on42421/42422; qualify on unseen9274/9374/9474 and barrier9275; annotate barrier/slalom seed9273 videos. Preserve official reward/PPO and report retention separately; no claim that more training resolves walker stand drift. Full localization/runtime and hardware integration still pending.
+
+2026-11-27 R7 interim review requested while training continues
+Pinned checkpoint2700 SHA cc76aa3aaba68705a43dcb1c0bfe5d4fd9995fbaa5e67810e7731eb8475ba9c4; separate cam job r7-progress-2700, supervisor1631887. Does not modify training.
+Mixed seed7137,32env x60s: 115 completed,71 safe latched arrivals (61.74%),41 collisions,1fall;18 retained inside20cm at episode end;14 inside for final1s. Baseline checkpoint1000 same protocol:67/115 (58.26%),42 collisions,1fall. Single seed and4case difference are not robust proof of improvement.39/41 collisions in scattered layout.
+Barrier video seed6173 first entry12.38s; no collision/fall; final displayed distance28.16cm. From12.52 to19.98 applied velocity exactlyzero, body moved9.63cm: investigate frozen walker zero-command/standing handoff separately from avoidance PPO.
+Official article https://huggingface.co/blog/nvidia/microduck-obstacle-avoidance and deployment README reviewed again: no aggregate numerical success rate supplied there. Official physical workflow adjusts gamepad commands, includes brake/operator intervention; do not compare demonstration as100% success. Project90% qualification gate is internal, not official published result.
+Interim annotation renderer adds checkpoint name and separates last_displayed_distance from last_recorded_distance (final recorded sample may be post-reset). Updated root and interim source only; frozen main R7 annotation source still older. When interpreting its eventual video sidecar, use last visible pre-reset trace or re-annotate with latest renderer. Training/evaluation code unchanged.
+Local review output: output/duck_rl_navigation/r7-progress-2700; interim-comparison.json includes provenance and metrics.
+
+
+2026-11-27 Actual published official navigation baseline (user clarification)
+The requested official data means running the published checkpoint ourselves, not quoting article/demo success. Downloaded native published navigation checkpoint (iter1500), SHA148aa20cbf45375402c0dc9f46635a986c499f78f52b92624455382109208b2c, from the official Isaac6.2 pretrained checkpoint endpoint. Native normalizers and1343/1363 actor/critic dimensions load successfully. Stock branch commit802b8d5daa12b42c48ee205de506a07b08d412c1 has no tracked edits; stock walker/motor/backlash are preserved.
+Fresh open layout, seed6174,16env x20s, zero RL residual: stock16/16 safe,0falls,14retained at end; selected R5b round1 walker plus HD1910/runtime16/16 safe,0falls,6retained,5inside final1s. Thus prior1/16 chasing failure is improved by a DIFFERENT fine-tuned candidate walker; not an in-place fix or deployment of the original physical walking policy.
+Full navigation comparison: native official mixed field, seeds7137/7237,32env x60s each,20cm arrival radius,no deployment cap/brake. Official published stock full stack149/209safe(71.29%),57collisions,0falls,111retained(53.11%),110inside final1s. R7 pinned2700 full stack142/228safe(62.28%),82collisions,1fall,33retained(14.47%),25inside final1s. R7 seed7137 reused the exact frozen prior report, with hash recorded. Different collision resets produce different episode counts/subsequent samples. Diagnostic validation seeds, not unseen final qualification.
+Scattered: official85/141safe,54collisions;R7 90/174safe,80collisions. Barrier subset: official20/21safe;R7 16/17safe. Small subset samples are not standalone qualification. Both navigation AND walking/motor stacks differ; do not attribute the whole gap to navigation weights alone.
+Evidence: output/duck_rl_navigation/official-baseline-comparison/comparison-summary.json, component-audit.json, download.json and per-case reports. Detached supervisor1640922 creates native official barrier/slalom videos next. R7 main training remains independent; no robot commands or deployment.
+Official baseline comparison completed; both paired videos decoded1000/1000frames at50Hz. Local official-baseline-comparison/{barrier,slalom}-official-vs-r7.mp4: official left,R7 right. Barrier final visible official19.72cm vsR7 28.16cm; slalom18.99cm vs19.07cm. All four illustrative rollouts had no collision/fall. Barrier zero requested/applied velocity, first5s displacement: official0.75cm versusR7 8.17cm. Individual successful clips do not override aggregate results. Summary includes native video/reset caveat and source hashes.
+
+
+2026-11-27 R7 FINAL predeployment review (supersedes prior running status)
+R7 training finished: 3000 additional updates, final3999. Validation seeds42421/42422 selected3000:144/218safe(66.06%), versus initial128/231(55.41%) and final136/244(55.74%). Held-out9274/9374/9474:217/334safe,103collisions,6falls (all after first arrival),51retained,36inside final1s. Barrier9275:91/97safe,6collisions,0falls. Not qualified; no hardware deployment or commands.
+Exported model3000 exact checkpoint; 256 numeric probes and4000 actual ONNX/native actions in official field agree within2.4e-6. Four-env20s ONNX smoke still had1collision.21 unit/protocol tests passed; actual model localhost150-step stale/reconnect/replay/session checks passed. Full map localization/planning physics integration remains unqualified.
+Packaging now preserves export goal slow_distance0.5 (old bundler overwrote0.08), pins walker identity and copies external tensors. Candidate walker differs from physical installed walker. Review-only bundle includes source manifest, audit and motor provenance; deployment_readyfalse.
+Evidence/plan/video: output/duck_rl_navigation/r7-predeployment-20261127. Prior official71.29% used seeds7137/7237 and interim2700; not a paired comparison against this selected3000 qualification. Next isolate zero-command gait/hold, then scattered collision repair and official-field requalification before full autonomous hardware tests.
+
+
+2026-11-27 R7 arrival-standing repair and confirmed acceptance
+User explicitly confirmed up to 10 PERCENTAGE POINTS below the actual official safe-arrival rate, not a relative 10% decrease. This supersedes the project's prior absolute 90% success/2% collision gate. Retention/falls remain reported separately, and passing this benchmark is not physical deployment approval.
+Matched seeds9274/9374/9474, official native mixed layouts,32env x60s,20s episodes,20cm goal, no brake/speed cap: published official236/310 safe(76.129%),70collisions,3falls,197retained. Original R7 model3000:217/334safe(64.970%),103collisions,6post-arrival falls,51retained. Arrival-only saved standing actor:224/330safe(67.879%),101collisions,0falls,207retained,205held-final1s. Gap -8.250pp PASSES confirmed threshold66.129%. Not evidence of statistical equivalence.
+Barrier9275: official93/96safe(96.875%),3collisions,0falls,75retained; repaired91/96safe(94.792%),4collisions,0falls,81retained. Gap -2.083pp PASSES. Different completed counts reflect early resets; first-episode cohorts are supplementary.
+R7 nav/walking weights unchanged. Only simulation handoff changes after native goal capture AND delivered zero velocity. Do not substitute the all-zero stand wrapper/export: that was a diagnostic, not the chosen physical candidate. Mixed collision rate remains ~30.6%; principal improvement is post-arrival retention and falls.
+Arrival-only logic is currently SIMULATION ONLY. Live runtime's low-speed standing threshold/model selection is unverified; cached official policy.rs is not proof of installed behavior. Official20cm capture differs from map-controller8cm. Next: read-only physical model/observation/ToF/goal-transform and standing-selection audit; then supervised short gait/5-10s hold; only afterward obstacle and three-point trials. No deployment or robot commands this turn; one SSH TCP probe timed out.
+Evidence: output/duck_rl_navigation/r7-arrival-stand-review-20261127. Cam job under /home/tommywu/duck_rl_navigation_20261125 with same name. Videos still rendering when this entry was written; final REVIEW.txt/deployment-stage-review.json supersede that pending status.
+Final arrival-stand review completed: both1000-frame50Hz videos annotated/decoded. Barrier firstentry12.9s, finalvisible19.47cm,0collision/0fall; slalom0arrivals,2collisions,first5.24s,0falls. All episodes retained; no success-only video selection. Final relative-arrival criterion passed; hardware readiness remainsfalse. See deployment-stage-review.json and REVIEW.txt. No active training/validation job remains.
+
+2026-11-27 physical static probe / user priority update
+Board model kernels:64synthetic probes each, PC parity max4.77e-7; finite walk/stand/nav, P95~1.00/.92/1.44ms. No motor writes or service restart. Robot held/upright. Current walk SHA24267be differs selected776375; standSHA783951 matches. Robot state lacks velocities/imu.gyro. ToF standby resumes with active lease; bounded85frame diagnostic ended and lease released.
+User chose SOMA physical trials first; navigation offline only. Added explicit arrival_captured PC reply, no-IO runtime_handoff core and260step real-model localhost replay (synthetic poses/sensors).24tests pass. Native measured telemetry and explicit standing-mode adapter remain UNIMPLEMENTED on hardware; do not mistake standalone handoff core or numeric model success for deployment readiness. Evidence:output/duck_rl_navigation/physical-static-20261127. Do not modify SOMA files/services.
+
+
+2026-11-27 Unified navigation offline integration
+R7 training complete; no new training launched. Added opt-in original/RL selector to map_navigation.py on existing port 8093 via --rl-walker; defaults to legacy, uses existing --core, map and pose. No installer/service change. Selector invalidates preview, cannot switch during route/cleanup. RL readiness still required; original mode remains usable.
+Board dispatch now reports interruption after failed/expired delivery. PC suspend retains the goal and resets capture (including lost terminal replies), then rechecks freshness and settling. Stale final geometry cannot complete a route.
+47 unique Python tests, two JS suites and 350-step real-ONNX/synthetic-input localhost replay pass. No physics rate update, no robot access. Review: output/duck_rl_navigation/unified-offline-20261127/REVIEW.txt. Native measured telemetry + arrival-only stand integration and tighter-goal full-stack validation remain pending.

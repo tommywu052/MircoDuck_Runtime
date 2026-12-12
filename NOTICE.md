@@ -11,7 +11,7 @@ It is not an official Pollen Robotics or JoyandAI release and does not imply the
 | Local policy variants / references | Local exported runtime artifacts; exact source mapping and checksums in docs/source-map.json and policies/manifest.json |
 | Voice / media / browser adapters | Local OpenMicroDuck integration source snapshot |
 | bisync and sensor vendor code | Retain the individual upstream source headers and licenses; not relicensed by this notice |
-| `controller/kinematics/assets/alpha/robot_walk.xml` | Kinematic MJCF derived from the Pollen MicroDuck simulation model; retain CC-BY-NC-SA-4.0 model terms from the source project; license copy included |
+| Kinematic MJCF under `controller/kinematics/assets/` and the native adapters' kinematics assets | Derived from the Pollen MicroDuck simulation model; retain CC-BY-NC-SA-4.0 model terms from the source project; license copy included |
 
 Source software is distributed under Apache-2.0 (LICENSE), subject to individual third-party notices.
 No claim is made that the software license grants rights to external datasets, model training inputs,

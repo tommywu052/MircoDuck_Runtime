@@ -1,0 +1,33 @@
+Duck native laser adapter, 2026-12-04
+
+Based on Pollen Robotics microduck, Apache-2.0:
+https://github.com/pollen-robotics/microduck
+Pinned upstream revision: 094d4bb4af31ec181156e1ea772437fdd7a55978
+
+src/legacy_detect.rs: extracted synchronous detection and camera geometry from
+mediad/src/laser.rs; networking, broadcasting and GStreamer integration omitted.
+src/tracker.rs: extracted projection, target memory, gaze and walking logic from
+robotd/src/laser.rs; subscription/config-reload thread omitted, with an observe
+entry point for this existing frame-worker protocol. The tracking math is kept.
+vendor/kinematics: source, embedded model and fixture tests from the same revision;
+Cargo.toml supplies standalone dependency versions in place of workspace fields.
+
+This adapter's src/compact.rs adds a direct UYVY dim-red connected-component
+branch with local contrast, color-axis and temporal confirmation. It returns a
+pixel/ray directly, without recoloring a frame or invoking OpenCV. The original
+bright-dot path is retained; the compact branch runs when that path misses.
+src/main.rs and src/types.rs provide the existing laser worker's line+frame
+protocol and the subset of upstream structs required for this standalone build.
+
+The exact original duck-games adapter source was not present in the saved source
+tree or board backups. This is a reconstruction from pinned upstream core, checked
+against the exact saved deployed binary: sampled detector/control compatibility,
+target memory, explicit resets, safety integration and ARM64 replay are recorded
+in output/red_dot_rust_20261204/validation.json. These checks are not a formal proof
+of equivalence for every input or a physical motion test.
+
+The existing duck-games binary remains in place for soccer. Laser selects this
+new single native worker, with no extra processing process or Python/OpenCV stage.
+The Python lease, frame-age, ToF and manual-preemption gates are unchanged.
+
+See LICENSE for the full Apache License, Version 2.0.
