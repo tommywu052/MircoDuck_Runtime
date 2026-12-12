@@ -1,0 +1,63 @@
+Edit the attached infographic into an updated Traditional Chinese gamepad instruction poster. Image 1 is the EDIT TARGET and style/layout reference. Retain the cream / warm ivory background, orange duck silhouette, navy bold typography, orange headers, teal connectors and the accurate beige Flydigi Desert Fox controller rendering. This is a real open-source robot README infographic: factual exact Chinese text is critical. You may redesign layout and expand canvas to a large high-resolution 4:3 landscape poster so ALL text remains clearly legible. Do not merely append new text onto old conflicting labels. Remove outdated mapping entirely. Preserve accurate Xbox-style face arrangement: Y top, X left, B right, A bottom; separate L3 left stick, R3 right stick. Leader lines must point to correct buttons. Render crisp clean typography. No gibberish, no omitted/duplicated panels, no decorative fake text.
+
+Title: 「飛智沙漠狐 × MicroDuck」
+Subtitle: 「手柄操作指南｜Radxa 新版六動作配置」
+Small subtitle badge: 「2026.12.12 · 需啟用 --duck1-actions」
+
+TOP AREA: large beige controller diagram, with clear accurate callouts:
+Select: 「Select｜長按 2 秒關機」
+Start: 「Start｜啟用／停用控制」
+Under Start: 「停用不等於馬達卸力」
+D-pad box, four rows:
+「十字上｜側傾修正倒立（單次）」
+「十字左｜喚醒對話」
+「十字右｜結束對話」
+「十字下｜坐下／站起」
+Right face callouts:
+「Y｜切換頭部模式」
+「B｜切換身體姿態模式」
+「A｜單按撿拾 · 雙擊單腳站立」
+「X｜單按前翻 · 雙擊側翻」
+Small note under X: 「持續按住可連續前翻」
+
+SHOULDER AREA: clearly labelled inset rear shoulder view or attractive separate shortcut panel, with LT over LB on left and RT over RB right:
+「LB｜原地大踏步」
+「RB｜前跳 C1」
+「LB + RB｜SOMA 踏步」
+「LT｜張嘴＋拉長音」
+「RT｜張嘴＋鴨叫」
+Small note: 「大踏步再按停止；單腳站立再雙擊可提前落腳」
+Do NOT retain old LB/RB left/right kicks.
+
+LOWER AREA: four compact distinct mode panels, consistent orange headers:
+1 header 「① 行走模式」
+「左搖桿 ↑↓：前進／後退」
+「左搖桿 ←→：左移／右移」
+「右搖桿 ←→：左轉／右轉」
+「搖桿回中：零速待命」
+2 header 「② 坐姿移動」
+「先坐下，搖桿回中約 6 秒」
+「左搖桿：前後／側移／斜移」
+「右搖桿 ←→：轉向」
+「持續推桿移動，放開收腿」
+3 header 「③ 頭部模式｜按 Y」
+「左搖桿：頭部俯仰／左右轉頭」
+「右搖桿：頸部俯仰／頭部側傾」
+「再按 Y 返回行走」
+4 header 「④ 身體姿態｜按 B」
+「左搖桿 ↑↓：身體升降」
+「右搖桿 ↑↓：身體前後傾」
+「右搖桿 ←→：身體左右傾」
+「再按 B 返回行走」
+
+Bottom full-width teal band:
+「避障切換｜L3 + R3」
+「同時按住 ≥ 1 秒 → 放開兩鍵 → 2 秒內回中」
+「只監看 ⇄ 避障輔助｜開機預設：只監看」
+
+Footer notes, exact meaningful concise Traditional Chinese:
+「快捷動作需在行走控制模式、搖桿回中、RT／LT 放開，且已載入對應策略。」
+「A／X 單按放開後約 300 ms 判定；X 長按超過 350 ms；LB／RB 組合窗約 140 ms。」
+「頭部／身體模式將行走速度歸零；手動操作優先。坐姿移動需另載入模型。」
+「語音需啟用板端語音服務並設定 Azure Realtime 或 Voice Hub；雲端對話需網路。」
+Do NOT say PC is required. Do NOT include API keys, account-specific endpoints or IP addresses. Do NOT show old D-pad up walk/roller mapping. Make it a polished instructional poster retaining the reference visual identity, with readable text and generous spacing.

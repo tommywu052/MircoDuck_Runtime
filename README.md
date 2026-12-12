@@ -21,6 +21,15 @@ shell-capture / Flamingo 掌上 UI。
 | 追紅點、額外導航／自主模式 | 保留 adapter 原始碼；依賴額外感測器與部署服務，見功能文件 |
 
 
+## 手柄操作圖
+
+以下為新版六動作配置（需啟用 `padd --duck1-actions`），包含坐姿移動、頭部／身體模式、語音與避障切換。
+未啟用新版配置時，部分按鍵仍使用舊映射；[完整按鍵與啟用條件](docs/FEATURES.zh-TW.md#手柄六動作快捷映射)。
+
+![飛智沙漠狐 × MicroDuck 新版手柄操作指南：六動作快捷鍵、坐姿移動、頭部與身體姿態、語音及避障切換](assets/guides/flydigi-microduck-gamepad-20261212.png)
+
+[開啟原尺寸操作圖](assets/guides/flydigi-microduck-gamepad-20261212.png)
+
 ## 快速開始
 
 Python 3.11+；motor controller 建置環境為 Linux、Rust 1.89+、C++17。
