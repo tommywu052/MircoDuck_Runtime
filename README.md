@@ -12,6 +12,8 @@ shell-capture / Flamingo 掌上 UI。
 | --- | --- |
 | 雙搖桿前後、側移、轉向、頭部控制；站立與停止 | `tools/radxa_media/assets/mobile.*`、`mobile_remote.py`、`controller/webd` |
 | 原地大踏步、SOMA R23、坐下／站起、撿拾、左右踢、翻滾、側翻、前跳 C1 | `controller/robotd`、`controller/duck-control`、`policies/` |
+| 坐姿移動（stick_follow）：坐著前進、後退、左右側移、斜移與轉向 | `controller/robotd/src/seated_trial.rs`、`policies/seated/`；坐穩後以搖桿控制，放開收腿 |
+| 手柄六動作快捷映射 | `controller/padd` 的 `--duck1-actions`：LB 大踏步、RB 前跳 C1、LB+RB SOMA、A 雙擊單腳站立、十字上倒立、X 雙擊側翻；[完整按鍵與啟用方式](docs/FEATURES.zh-TW.md#手柄六動作快捷映射) |
 | 側傾修正倒立（單次） | `headstand_capture`；快捷列僅保留此單次倒立鈕 |
 | 單腳站立 | Flamingo 右腳支撐／左腳抬高，含能力雜湊檢查與記錄工具 |
 | 原地小跳 | P15 原始碼內建；範例環境預設關閉，需自行進行實機資格確認 |
@@ -49,7 +51,7 @@ python tools/radxa_media/mobile_local.py --duck YOUR_DUCK_IP --duck-port 8097 --
 | 路徑 | 內容 |
 | --- | --- |
 | `controller/` | 完整 Rust workspace、C++ catch controller、vendored bisync、IPC、webd、padd、硬體 drivers |
-| `policies/` | 基本、修復版、SOMA、倒立、前跳、大踏步與 Flamingo ONNX／references |
+| `policies/` | 基本、修復版、坐姿移動、SOMA、倒立、前跳、大踏步與 Flamingo ONNX／references |
 | `tools/radxa_media/` | 掌上 UI、HTTP/WebSocket gateway、鏡頭、音訊、控制交接 |
 | `tools/duck_web_voice/` | 語音模型介面、DSP、播放與 Azure Realtime 整合 |
 | `tools/duck_autod/`、`tools/duck_navigation/` | 額外自主／導航 adapter 原始碼 |

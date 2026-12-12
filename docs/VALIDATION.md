@@ -32,3 +32,16 @@ historical evidence, not fresh physical qualification. Re-run physical checks on
 
 The last inspected Duck 1 voice status snapshot (2026-12-03) reports voice_backend=realtime.
 The code supports an optional external Hub; actual current backend requires a fresh robot status check.
+
+## Seated motion and gamepad profile follow-up — 2026-12-12
+
+The user's README update was fast-forwarded before adding the seated stick-follow and gamepad entries.
+The release now includes all three seated ONNX actors and matching cycles.json, with their original
+source notices/licenses. The seated reverse model uses the existing public export with local training
+paths removed; only its reported file digest in omni_constants.rs changed, not the controller math.
+Release validation checks all four seated digests against the compiled identifiers.
+
+The preserved six-action gesture/IPC implementation is now integrated into padd behind the opt-in
+`--duck1-actions` flag. Its 27 gesture, safety, mock socket and existing tap tests passed on Linux.
+The robotd test suite was also rerun after the seated model identity update. No robot service or
+physical movement was changed during this documentation/source follow-up.

@@ -89,6 +89,13 @@ def check(write_manifest=False):
     for name, sha in expected.items():
         if not (ROOT / name).is_file() or digest(ROOT / name) != sha:
             failures.append(f'Controller model digest mismatch: {name}')
+    seated_source = (ROOT / 'controller/robotd/src/omni_constants.rs').read_text(encoding='utf-8')
+    for constant, filename in {'ACTOR': 'policy.onnx', 'TURN': 'turn.onnx',
+                               'REVERSE': 'reverse.onnx', 'CYCLES': 'cycles.json'}.items():
+        match = re.search(r'pub const ' + constant + r':&str="([0-9a-f]{64})"', seated_source)
+        path = ROOT / 'policies/seated' / filename
+        if not match or not path.is_file() or digest(path) != match[1]:
+            failures.append(f'Seated model/coefficient digest mismatch: {filename}')
     config = tomllib.loads((ROOT / 'config/robotd.example.toml').read_text(encoding='utf-8'))
     for key, path in config['policy'].items():
         if isinstance(path, str) and path.startswith('/opt/microduck-runtime/'):

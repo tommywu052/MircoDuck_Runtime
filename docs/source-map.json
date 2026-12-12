@@ -786,10 +786,22 @@
     "release_sha256": "e1455eea120a911288e91124ace8c2ec92c71bb6d7046693e40a592e59acd829"
   },
   {
+    "path": "controller/padd/src/action_ipc.rs",
+    "source": "tools/duck_gamepad_actions/action_ipc.rs",
+    "sha256": "01a02b1172d23be5d212ff510d3a3bbd0a6d1c94a2b17002e484529fa8eebec5",
+    "release_sha256": "01a02b1172d23be5d212ff510d3a3bbd0a6d1c94a2b17002e484529fa8eebec5"
+  },
+  {
+    "path": "controller/padd/src/gestures.rs",
+    "source": "tools/duck_gamepad_actions/gestures.rs",
+    "sha256": "e329a1b3bc257a7809f04641cda55f680d039b44b5cb087ff5678de0c4eed5ae",
+    "release_sha256": "e329a1b3bc257a7809f04641cda55f680d039b44b5cb087ff5678de0c4eed5ae"
+  },
+  {
     "path": "controller/padd/src/main.rs",
     "source": "tmp/duck1-p15-board-source-20261212/padd/src/main.rs",
     "sha256": "d4d7280398f9bacd45e6cdd7c040673b26ea2a8d9bace37b4dc9010da6df5198",
-    "release_sha256": "d4d7280398f9bacd45e6cdd7c040673b26ea2a8d9bace37b4dc9010da6df5198"
+    "release_sha256": "05149e08b6a8bb479ce40cf391be9efcbcceb84b6971d221bf24131a1594d8e4"
   },
   {
     "path": "controller/padd/src/tap.rs",
@@ -1017,7 +1029,7 @@
     "path": "controller/robotd/src/omni_constants.rs",
     "source": "tmp/duck1-p15-board-source-20261212/robotd/src/omni_constants.rs",
     "sha256": "ab8ab429ce7feceb7c5afbe3e7128d4874094bcbc2f58eaca86f1c6484a01885",
-    "release_sha256": "ab8ab429ce7feceb7c5afbe3e7128d4874094bcbc2f58eaca86f1c6484a01885"
+    "release_sha256": "321eb6f86f237b2bbd2b2fdd9db29c6cf4168c2ba47990a7cf7f8b10d4faadd9"
   },
   {
     "path": "controller/robotd/src/p15_hop_constants.rs",
@@ -1948,6 +1960,78 @@
     "source": "output/duck1_pick_mouth_repair_20261203/models/walk.onnx",
     "sha256": "24267be20b81ecfea545512d1832f4c9a49d416dc35fde2314c8505760e99402",
     "release_sha256": "24267be20b81ecfea545512d1832f4c9a49d416dc35fde2314c8505760e99402"
+  },
+  {
+    "path": "policies/seated/UPSTREAM-NOTICE.md",
+    "source": "output/duck1_scoot_omni_20261202/stick-trial/OpenMicroDuck-seated-scoot-stick-follow/NOTICE.md",
+    "sha256": "f9114a40999c2bcb48f3a3e85de8a9cdb23ab29ac9ee408ab2e51a2af3b23fd4",
+    "release_sha256": "f9114a40999c2bcb48f3a3e85de8a9cdb23ab29ac9ee408ab2e51a2af3b23fd4"
+  },
+  {
+    "path": "policies/seated/UPSTREAM-README-zh-TW.md",
+    "source": "output/duck1_scoot_omni_20261202/stick-trial/OpenMicroDuck-seated-scoot-stick-follow/README-zh-TW.md",
+    "sha256": "dc8cafdcd0de0a0c0d1948087b3c3ee4a695ffe0db3bb4249f640c7d6a087aa3",
+    "release_sha256": "dc8cafdcd0de0a0c0d1948087b3c3ee4a695ffe0db3bb4249f640c7d6a087aa3"
+  },
+  {
+    "path": "policies/seated/cycles.json",
+    "source": "output/duck1_scoot_omni_20261202/stick-trial/OpenMicroDuck-seated-scoot-stick-follow/models/cycles.json",
+    "sha256": "58195857bd86107e19da7f47112034eb6c6aa877f843fbb252070fd7d96cf21e",
+    "release_sha256": "58195857bd86107e19da7f47112034eb6c6aa877f843fbb252070fd7d96cf21e"
+  },
+  {
+    "path": "policies/seated/licenses/LICENSE-APACHE-2.0.txt",
+    "source": "output/duck1_scoot_omni_20261202/stick-trial/OpenMicroDuck-seated-scoot-stick-follow/licenses/LICENSE-APACHE-2.0.txt",
+    "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+    "release_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "path": "policies/seated/licenses/LICENSE-CC-BY-NC-SA-4.0.txt",
+    "source": "output/duck1_scoot_omni_20261202/stick-trial/OpenMicroDuck-seated-scoot-stick-follow/licenses/LICENSE-CC-BY-NC-SA-4.0.txt",
+    "sha256": "616cfe2a42f376776d08de3c361320e0e10d27388495d331d586540d05a59f8e",
+    "release_sha256": "e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd"
+  },
+  {
+    "path": "policies/seated/licenses/OpenMicroDuck-LICENSE.txt",
+    "source": "output/duck1_scoot_omni_20261202/stick-trial/OpenMicroDuck-seated-scoot-stick-follow/licenses/OpenMicroDuck-LICENSE.txt",
+    "sha256": "a635374a85a0360bbb3b4632a652f6923474c79000efd800304ac9b597779811",
+    "release_sha256": "a7bf9c1c8866b0f49921fca560d4f04fc61e7e2994ae05b3f49346d621fde937"
+  },
+  {
+    "path": "policies/seated/licenses/OpenMicroDuck-NOTICE.md",
+    "source": "output/duck1_scoot_omni_20261202/stick-trial/OpenMicroDuck-seated-scoot-stick-follow/licenses/OpenMicroDuck-NOTICE.md",
+    "sha256": "df96dace502b268d77fbb49882c6aa3bdba9660982dbb7862d6804a68cb66406",
+    "release_sha256": "e9de5dc2fbfec30d91d9419f7b8d0c005c7eee5f1bfac77f757fb9b8fbe9a772"
+  },
+  {
+    "path": "policies/seated/licenses/robotd-LICENSE.txt",
+    "source": "output/duck1_scoot_omni_20261202/stick-trial/OpenMicroDuck-seated-scoot-stick-follow/licenses/robotd-LICENSE.txt",
+    "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+    "release_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+    "path": "policies/seated/licenses/rocPAI-LICENSE.txt",
+    "source": "output/duck1_scoot_omni_20261202/stick-trial/OpenMicroDuck-seated-scoot-stick-follow/licenses/rocPAI-LICENSE.txt",
+    "sha256": "2e482aab9828c848573bc74d4f89b409994142d1cdb1bdd5930ca256a0ce231e",
+    "release_sha256": "2191d05c6ee7c145480916b745bd020484adb61653be943c43cff10bc22927a1"
+  },
+  {
+    "path": "policies/seated/policy.onnx",
+    "source": "output/duck1_scoot_omni_20261202/stick-trial/OpenMicroDuck-seated-scoot-stick-follow/models/policy.onnx",
+    "sha256": "73723903a3bed141457787e63c97fc14ca195eb57dde440096b8ad4b77e46f8e",
+    "release_sha256": "73723903a3bed141457787e63c97fc14ca195eb57dde440096b8ad4b77e46f8e"
+  },
+  {
+    "path": "policies/seated/reverse.onnx",
+    "source": "output/duck1_scoot_omni_20261202/stick-trial/OpenMicroDuck-seated-scoot-stick-follow/models/reverse.onnx",
+    "sha256": "e3148edec345cc05666c25919434ee4c77605c11258d7bd51a83d087b41cfb57",
+    "release_sha256": "e3148edec345cc05666c25919434ee4c77605c11258d7bd51a83d087b41cfb57"
+  },
+  {
+    "path": "policies/seated/turn.onnx",
+    "source": "output/duck1_scoot_omni_20261202/stick-trial/OpenMicroDuck-seated-scoot-stick-follow/models/turn.onnx",
+    "sha256": "f8b0b433b320c8ee6fc8ae3ce8316b6a90270b013caf3e5449684f9325c8038a",
+    "release_sha256": "f8b0b433b320c8ee6fc8ae3ce8316b6a90270b013caf3e5449684f9325c8038a"
   },
   {
     "path": "policies/soma-r23/bow/policy.onnx",

@@ -30,6 +30,10 @@
 //! Smoothing lives in `robotd` (`[control] cmd_alpha` / `head_alpha`), not here: this
 //! process sends raw targets, so every client gets the same feel.
 //!
+//! With `--duck1-actions`, the six-action Duck 1 profile replaces selected shortcuts.
+//! Its single/double tap, hold and chord behavior is documented in docs/FEATURES.zh-TW.md
+//! at the repository root. Without the flag, the legacy mapping above is retained.
+//!
 //! ## Roller mode
 //!
 //! At startup this asks `robot.mode`. On a roller robot the stick mapping becomes the
@@ -72,6 +76,9 @@ use std::os::unix::net::UnixStream;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
+mod gestures;
+mod action_ipc;
+
 use clap::Parser;
 use duck_ipc_proto as proto;
 use gilrs::{Axis, Button, Gilrs};
@@ -104,6 +111,13 @@ mod tap {
 #[derive(Parser, Debug)]
 #[command(name = "padd", about = "Drive the robot from a gamepad", version)]
 struct Args {
+    /// Duck 1's six-action mapping; disabled for all existing installations by default.
+    #[arg(long)]
+    duck1_actions: bool,
+    /// Read-only fresh-state socket for the six-action guards.
+    #[arg(long, default_value = "/run/robotd.sock")]
+    action_state_socket: PathBuf,
+
     /// `robotd`'s socket.
     #[arg(long, default_value = "/run/robotd.sock")]
     socket: PathBuf,
@@ -263,6 +277,10 @@ fn main() -> std::process::ExitCode {
     // starts the wheee ride. The prototype's threshold.
     let mut prev_rt = 0.0f64;
     let mut prev_lt = 0.0f64;
+    let clock = Instant::now();
+    let mut gestures = gestures::Gestures::default();
+    let mut gesture_pad = None;
+    let mut gesture_tick = Instant::now();
 
     loop {
         let tick = Instant::now();
@@ -277,20 +295,43 @@ fn main() -> std::process::ExitCode {
         let mut kick_right = false;
         let mut sit_toggle = false;
         let mut roulade = false;
+        let selected_pad = gilrs.gamepads().next().map(|(id, _)| id);
+        if selected_pad != gesture_pad || tick.duration_since(gesture_tick) > Duration::from_millis(500) {
+            gestures.cancel(); gesture_pad = selected_pad;
+        }
+        gesture_tick = tick;
         while let Some(event) = gilrs.next_event() {
+            if args.duck1_actions {
+                if Some(event.id) != selected_pad { continue; }
+                let edge = match &event.event {
+                    gilrs::EventType::ButtonPressed(b, _) => Some((*b, true)),
+                    gilrs::EventType::ButtonReleased(b, _) => Some((*b, false)),
+                    gilrs::EventType::Disconnected => { gestures.cancel(); None },
+                    _ => None,
+                };
+                if let Some((b, down)) = edge {
+                    let mapped = match b {
+                        Button::South => Some(gestures::Button::A), Button::West => Some(gestures::Button::X),
+                        Button::LeftTrigger => Some(gestures::Button::Lb), Button::RightTrigger => Some(gestures::Button::Rb),
+                        Button::DPadUp => Some(gestures::Button::Up), _ => None,
+                    };
+                    if let Some(b) = mapped { gestures.edge(b, down, clock.elapsed().as_millis() as u64); }
+                    else if down { gestures.cancel(); }
+                }
+            }
             if let gilrs::EventType::ButtonPressed(button, _) = event.event {
                 match button {
                     Button::Start => toggle_enable = true,
                     Button::North => toggle_head = true,
                     Button::East => toggle_body = true,
-                    Button::South => ground_pick = true,
+                    Button::South if !args.duck1_actions => ground_pick = true,
                     // X on an Xbox pad. Press = one roulade; holding it chains rolls,
                     // which the resend below carries.
-                    Button::West => roulade = true,
+                    Button::West if !args.duck1_actions => roulade = true,
                     // gilrs names the bumpers `LeftTrigger`/`RightTrigger`; the analog
                     // triggers are `LeftTrigger2`/`RightTrigger2`.
-                    Button::LeftTrigger => kick_left = true,
-                    Button::RightTrigger => kick_right = true,
+                    Button::LeftTrigger if !args.duck1_actions => kick_left = true,
+                    Button::RightTrigger if !args.duck1_actions => kick_right = true,
                     Button::DPadDown => sit_toggle = true,
                     _ => {}
                 }
@@ -383,6 +424,22 @@ fn main() -> std::process::ExitCode {
             }
         }
 
+        if args.duck1_actions {
+            let neutral = [Axis::LeftStickX,Axis::LeftStickY,Axis::RightStickX,Axis::RightStickY]
+                .iter().all(|a| (pad.value(*a) as f64).abs() <= args.deadzone);
+            let triggers_neutral = [Button::LeftTrigger2,Button::RightTrigger2].iter()
+                .all(|b| pad.button_data(*b).map(|d| d.value()).unwrap_or(0.0) < 0.3);
+            if !neutral || !triggers_neutral || mode != Mode::Drive || roller { gestures.cancel(); }
+            gestures.synchronize([Button::South,Button::West,Button::LeftTrigger,Button::RightTrigger,Button::DPadUp].map(|b|pad.is_pressed(b)));
+            for action in gestures.poll(clock.elapsed().as_millis() as u64) {
+                if tick.elapsed() > Duration::from_millis(250) { gestures.cancel(); break; }
+                match action_ipc::dispatch(&mut stream,&mut next_id,&args.action_state_socket,action) {
+                    Ok(()) => { tracing::warn!(skill=action.skill(),"Duck 1 pad action accepted"); if action==gestures::Action::Roll { roulade=true; } }
+                    Err(error) => { tracing::warn!(skill=action.skill(),%error,"Duck 1 pad action refused; not queued or retried"); gestures.cancel(); break; }
+                }
+            }
+        }
+
         // One-shot skills. Answered, because "refused, and here is why" is a real outcome —
         // there may be no kick policy on this robot, or another move mid-flight.
         for (fired, skill) in [
@@ -390,7 +447,7 @@ fn main() -> std::process::ExitCode {
             (kick_left, proto::Skill::KickLeft),
             (kick_right, proto::Skill::KickRight),
             (sit_toggle, proto::Skill::SitToggle),
-            (roulade, proto::Skill::Roulade),
+            (roulade && !args.duck1_actions, proto::Skill::Roulade),
         ] {
             if fired {
                 let call = proto::Call::RobotDo(proto::DoParams { skill });
@@ -405,7 +462,7 @@ fn main() -> std::process::ExitCode {
         // request lands near the end of the current one, so "held" is spelled "resent every
         // tick" — as a notification, because fifty answered requests a second would spend
         // their time waiting on replies, and the press above already got the real answer.
-        if pad.is_pressed(Button::West)
+        if (if args.duck1_actions { gestures.rolling() } else { pad.is_pressed(Button::West) })
             && !roulade
             && let Err(e) = notify(
                 &mut stream,
@@ -439,7 +496,7 @@ fn main() -> std::process::ExitCode {
         // put wheels on the duck (or taken them off) wants. Sent once per hold, and the target is
         // named rather than toggled — so a request that crosses a switch from somewhere else asks
         // for a mode rather than for "the other one", which could be either by the time it lands.
-        if pad.is_pressed(Button::DPadUp) {
+        if !args.duck1_actions && pad.is_pressed(Button::DPadUp) {
             let held = dpad_up_held_since.get_or_insert(tick);
             if tick.duration_since(*held) >= MODE_HOLD && !mode_switch_sent {
                 mode_switch_sent = true;

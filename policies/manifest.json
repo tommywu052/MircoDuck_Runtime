@@ -135,6 +135,26 @@
     "sha256": "24267be20b81ecfea545512d1832f4c9a49d416dc35fde2314c8505760e99402"
   },
   {
+    "path": "policies/seated/cycles.json",
+    "bytes": 78043,
+    "sha256": "58195857bd86107e19da7f47112034eb6c6aa877f843fbb252070fd7d96cf21e"
+  },
+  {
+    "path": "policies/seated/policy.onnx",
+    "bytes": 793001,
+    "sha256": "73723903a3bed141457787e63c97fc14ca195eb57dde440096b8ad4b77e46f8e"
+  },
+  {
+    "path": "policies/seated/reverse.onnx",
+    "bytes": 793678,
+    "sha256": "e3148edec345cc05666c25919434ee4c77605c11258d7bd51a83d087b41cfb57"
+  },
+  {
+    "path": "policies/seated/turn.onnx",
+    "bytes": 801027,
+    "sha256": "f8b0b433b320c8ee6fc8ae3ce8316b6a90270b013caf3e5449684f9325c8038a"
+  },
+  {
     "path": "policies/soma-r23/bow/policy.onnx",
     "bytes": 793001,
     "sha256": "b2f259dab2a2f470820fc4310cb2499358415855d4f1b3a408cf77762a1a0793"

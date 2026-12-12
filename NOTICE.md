@@ -9,6 +9,7 @@ It is not an official Pollen Robotics or JoyandAI release and does not imply the
 | Controller local extensions | Local Duck 1 runtime source snapshot 2026-12-12, including SOMA, Flamingo, headstand capture and P15 |
 | Basic ONNX policy family | apirrone/microduck_runtime; original provenance table retained in policies/base/README.md |
 | Local policy variants / references | Local exported runtime artifacts; exact source mapping and checksums in docs/source-map.json and policies/manifest.json |
+| Seated stick-follow actors and gait coefficients | Adapted from rocPAI-Forge/microduck_rl_unilab Scoot round 4 at 5e5650520a1491f02f628819b81cc150aaa44503; source attribution, modification notes and licenses retained under policies/seated/ |
 | Voice / media / browser adapters | Local OpenMicroDuck integration source snapshot |
 | bisync and sensor vendor code | Retain the individual upstream source headers and licenses; not relicensed by this notice |
 | Kinematic MJCF under `controller/kinematics/assets/` and the native adapters' kinematics assets | Derived from the Pollen MicroDuck simulation model; retain CC-BY-NC-SA-4.0 model terms from the source project; license copy included |

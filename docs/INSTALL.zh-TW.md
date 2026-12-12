@@ -28,6 +28,9 @@ Rust 的 `ort = 2.0.0-rc.11` 使用動態 ONNX Runtime；原始碼標示最低 1
 先備份原本 robotd 執行檔、所有 systemd drop-ins、`/etc/robot/robotd.toml` 與校正資料。
 新建置不應覆蓋另一台機器的 home、方向、IMU mapping、限位或增益。
 
+坐姿移動與手柄六動作映射的模型載入、按鍵表、`--duck1-actions` 與仲裁 socket 設定，
+請見 [功能與服務對照](FEATURES.zh-TW.md)。
+
 將 `config/runtime.env.example` 複製為 `/etc/microduck-runtime.env` 並依實際路徑修改。
 將 `config/robotd.example.toml` 作為參考，把 policy 路徑合併到自己的設定，保留個別機器的校正。
 `DUCK1_VERTICAL_HOP=0` 預設停用小跳；進階動作也須逐項確認相容性。
