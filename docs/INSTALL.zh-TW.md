@@ -161,8 +161,8 @@ config/systemd 是本次統一路徑的新範例；tools/radxa_media 的 unit �
 | radxa-conversation | localhost:19543，板端 ALSA／相機／語音 |
 | duck-telemetry | localhost:8098，robot.subscribe 記錄與 Flamingo 狀態 |
 | duck-mobile | HTTP :8097／HTTPS :8443，UI 與獨占 lease |
-| duck-autod（選用） | localhost:8096，待命；需 ToF、幾何核心及 brain |
-| duck-navigation-ui（選用） | localhost:8093，待命；需 ToF、mapd 與導航核心 |
+| duck-autod | localhost:8096，待命端點供 gateway 確認控制狀態；啟動自主動作另需 ToF、幾何核心及 brain |
+| duck-navigation-ui | localhost:8093，待命端點供 gateway 確認控制狀態；執行路徑另需 ToF、mapd 與導航核心 |
 
 Flamingo 開始前會檢查記錄目錄，先建立並授權：
 
@@ -174,6 +174,16 @@ sudo install -d -m 750 -o radxa -g robot /var/lib/microduck-runtime/telemetry /v
 先啟動 robotd、仲裁與 webd，查看日誌及 robot.health/modelApi；再啟動手柄、記錄器、語音、gateway。
 每步以 systemctl status／journalctl -u 確認，避免兩個 motor controller 或兩個 sensor owner。
 最後支撐機身，手動驗證起立、停止、卸力、失聯停止，再逐項測動作。
+
+完整掌上 gateway 的接管／動作門控會同時讀取語音、自主及導航狀態：即使不啟動自主／導航動作，
+它們的待命 HTTP 服務仍須可用。服務失聯時會拒絕接管，不把「讀不到」當作「沒有控制者」。
+請先確認 localhost:19543/voice/camera/status、localhost:8096/api/state、localhost:8093/api/state 都能回應，
+再使用掌上接管。這些狀態服務的存在不等於 ToF／定位已就緒；實際功能仍受各自就緒檢查限制。
+
+若目前只要基本控制，不裝雲端語音，可先啟動 robotd、radxa-voice-agent 與 webd，
+由自己的電腦建立 `ssh -L 18090:127.0.0.1:18090 radxa@YOUR_DUCK_IP`，
+瀏覽 http://127.0.0.1:18090/ 使用原生控制台。這條路徑不經掌上 gateway 的 HTTP 狀態檢查，也不需 Azure key，
+但仍經同一個板端仲裁與 robotd；不要同時開其他控制者。
 
 服務只在受信任 LAN 使用；same-origin／lease 不是 Internet 登入驗證。
 mobile_local.py 是本機 UI proxy，不會替機器安裝上游服務。

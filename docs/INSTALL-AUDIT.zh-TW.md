@@ -43,6 +43,7 @@ assignments、設定範例、模型來源與新增檔案。實際 Azure 私有�
 7. 檢查器加入缺失資源、文件連結與環境模型路徑檢查，支援沒有 .git 的 ZIP 下載。
 8. README 只保留可點擊縮圖，完整手柄圖放在 Features 的六動作映射段落。
 9. 補回 mapd 附屬 params crate 測試所需的固定上游設定檔；移除只作 source excerpt 的 odometry 目錄內無法獨立建置的孤立 Cargo manifest。
+10. 明確列出掌上 gateway 對語音／自主／導航待命 HTTP 端點的相依；未設定完整上游時，另提供不需 Azure 的原生 webd 基本控制入口，沒有放寬失聯時拒絕接管的門控。
 
 語音 ONNX-only 安裝刻意略過未使用的 TFLite；上游 openwakeword 套件 metadata 因此可能讓通用 pip check
 回報缺少 TFLite，但 Detector 的 ONNX 初始化已實際通過。來源與測試在原生 Linux 目錄執行；

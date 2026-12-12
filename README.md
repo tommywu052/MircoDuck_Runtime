@@ -52,7 +52,9 @@ Windows PowerShell 使用 `python -m venv .venv` 與 `.\.venv\Scripts\Activate.p
 python tools/radxa_media/mobile_local.py --duck YOUR_DUCK_IP --duck-port 8097 --port 8097
 ```
 
-這個指令是本機 UI proxy，Duck 必須已運行相容的 gateway、webd 和 robotd。
+這個指令是本機 UI proxy，Duck 必須已運行相容的 gateway、webd 和 robotd，
+以及語音、自主／導航的待命狀態端點；gateway 會檢查它們，無法連線時拒絕接管，不會假設沒有其他控制者。
+只需基本操控、尚未設定語音時，可先使用安裝文件所述的原生 webd 主控台。
 新機請依 [安裝與建置](docs/INSTALL.zh-TW.md) 完成設定。
 
 所有機器人動作 ONNX／配套資料均在 repo；語音額外的 4 個喚醒／VAD 模型由固定版本與 SHA-256
