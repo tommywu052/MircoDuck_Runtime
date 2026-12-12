@@ -27,3 +27,38 @@ jobs:
         working-directory: tools/radxa_media/native_laser
       - run: cargo check --locked
         working-directory: tools/duck_autod/native
+      - run: cargo build --locked --release -p robotd -p robotctl -p webd -p padd -p sounds -p tof
+        working-directory: controller
+      - run: bash scripts/build_native_helpers.sh
+        env:
+          CARGO_TARGET_DIR: ${{ github.workspace }}/controller/target
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt 'onnxruntime>=1.23,<2'
+      - run: python scripts/check_models.py
+      - run: python scripts/smoke_fake_stack.py
+  voice:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/install_voice.py
+      - run: python scripts/prepare_voice_models.py models
+      - run: python tools/radxa_media/app.py --help
+      - run: python -c "import sys; sys.path.insert(0, 'tools/duck_web_voice'); from camera_audio import Detector; d=Detector('models'); d.reset()"
+  secrets:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify scanner and scan complete history
+        run: |
+          curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o /tmp/gitleaks.tar.gz
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          /tmp/gitleaks git --redact=100 --log-opts=--all .
+          /tmp/gitleaks dir --redact=100 .

@@ -7,6 +7,8 @@ venv/
 output/
 state/
 recordings/
+/models/
+/build/
 *.log
 *.pid
 .env

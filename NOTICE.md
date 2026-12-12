@@ -21,6 +21,10 @@ extent available locally; training-data license documentation is not included in
 
 The hardware CAD / mesh assets from the separate OpenMicroDuck hardware repository are excluded.
 The embedded kinematic MJCF remains necessary to the controller and is excepted from the software license.
+The official_core head-shell hull data is derived simulation geometry and retains the model terms too.
+The navigation_core source is the preserved navigation-r7 snapshot from 2026-11-14; its inclusion does
+not claim byte identity with later custom board binaries. The added mapd params example comes from
+Pollen commit 094d4bb4af31ec181156e1ea772437fdd7a55978, matching the preserved native mapping crates.
 The ST sensor files offer a BSD-3-Clause alternative in their file headers; that alternative is used here.
 The vendored bisync crate offers MIT OR Apache-2.0; its Apache-2.0 option is used here.
 That repository's hardware license must not be replaced by this software license.

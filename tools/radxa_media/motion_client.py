@@ -179,7 +179,8 @@ class MotionClient:
                 self.client = await asyncio.to_thread(connect)
                 self.channel = await asyncio.to_thread(self.client.get_transport().open_session)
                 self.channel.settimeout(8)
-                self.channel.exec_command('python3 -u /home/radxa/radxa-media/board_voice_agent.py --stdio')
+                from helper_command import helper_command
+                self.channel.exec_command(helper_command('board_voice_agent.py')+' --stdio')
                 self.session = None
                 reader = asyncio.create_task(self.reader())
                 heartbeat = asyncio.create_task(self.heartbeat())

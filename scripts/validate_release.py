@@ -4,6 +4,7 @@ import ast
 import hashlib
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -35,8 +36,16 @@ class Buttons(HTMLParser):
 
 def check(write_manifest=False):
     failures = []
-    files = subprocess.check_output(['git', 'ls-files', '--cached', '--others', '--exclude-standard'],
-                                    cwd=ROOT, text=True).splitlines()
+    if (ROOT / '.git').exists():
+        files = subprocess.check_output(['git', 'ls-files', '--cached', '--others', '--exclude-standard'],
+                                        cwd=ROOT, text=True).splitlines()
+    else:
+        files = []
+        excluded = {'.git', '.venv', 'venv', '__pycache__', '.pytest_cache', 'target', 'node_modules'}
+        for directory, folders, names in os.walk(ROOT):
+            folders[:] = [x for x in folders if x not in excluded and not (
+                Path(directory) == ROOT and x in {'build', 'output', 'models'})]
+            files.extend((Path(directory) / x).relative_to(ROOT).as_posix() for x in names)
     files = sorted(set(files))
     # Exclude this scanner's patterns; matches report locations, never secret values.
     credential = re.compile(r'(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|'
@@ -63,7 +72,17 @@ def check(write_manifest=False):
                     if isinstance(parsed, dict) and parsed.get('AZURE_OPENAI_API_KEY'):
                         failures.append(f'Non-empty Azure key in JSON: {name}')
                 elif p.suffix == '.toml':
-                    tomllib.loads(text)
+                    parsed = tomllib.loads(text)
+                    if p.name == 'Cargo.toml':
+                        for group in ('dependencies', 'dev-dependencies', 'build-dependencies'):
+                            for dependency in parsed.get(group, {}).values():
+                                if isinstance(dependency, dict) and 'path' in dependency:
+                                    if not (p.parent / dependency['path'] / 'Cargo.toml').is_file():
+                                        failures.append(f'Missing Cargo path dependency in {name}: {dependency["path"]}')
+                elif p.suffix == '.rs':
+                    for include in re.findall(r'include_(?:str|bytes)!\(\s*"([^"]+)"', text):
+                        if not (p.parent / include).is_file():
+                            failures.append(f'Missing embedded Rust resource in {name}: {include}')
             except (SyntaxError, ValueError) as error:
                 failures.append(f'Parse error: {name}: {error}')
         if p.suffix == '.onnx' or name.startswith('policies/') and p.suffix == '.json' and p.name != 'manifest.json':
@@ -73,6 +92,28 @@ def check(write_manifest=False):
     for name in parser.assets:
         if not (ROOT / 'tools/radxa_media/assets' / name).is_file():
             failures.append(f'Missing UI asset: {name}')
+    for document in ('README.md', 'docs/INSTALL.zh-TW.md', 'docs/FEATURES.zh-TW.md'):
+        source = ROOT / document
+        links = re.findall(r'\]\(([^)]+)\)|(?:src|href)="([^"]+)"', source.read_text(encoding='utf-8'))
+        for pair in links:
+            link = next(x for x in pair if x).split('#', 1)[0]
+            if link and not re.match(r'[a-zA-Z]+:', link) and not (source.parent / link).exists():
+                failures.append(f'Missing documentation target in {document}: {link}')
+    required = ['tools/radxa_media/assets/asr_retry.wav', 'policies/tumble.onnx', 'policies/march.onnx']
+    required += ['policies/headstand/' + name for name in (
+        'transition133.onnx', 'handstand_db_5000.onnx', 'roulade.onnx',
+        'transition159-delta.onnx', 'crown159-delta.onnx')]
+    required += ['policies/soma-r23/' + name for name in (
+        'bundle.json', 'stand.onnx', 'bow/policy.onnx', 'bow/reference.json', 'step/policy.onnx', 'step/reference.json')]
+    for name in required:
+        if not (ROOT / name).is_file():
+            failures.append(f'Missing runtime resource: {name}')
+    for line in (ROOT / 'config/runtime.env.example').read_text(encoding='utf-8').splitlines():
+        if '=/' in line and not line.startswith('#'):
+            path = line.split('=', 1)[1]
+            if path.startswith('/opt/microduck-runtime/policies/'):
+                if not (ROOT / path.removeprefix('/opt/microduck-runtime/')).exists():
+                    failures.append(f'Missing environment-configured policy: {path}')
     if parser.skills.count('headstand_capture') != 1:
         failures.append('Expected exactly one headstand_capture button')
     for removed in ('headstand_sustain', 'headstand_crown'):

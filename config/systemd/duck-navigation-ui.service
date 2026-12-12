@@ -1,0 +1,15 @@
+[Unit]
+Description=MicroDuck map navigation (idle until explicitly started)
+After=robotd.service radxa-voice-agent.service tofd.service mapd.service
+Requires=radxa-voice-agent.service
+[Service]
+User=root
+Group=robot
+WorkingDirectory=/opt/microduck-runtime
+EnvironmentFile=/etc/microduck-runtime.env
+StateDirectory=duck-navigation-ui
+ExecStart=/opt/microduck-runtime/.venv/bin/python tools/duck_map_navigation/map_navigation.py --host 127.0.0.1 --port 8093
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=multi-user.target

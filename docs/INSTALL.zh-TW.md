@@ -1,102 +1,184 @@
 # 安裝與建置
 
-## 1. 環境與原生函式庫
+## 0. 選擇安裝範圍
 
-目標為 Radxa Zero 3W / Linux aarch64，OpenMicroDuck Feetech HD1910（15 joints）。
-`microduck` / XL330 另有 driver，但不可直接套用 HD1910 設定或零位。
+- **電腦離線預覽**：Windows／Linux／macOS，Python 3.11 或 3.12；照 README 的 venv、requirements.txt、preview_ui.py 即可，不連機器、不需要 key。
+- **相容實機 runtime**：Radxa Zero 3W、Linux aarch64、OpenMicroDuck HD1910，需先有廠商支援的 OS、串口／IMU／相機／音訊驅動、舵機校正，以及原本可用的 robotd 服務。
+- **額外導航／自主**：再加相容 ToF、mapd、定位／地面校正與本文件的輔助核心。開機只待命，功能須手動開始。
 
-Linux 建置套件：
+本 repo 是 runtime 原始碼，無法從空白 SD 卡取代廠商 OS 與個別硬體校正。
+本次乾淨環境測試為 Linux x86_64 / Python 3.12，另以 FakeIo 驗證服務與策略載入；
+未將這些結果當成新的 ARM64 實機資格確認。詳細範圍見 [檢查報告](INSTALL-AUDIT.zh-TW.md)。
+
+## 1. 建立板端工作目錄與 Python 環境
+
+以下路徑以 `/opt/microduck-runtime` 為前提。改位置時，也要修改環境檔與 unit。
+先確認 Python 是 3.11 或 3.12，Rust/Cargo 至少 1.89，C++ 編譯器支援 C++17。
 
 ```bash
 sudo apt-get update
-sudo apt-get install build-essential pkg-config libasound2-dev libudev-dev libdbus-1-dev libclang-dev
+sudo apt-get install git python3-venv python3-dev build-essential pkg-config \
+  libasound2-dev libudev-dev libdbus-1-dev libclang-dev openssl alsa-utils v4l-utils
+sudo install -d -o "$(id -un)" -g "$(id -gn)" /opt/microduck-runtime
+git clone https://github.com/tommywu052/MircoDuck_Runtime.git /opt/microduck-runtime
+cd /opt/microduck-runtime
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/validate_release.py
+```
+
+Rust 請依自己的發行版／工具鏈安裝方式準備，並讓 cargo 出現在 PATH。
+後續 Bash 指令均由 repo 根目錄執行。電腦預覽不需要 apt、Rust 或 `/opt` 安裝。
+
+## 2. 影音套件、喚醒模型與 ONNX Runtime
+
+```bash
+python scripts/install_voice.py
+python scripts/prepare_voice_models.py models
+python scripts/check_models.py
+python scripts/find_onnxruntime.py
+python tools/radxa_media/app.py --help
+```
+
+安裝腳本先安裝 requirements-voice.txt，再以 `--no-deps` 安裝 openwakeword 0.6.0。
+它刻意採 ONNX，避開上游在 Python 3.12 強制要求但沒有相容 wheel 的 TFLite 相依；所需 ONNX 相依已另列。
+不要把歷史 `tools/radxa_media/requirements-board.txt` 當成新安裝流程。
+
+4 個喚醒／VAD 模型由 openWakeWord 固定 v0.5.1 release 下載，逐檔核對內建 SHA-256，
+執行時不會自動下載。外部模型授權依 [openWakeWord](https://github.com/dscripka/openWakeWord#license) 與各模型上游條款；
+機器人的 34 個動作／支援 ONNX 已收錄在 repo。
+
+Rust 的 ort 動態載入原生 ONNX Runtime C API，最低版本 1.23，來源工作區目標版本 1.28.0。
+find_onnxruntime.py 會從 Python wheel 找到可載入且具有 OrtGetApiBase 的函式庫。
+將印出的**實際絕對路徑**填入稍後環境檔的 ORT_DYLIB_PATH。
+本次乾淨環境 wheel 為 1.32.0，已驗證可由 Rust controller 載入全部策略。
+若目標平台 wheel 未附 C API `.so`，需安裝該架構的官方 ONNX Runtime build，不可混用 x86_64 與 ARM64。
+僅使用馬達策略、不需要影音時，可只安裝 `onnxruntime>=1.23,<2` 後查詢函式庫。
+
+## 3. 建置控制器與原生輔助程式
+
+```bash
 cd controller
-cargo build --locked --release -p robotd -p robotctl -p webd -p padd
+cargo build --locked --release -p robotd -p robotctl -p webd -p padd -p sounds -p tof
+cd ..
+bash scripts/build_native_helpers.sh
 ```
 
-在 ARM64 板端原生建置最直接。交叉編譯需另備 ARM64 sysroot、C/C++ linker 與 ALSA/udev/dbus
-目標函式庫；`.cargo/config.toml` 提供 `cargo board` zigbuild alias，但不能代替這些相依套件。
-不要把 x86_64 二進位複製到板端。
+第一個指令產生 controller/target/release 下的控制器、手柄、webd、sounds 及 tofd。
+輔助腳本只建置、不安裝或啟動服務，輸出至 build/native：
 
-Rust 的 `ort = 2.0.0-rc.11` 使用動態 ONNX Runtime；原始碼標示最低 1.23、目標 1.28.0。
-請安裝符合目標架構的版本，設定 `ORT_DYLIB_PATH`。Python onnxruntime wheel 與 Rust
-載入的 `.so` 是不同安裝項目。詳見 [lib](../lib/README.md)。
+| 輸出 | 用途 |
+| --- | --- |
+| capture_rgb_stream | 帶時間戳相機擷取；否則可回退 v4l2-ctl |
+| libtof_counts.so | VL53L5CX counts driver；不是通用 L7/L8 驅動替代品 |
+| duck-laser-native | 紅點追蹤核心 |
+| duck-official-core | 固定上游的避障／地圖幾何核心 |
+| duck-autod-brain | 自主狀態機 |
+| duck-nav-core | 保存的 navigation-r7 JSONL 目標控制核心 |
 
-## 2. 板端配置
+原生建置最直接。交叉編譯另需目標 sysroot、C/C++ linker 及目標函式庫；cargo board alias
+不能取代這些資源。預設輸出均屬**執行建置的主機架構**。
 
-以下範例以 checkout 在 `/opt/microduck-runtime` 為前提。
-先備份原本 robotd 執行檔、所有 systemd drop-ins、`/etc/robot/robotd.toml` 與校正資料。
-新建置不應覆蓋另一台機器的 home、方向、IMU mapping、限位或增益。
-
-坐姿移動與手柄六動作映射的模型載入、按鍵表、`--duck1-actions` 與仲裁 socket 設定，
-請見 [功能與服務對照](FEATURES.zh-TW.md)。
-
-將 `config/runtime.env.example` 複製為 `/etc/microduck-runtime.env` 並依實際路徑修改。
-將 `config/robotd.example.toml` 作為參考，把 policy 路徑合併到自己的設定，保留個別機器的校正。
-`DUCK1_VERTICAL_HOP=0` 預設停用小跳；進階動作也須逐項確認相容性。
-
-檢視原本的 unit：
+在 Linux 執行無硬體測試，確認模型、native web 與 IPC；它只會使用 --fake：
 
 ```bash
-systemctl cat robotd
-systemctl cat webd
+python scripts/smoke_fake_stack.py
 ```
 
-確認原本的 driver、socket 權限與設定檔後，再使用
-`config/systemd/robotd-runtime.conf.example` 內容建立自己的 drop-in。
-webd 須連 `/run/robotd.sock` 並聽 `127.0.0.1:18090`；以 `webd --help` 查看實際參數。
-對應指令為 `webd --host 127.0.0.1 --port 18090 --robot-socket /run/robotd.sock`。
-不要同時啟動兩個 motor controller。
+## 4. 保留校正並合併設定
 
-## 3. 掌上 gateway
-
-在 checkout 建立 Python venv 並安裝根目錄 requirements.txt。
-建立與該機器 IP/hostname 相符的 TLS 憑證及私鑰（每台機器自行產生），在手機信任其 CA。
-瀏覽器的遠端麥克風需要 HTTPS；本機 localhost 預覽不等同於遠端手機連線。
-
-`config/systemd/duck-mobile.service` 是 unit 範例，預設 user `radxa`、group `robot`。
-先確認自己的帳號、socket 存取權及 venv 路徑。一般 HTTP 是 8097，HTTPS 是 8443。
+先備份現有 robotd、/etc/robot/robotd.toml、所有 systemd drop-ins、舵機零位、方向、限位、IMU mapping、增益、pairing 與網路設定。
+不要覆寫舊機器設定；先看 `systemctl cat robotd padd webd`。
 
 ```bash
-python tools/radxa_media/mobile_remote.py --port 8097   --cert /etc/duck-mobile/server.crt --key /etc/duck-mobile/server.key
+sudo groupadd -f robot
+sudo usermod -aG robot radxa
+sudo install -d -m 750 -o root -g robot /etc/robot
+sudo cp -n config/runtime.env.example /etc/microduck-runtime.env
+sudo chmod 640 /etc/microduck-runtime.env
 ```
 
-UI proxy 僅綁 localhost；板端 gateway 應限於受信任區域網路。
-gateway 有 same-origin、獨占 lease、heartbeat/deadman，沒有公開網路的使用者登入服務。
+範例 unit 的帳號為 radxa／群組 robot；若 OS 帳號不同，請修改 unit，並確認 input、串口、音訊與 I²C 權限。
+將 policy 路徑及設定從 config/robotd.example.toml **合併**到自己的設定；新機必須先完成自己的校正。
+範例 policy.gain=6 是公開進階策略的 HD1910 P6 配套，不是全機型預設。
+保留不同增益的機器時，不要啟用要求 P6 的倒立／小跳等策略，否則載入會拒絕並回報 policy unavailable。
+SOMA reference/home 也是訓練策略契約，不是別台機器可直接使用的校正。
 
-## 4. 影音與雲端語音（選用）
+編輯 /etc/microduck-runtime.env：修正 ORT_DYLIB_PATH；按需求啟用已有模型的動作。
+坐姿移動 DUCK1_SEATED_TRIAL 預設註解，小跳 DUCK1_VERTICAL_HOP 預設 0。
+[Features](FEATURES.zh-TW.md) 列出坐姿交接與手柄完整按鍵。
 
-安裝 `requirements-voice.txt`；ARM64 上 openwakeword 的選用 tflite wheel 可能無法安裝時，
-可先安裝 requirements-board.txt，再以 `pip install --no-deps openwakeword==0.6.0` 搭配 ONNX。
-舊 requirements-board.txt 的 Python ORT 釘選屬歷史環境，Rust `.so` 仍須符合上述版本。
-
-使用 `tools/radxa_media/app.py --help` 查看板端 `--local`、模型目錄與設定選項。
-把 `robots.json` 的文件示例 IP `192.0.2.10` 改為自己的位址。
-Realtime 模式使用自行建立的 JSON，含 `AZURE_OPENAI_ENDPOINT`、`AZURE_OPENAI_API_KEY`、
-`AZURE_OPENAI_DEPLOYMENT_NAME`，透過 `--config-json` 傳入；不要提交金鑰檔。
-Hub 模式依 `voice-hub.env.example` 設定，自行部署相容的外部 Hub，本 repo 不提供 Hub server。
-語音 HTTP 服務須使用 port 19543，對應 gateway 的 VOICE upstream。
-
-IMX219/V4L2、Rockchip ISP、ALSA codec、wake/VAD 模型及 sound bank 均須在硬體上另行配置；
-程式不包含廠商 OS kernel／韌體。對照來源檔內裝置路徑後再啟用影音。
-
-## 5. Flamingo 記錄器
-
-一鍵單腳站立在開始前檢查有效 telemetry 記錄與可寫 trials 目錄。
-建立上述 runtime.env 指定目錄並授權給 gateway 帳號後，以相同環境執行：
+## 5. 聲庫、相機與 ToF
 
 ```bash
-python scripts/record_telemetry.py
+sudo controller/target/release/sounds ensure-bank --dir /var/lib/robot/sounds
+sudo install -d /usr/local/lib/microduck-camera
+sudo install -m 755 build/native/capture_rgb_stream /usr/local/lib/microduck-camera/capture_rgb_stream
 ```
 
-記錄器只訂閱 robot.state，不發送運動命令。請為長期錄製另行設定容量與輪替。
-它同時在 localhost:8098 提供 Flamingo 所需的 `/api/state` 記錄器狀態；
-可參考 `config/systemd/duck-telemetry.service` 設定常駐。
-UI 預覽也使用 8098，但只在開發電腦運行，請勿在板端與記錄器同時占用該 port。
-支撐機身後，先確認健康狀態、IMU、modelApi，再逐項測試起立、停止及動作。
+sounds 只產生 WAV，不會播放或移動；音訊需可用的 plughw:aic3104 ALSA codec。
+相機需 IMX219／V4L2 與相容 Rockchip ISP。camera_prepare.sh 保存了特定板子 media graph 設定，
+若確定接線／節點一致，才安裝為 /usr/local/sbin/radxa-camera-prepare 並採用相應 unit。
+它會停啟 ISP／舊 mediad；勿在 media graph 不同的板子直接執行。
 
-## 6. 還原
+已有相容 tofd 時保留它。Rust tofd 原始碼含 L5/L8 支援；counts 版 Python helper 與 `.so` 是另一部署選項。
+採後者時才安裝 `.so` 到 /usr/local/lib/microduck-tof/libtof_counts.so，並用 board_tof_counts.py --help 設定。
+**同一 ToF 只能有一個 bus owner**，兩者不可同時啟動。L7／其他板的驅動、韌體與地面校正須另備。
+導航／避障／追紅點須新鮮相容的 /run/tofd/tof.sock 資料；沒有感測器時，軟體啟動不等於功能已可用。
 
-停止自己建立的 gateway／recorder，移除自己新增的 runtime drop-in，恢復備份的執行檔與設定，
-執行 `systemctl daemon-reload` 後重啟原 unit。不要用別台機器的設定覆蓋校正值。
-本次整理未修改任何實機服務。
+## 6. 私有 Azure 設定與手機 HTTPS
+
+依 [Azure 文件](AZURE.zh-TW.md) 建立 /etc/robot/voice-config.json，權限 600，填入自己的 endpoint、key、deployment 與 voice。
+服務以 --config-json 載入，檔案放在 repo 外，公開範例 key 留空。
+Hub 需自行部署外部服務，參考 voice-hub.env.example；修改 unit 的固定 Realtime／config-json 參數為 --voice-backend hub。
+
+手機麥克風需要 HTTPS。每台自行產生憑證／私鑰，存放 repo 外；YOUR_DUCK_IP 須換成實際位址：
+
+```bash
+sudo install -d -m 750 -o root -g robot /etc/duck-mobile
+sudo openssl req -x509 -nodes -newkey rsa:3072 -days 365 \
+  -subj /CN=microduck.local -addext 'subjectAltName=DNS:microduck.local,IP:YOUR_DUCK_IP' \
+  -keyout /etc/duck-mobile/server.key -out /etc/duck-mobile/server.crt
+sudo chown root:robot /etc/duck-mobile/server.key
+sudo chmod 640 /etc/duck-mobile/server.key
+sudo cp /etc/duck-mobile/server.crt /etc/duck-mobile/duck-mobile-ca.crt
+```
+
+手機信任憑證後，連線 https://YOUR_DUCK_IP:8443/ 。勿用此命令覆蓋已有的有效憑證。
+
+## 7. 安裝服務範例，逐層確認
+
+config/systemd 是本次統一路徑的新範例；tools/radxa_media 的 unit 是舊部署參考，不可混用。
+先確認帳號、權限、裝置、絕對路徑及舊 drop-ins，再安裝需要的 unit；勿批次覆蓋現有服務。
+
+| 服務 | 執行／連線 |
+| --- | --- |
+| 原有 robotd + robotd-runtime.conf.example | 新 robotd 讀自己的 /etc/robot/robotd.toml；socket /run/robotd.sock |
+| radxa-voice-agent | 唯一共享仲裁；/run/radxa-voice/{robot,control,autod}.sock |
+| webd | localhost:18090，接仲裁 robot.sock |
+| padd | 接仲裁 robot.sock；只讀 robotd 狀態；含 --duck1-actions |
+| radxa-conversation | localhost:19543，板端 ALSA／相機／語音 |
+| duck-telemetry | localhost:8098，robot.subscribe 記錄與 Flamingo 狀態 |
+| duck-mobile | HTTP :8097／HTTPS :8443，UI 與獨占 lease |
+| duck-autod（選用） | localhost:8096，待命；需 ToF、幾何核心及 brain |
+| duck-navigation-ui（選用） | localhost:8093，待命；需 ToF、mapd 與導航核心 |
+
+Flamingo 開始前會檢查記錄目錄，先建立並授權：
+
+```bash
+sudo install -d -m 750 -o radxa -g robot /var/lib/microduck-runtime/telemetry /var/lib/microduck-runtime/trials
+```
+
+將選用 unit 複製到 /etc/systemd/system，按既有 unit 加入 robotd drop-in 後執行 sudo systemctl daemon-reload。
+先啟動 robotd、仲裁與 webd，查看日誌及 robot.health/modelApi；再啟動手柄、記錄器、語音、gateway。
+每步以 systemctl status／journalctl -u 確認，避免兩個 motor controller 或兩個 sensor owner。
+最後支撐機身，手動驗證起立、停止、卸力、失聯停止，再逐項測動作。
+
+服務只在受信任 LAN 使用；same-origin／lease 不是 Internet 登入驗證。
+mobile_local.py 是本機 UI proxy，不會替機器安裝上游服務。
+
+## 8. 還原
+
+停用自己新增的服務，還原備份的程式、設定與修改的 drop-in，daemon-reload 後重啟原服務。
+不要覆寫其他機器的校正或 pairing。本次 repo 檢查未修改任何實機服務。

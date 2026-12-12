@@ -7,6 +7,7 @@ import argparse
 from collections import deque
 import json
 import math
+import os
 from pathlib import Path
 import secrets
 import signal
@@ -795,7 +796,7 @@ def server(manager,host,port):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--port',type=int,default=8093);ap.add_argument('--host',default='0.0.0.0')
-    ap.add_argument('--core',type=Path,default=ROOT/'duck-nav-core');ap.add_argument('--runs',type=Path,default=Path('/var/lib/duck-navigation-ui/runs'))
+    ap.add_argument('--core',type=Path,default=Path(os.environ.get('DUCK_NAV_CORE',str(ROOT.parents[1]/'build/native/duck-nav-core'))));ap.add_argument('--runs',type=Path,default=Path('/var/lib/duck-navigation-ui/runs'))
     ap.add_argument('--advisory-map',action='store_true',help='Supervised test: runtime map overlap is diagnostic; live ToF still filters motion')
     ap.add_argument('--rl-walker',type=Path,help='Opt in to the original/RL selector; path must match the actual runtime walker')
     ap.add_argument('--rl-policy-port',type=int,default=8098)

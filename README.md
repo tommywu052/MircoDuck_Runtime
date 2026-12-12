@@ -21,29 +21,29 @@ shell-capture / Flamingo 掌上 UI。
 | 追紅點、額外導航／自主模式 | 保留 adapter 原始碼；依賴額外感測器與部署服務，見功能文件 |
 
 
-## 手柄操作圖
+<a href="docs/FEATURES.zh-TW.md#手柄六動作快捷映射"><img src="assets/guides/flydigi-microduck-gamepad-20261212.png" width="340" alt="手柄操作圖縮圖，點擊查看完整圖片與按鍵說明"></a>
 
-以下為新版六動作配置（需啟用 `padd --duck1-actions`），包含坐姿移動、頭部／身體模式、語音與避障切換。
-未啟用新版配置時，部分按鍵仍使用舊映射；[完整按鍵與啟用條件](docs/FEATURES.zh-TW.md#手柄六動作快捷映射)。
-
-![飛智沙漠狐 × MicroDuck 新版手柄操作指南：六動作快捷鍵、坐姿移動、頭部與身體姿態、語音及避障切換](assets/guides/flydigi-microduck-gamepad-20261212.png)
-
-[開啟原尺寸操作圖](assets/guides/flydigi-microduck-gamepad-20261212.png)
+[查看完整手柄操作圖與啟用方式](docs/FEATURES.zh-TW.md#手柄六動作快捷映射)
 
 ## 快速開始
 
-Python 3.11+；motor controller 建置環境為 Linux、Rust 1.89+、C++17。
+Python 3.11 或 3.12（乾淨環境驗證使用 3.12）。下列步驟先啟動離線 UI 預覽；
+實機需已校正的 OpenMicroDuck 相容 Linux 系統與裝置驅動，再依 [實機安裝流程](docs/INSTALL.zh-TW.md) 設定。
 
 ```bash
 git clone https://github.com/tommywu052/MircoDuck_Runtime.git
 cd MircoDuck_Runtime
-python -m venv .venv
-# Linux: source .venv/bin/activate
-# Windows PowerShell: .venv/Scripts/Activate.ps1
+# Linux / macOS
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 python scripts/validate_release.py
 python scripts/preview_ui.py
 ```
+
+Windows PowerShell 使用 `python -m venv .venv` 與 `.\.venv\Scripts\Activate.ps1` 建立／啟用環境，
+再執行相同的 pip、檢查與預覽指令。下載 ZIP 也可執行預覽與檢查；Git 歷史掃描需使用 git clone。
+若 PowerShell 不允許啟用腳本，可直接以 `.\.venv\Scripts\python.exe` 取代後續指令的 `python`。
 
 預覽頁預設為 `http://127.0.0.1:8098/`，僅供檢查 UI，不連接馬達或雲端。
 連到已部署 gateway 的機器：
@@ -54,6 +54,11 @@ python tools/radxa_media/mobile_local.py --duck YOUR_DUCK_IP --duck-port 8097 --
 
 這個指令是本機 UI proxy，Duck 必須已運行相容的 gateway、webd 和 robotd。
 新機請依 [安裝與建置](docs/INSTALL.zh-TW.md) 完成設定。
+
+所有機器人動作 ONNX／配套資料均在 repo；語音額外的 4 個喚醒／VAD 模型由固定版本與 SHA-256
+的 [準備腳本](scripts/prepare_voice_models.py) 下載。原生 `.so` 與執行檔依目標架構建置，
+廠商 OS、驅動、個別機器校正及 Azure／Hub 服務須另備。
+詳見 [功能相依與完整檢查結果](docs/INSTALL-AUDIT.zh-TW.md)。
 
 ## 目錄
 
@@ -77,6 +82,7 @@ python tools/radxa_media/mobile_local.py --duck YOUR_DUCK_IP --duck-port 8097 --
 - [功能、服務與限制](docs/FEATURES.zh-TW.md)
 - [架構](docs/ARCHITECTURE.md)
 - [驗證結果](docs/VALIDATION.md)
+- [乾淨安裝與功能相依檢查](docs/INSTALL-AUDIT.zh-TW.md)
 - [來源與授權](NOTICE.md)、[模型清單](policies/manifest.json)
 
 軟體採 Apache-2.0，第三方授權及模型來源以 NOTICE 和來源檔為準。

@@ -8,7 +8,9 @@
 # per-robot configuration rather than a shipped default, so it must survive an update
 # *and* a rollback (docs/design/architecture.md §3). The installer never overwrites it.
 #
-# Every value below is the built-in default. The file may be deleted entirely — an
+# Upstream comments describe the base defaults; this release overrides policy
+# paths and gain for the published HD1910 P6 actors. Preserve per-unit calibration.
+# The file may be deleted entirely — an
 # unprovisioned board comes up on these same numbers rather than refusing to start, which
 # is far easier to diagnose remotely than a daemon that will not run.
 
@@ -99,6 +101,9 @@ hz = 50
 # max_consecutive_errors = 10
 
 [policy]
+# Published Duck 1 advanced actors require the HD1910 P6 profile.
+# This is a model compatibility example, not another robot's calibration.
+gain = 6
 walk = "/opt/microduck-runtime/policies/repaired/walk.onnx"
 stand = "/opt/microduck-runtime/policies/repaired/stand.onnx"
 sitstand = "/opt/microduck-runtime/policies/repaired/sitstand.onnx"

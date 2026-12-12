@@ -1,0 +1,21 @@
+[Unit]
+Description=MicroDuck board audio, camera and Azure Realtime conversation
+After=network-online.target sound.target radxa-voice-agent.service
+Wants=network-online.target
+Requires=radxa-voice-agent.service
+[Service]
+User=root
+Group=robot
+WorkingDirectory=/opt/microduck-runtime
+EnvironmentFile=-/etc/microduck-runtime.env
+Environment=RADXA_LOCAL=1
+Environment=RADXA_WAKE_BACKEND=onnx
+Environment=OMP_NUM_THREADS=1
+Environment=OPENBLAS_NUM_THREADS=1
+StateDirectory=radxa-conversation
+ExecStart=/opt/microduck-runtime/.venv/bin/python tools/radxa_media/app.py --local --robot-id 1 --robot-host localhost --port 19543 --models /opt/microduck-runtime/models --state /var/lib/radxa-conversation --voice-backend realtime --config-json /etc/robot/voice-config.json
+Restart=on-failure
+RestartSec=5
+UMask=0077
+[Install]
+WantedBy=multi-user.target

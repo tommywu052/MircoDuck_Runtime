@@ -1,0 +1,12 @@
+[Unit]
+Description=MicroDuck native web and IPC bridge
+After=robotd.service radxa-voice-agent.service
+Requires=radxa-voice-agent.service
+[Service]
+User=radxa
+Group=robot
+ExecStart=/opt/microduck-runtime/controller/target/release/webd --host 127.0.0.1 --port 18090 --robot-socket /run/radxa-voice/robot.sock
+Restart=on-failure
+RestartSec=3
+[Install]
+WantedBy=multi-user.target

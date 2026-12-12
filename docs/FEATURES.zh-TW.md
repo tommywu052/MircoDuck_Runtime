@@ -47,7 +47,9 @@ DUCK1_SEATED_TRIAL=/opt/microduck-runtime/policies/seated/policy.onnx
 
 ## 手柄六動作快捷映射
 
-圖解版：[飛智沙漠狐 × MicroDuck 手柄操作指南](../assets/guides/flydigi-microduck-gamepad-20261212.png)。
+![飛智沙漠狐 × MicroDuck 新版手柄操作指南](../assets/guides/flydigi-microduck-gamepad-20261212.png)
+
+[開啟原尺寸操作圖](../assets/guides/flydigi-microduck-gamepad-20261212.png)
 
 這是 2026-12-11 準備、2026-12-12 一號機部署紀錄確認啟用的新版動作映射。
 它讓手柄請求 robotd 已有的不同動作策略，不是更換行走模式的選單。

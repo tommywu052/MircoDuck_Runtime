@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 import json
 import logging
+import os
 import time
 from pathlib import Path
 from uuid import uuid4
@@ -12,7 +13,8 @@ from uuid import uuid4
 import aiohttp
 
 BINARY = Path(__file__).with_name('duck-games')
-LASER_BINARY = Path(__file__).with_name('duck-laser-native')
+LASER_BINARY = Path(os.environ.get('DUCK_LASER_BINARY', str(
+    Path(__file__).resolve().parents[2] / 'build/native/duck-laser-native')))
 SOCKET = '/run/radxa-voice/autod.sock'
 HEAD = ('neck_pitch','head_pitch','head_yaw','head_roll')
 TWIST = ('vx','vy','vyaw')

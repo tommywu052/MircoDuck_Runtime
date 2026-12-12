@@ -7,6 +7,7 @@ import argparse
 from collections import deque
 import json
 import math
+import os
 from pathlib import Path
 import re
 import secrets
@@ -470,7 +471,7 @@ def server(manager,host,port):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--host',default='0.0.0.0');ap.add_argument('--port',type=int,default=8093)
-    ap.add_argument('--core',type=Path,default=ROOT/'duck-nav-core');ap.add_argument('--runs',type=Path,default=ROOT/'runs')
+    ap.add_argument('--core',type=Path,default=Path(os.environ.get('DUCK_NAV_CORE',str(ROOT.parents[1]/'build/native/duck-nav-core'))));ap.add_argument('--runs',type=Path,default=ROOT/'runs')
     ap.add_argument('--socket',default='/run/robotd.sock');ap.add_argument('--demo',action='store_true');ap.add_argument('--cleanup',action='store_true')
     a=ap.parse_args();a.runs.mkdir(parents=True,exist_ok=True)
     backend=Demo() if a.demo else Hardware(a.socket,a.runs/'control-owner.json')

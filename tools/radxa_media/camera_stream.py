@@ -7,6 +7,7 @@ import subprocess
 from contextlib import suppress, asynccontextmanager
 
 from remote import connect
+from helper_command import helper_command
 from phone_audio import voice_turn_active
 
 
@@ -51,10 +52,10 @@ async def source(manage_engine=False, session_seconds=20, *, encode_when=None, o
         def start():
             channel = client.get_transport().open_session(timeout=8)
             channel.settimeout(10)
-            command = 'python3 -u /home/radxa/radxa-media/board_camera_stream.py'
+            command = helper_command('board_camera_stream.py')
             local = os.environ.get('RADXA_LOCAL') == '1'
             if manage_engine and not local:
-                command = 'sudo -S -p "" /usr/bin/'+command+' --manage-engine'
+                command = 'sudo -S -p "" '+command+' --manage-engine'
             elif manage_engine:
                 command += ' --manage-engine'
             if session_seconds != 20:

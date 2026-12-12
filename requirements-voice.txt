@@ -7,4 +7,5 @@ opencv-python-headless>=4.11,<5
 scikit-learn>=1.5,<2
 requests>=2.32,<3
 tqdm>=4,<5
-openwakeword==0.6.0
+# openwakeword's ONNX-only install is handled by scripts/install_voice.py.
+# Its upstream dependency metadata requires a TFLite wheel unavailable on Python 3.12.

@@ -1,0 +1,19 @@
+[Unit]
+Description=MicroDuck shared gamepad and voice arbiter
+After=robotd.service
+Requires=robotd.service
+Before=padd.service webd.service
+[Service]
+User=radxa
+Group=robot
+RuntimeDirectory=radxa-voice
+RuntimeDirectoryMode=0750
+StateDirectory=radxa-voice
+WorkingDirectory=/opt/microduck-runtime
+EnvironmentFile=-/etc/microduck-runtime.env
+ExecStart=/opt/microduck-runtime/.venv/bin/python tools/radxa_media/board_voice_agent.py --live --tof-avoidance
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+[Install]
+WantedBy=multi-user.target

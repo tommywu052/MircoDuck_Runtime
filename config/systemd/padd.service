@@ -1,0 +1,15 @@
+[Unit]
+Description=MicroDuck gamepad with opt-in six-action mapping
+After=radxa-voice-agent.service
+Requires=radxa-voice-agent.service
+[Service]
+User=radxa
+Group=robot
+SupplementaryGroups=input
+RuntimeDirectory=padd
+RuntimeDirectoryMode=0750
+ExecStart=/opt/microduck-runtime/controller/target/release/padd --socket /run/radxa-voice/robot.sock --tap-socket /run/padd/pad.sock --duck1-actions --action-state-socket /run/robotd.sock
+Restart=on-failure
+RestartSec=3
+[Install]
+WantedBy=multi-user.target

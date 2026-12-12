@@ -1,5 +1,9 @@
 # Release validation — 2026-12-12
 
+The later [clean-install and completeness audit](INSTALL-AUDIT.zh-TW.md) adds voice provisioning,
+all shipped ONNX inference, release linking, native helpers, ZIP validation, a real WebSocket/FakeIo
+smoke test and a full-history Gitleaks scan. The earlier results below describe the initial release.
+
 Performed locally on the prepared source tree, without robot motion or Azure requests:
 
 | Check | Result |

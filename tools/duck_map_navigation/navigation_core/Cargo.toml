@@ -1,0 +1,26 @@
+[workspace]
+members = [".", "vendor/odometry", "vendor/kinematics", "vendor/duck-ipc-proto"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[package]
+name = "duck-point-trial"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+odometry = { path = "vendor/odometry" }
+serde.workspace = true
+serde_json.workspace = true

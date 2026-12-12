@@ -16,3 +16,4 @@ license.workspace = true
 [dependencies]
 duck-ipc-proto = { path = "../duck-ipc-proto" }
 kinematics = { path = "../kinematics" }
+

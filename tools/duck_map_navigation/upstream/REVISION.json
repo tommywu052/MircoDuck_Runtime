@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/pollen-robotics/microduck",
+  "commit": "094d4bb4af31ec181156e1ea772437fdd7a55978",
+  "files": [
+    "autod/src/obstacle.rs",
+    "autod/src/map.rs",
+    "autod/src/brain.rs",
+    "autod/src/main.rs",
+    "kinematics/src/tof.rs",
+    "LICENSE"
+  ]
+}
