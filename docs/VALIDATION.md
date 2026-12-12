@@ -1,0 +1,32 @@
+# Release validation — 2026-12-12
+
+Performed locally on the prepared source tree, without robot motion or Azure requests:
+
+| Check | Result |
+| --- | --- |
+| Linux cargo check, locked dependencies | robotd, webd, robotctl and padd passed |
+| Linux Rust unit tests | duck-control 108; duck-ipc-proto 49; robotd 111 — 268 passed |
+| Python handheld gateway tests | 32 passed; lease ownership, validation, disconnect/deadman and stream handling |
+| Linux local subprocess transport | 9 passed |
+| Release utility tests | Azure config/privacy 2; offline UI preview 1; Linux read-only recorder 1 passed |
+| JavaScript syntax | 9 handheld/native UI files passed node --check |
+| Release integrity validator | Python/JSON/TOML parse, UI asset references, removed buttons, expected model hashes and policy manifest passed |
+| Credential review | No private configuration files copied; token/private-key pattern scan passed; literal credential assignments reviewed |
+
+The prepared controller source initially had two old RobotState test fixtures missing four optional
+fields added by local extensions. Those fixtures were brought up to date; the motor path was unchanged.
+Missing original webd static assets were restored from the preserved controller base. The first
+Flamingo candidate did not match the native controller's digest; it was replaced with the archived,
+exact R8.3 actor before release. Dated Python experiment tests requiring private fixtures are excluded.
+
+Current public UI keeps headstand_capture and removes headstand_sustain / headstand_crown buttons.
+The underlying IPC capabilities and models remain. Offline preview HTTP serves assets and returns 503
+for hardware APIs. The recorder test uses a fake Unix socket and asserts it sends only robot.subscribe.
+
+The robot at its saved LAN address was unreachable over SSH during this release. No new hardware,
+audio/camera, Azure billing/network, ARM64 build or SD-card installation validation is claimed.
+Linux compilation and unit tests used the local x86_64 WSL toolchain. Existing deployment records are
+historical evidence, not fresh physical qualification. Re-run physical checks on the intended robot.
+
+The last inspected Duck 1 voice status snapshot (2026-12-03) reports voice_backend=realtime.
+The code supports an optional external Hub; actual current backend requires a fresh robot status check.

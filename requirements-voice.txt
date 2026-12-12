@@ -1,0 +1,10 @@
+-r requirements.txt
+openai[realtime]>=2.31,<3
+websockets>=15,<16
+scipy>=1.13,<2
+onnxruntime>=1.23,<2
+opencv-python-headless>=4.11,<5
+scikit-learn>=1.5,<2
+requests>=2.32,<3
+tqdm>=4,<5
+openwakeword==0.6.0

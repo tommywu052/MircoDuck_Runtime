@@ -1,0 +1,5 @@
+# Review existing robotd unit/drop-ins and keep unit-specific limits/calibration.
+[Service]
+EnvironmentFile=/etc/microduck-runtime.env
+ExecStart=
+ExecStart=/opt/microduck-runtime/controller/target/release/robotd --socket /run/robotd.sock --params /etc/robot/robotd.toml

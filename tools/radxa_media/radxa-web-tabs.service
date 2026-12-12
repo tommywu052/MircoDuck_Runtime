@@ -1,0 +1,21 @@
+[Unit]
+Description=OpenMicroDuck native control and conversation tabs
+After=network.target webd.service
+Wants=webd.service
+
+[Service]
+Type=simple
+User=radxa
+Group=robot
+ExecStart=/opt/robot/voice/venv/bin/python /home/radxa/radxa-media/board_web_tabs.py
+Restart=on-failure
+RestartSec=2s
+TimeoutStopSec=8s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

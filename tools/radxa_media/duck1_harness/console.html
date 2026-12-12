@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>共用技能任務 · MicroDuck Agent Harness Platform</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/operator-assets/tof-view.css"><script src="/operator-assets/tof-view.js"></script><style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Segoe UI','Microsoft JhengHei',sans-serif;background:#f5f7fa;color:#172537}main{max-width:1000px;margin:30px auto;padding:0 18px}header,nav,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{justify-content:space-between}h1{font-size:28px}h2{font-size:18px;margin:0 0 10px}a{color:#075daa}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}section,details{background:#fff;border:1px solid #d6e0eb;border-radius:10px;padding:16px;margin-bottom:12px}textarea,select{display:block;width:100%;margin:6px 0 12px;border:1px solid #aebccd;border-radius:5px;padding:7px;font:inherit}button{cursor:pointer;border:1px solid #aebccd;background:white;border-radius:5px;padding:5px 12px;color:#14324e;font:inherit}button:disabled{opacity:.45;cursor:default}button.primary{background:#075faa;color:white}button.danger{color:#952e28}pre{white-space:pre-wrap;word-break:break-word;font-family:inherit}p{margin:6px 0}summary{cursor:pointer}.events{max-height:290px;overflow:auto}.frame{max-width:100%;max-height:220px}small{color:#4c6278}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.grid>section{min-width:0}.receipt{border-left:3px solid #23755a;background:#eff8f4;padding:8px 12px;margin:10px 0}.depth{margin:12px 0}.depth table{width:100%;max-width:520px;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}.depth td{padding:3px 0;text-align:center;border:1px solid #c4d9e5;background:#eaf4fa}.depth .no-target{background:#f1f1f1;color:#645f5f}.depth caption{text-align:left;font-weight:600}.events p{overflow-wrap:anywhere}.archive .grid{grid-template-columns:1fr}.archive #editor,.archive header label,.archive #check,.archive #device{display:none}#historyList{margin:0;padding-left:20px}#historyList a{overflow-wrap:anywhere}
+.range-view{display:grid;grid-template-columns:minmax(130px,240px) minmax(225px,1fr);gap:16px;align-items:start}.range-shot{position:relative;margin:0}.range-shot img{width:100%;height:auto;display:block}.range-shot svg{position:absolute;inset:0;width:100%;height:100%}.range-card p,.range-card a{overflow-wrap:anywhere}.range-card .used{background:#145d43;color:white;font-weight:600}.range-card th{font-weight:500;color:#40546a}.range-card table{font-size:12px}.range-card h3{margin:12px 0 6px}#ruler{width:8em;font:inherit}.range-card small{display:block}.range-card figcaption{font-size:13px}.grid:has(.range-card){grid-template-columns:minmax(225px,1fr) minmax(400px,1.8fr)}.archive .grid:has(.range-card){grid-template-columns:1fr}@media(max-width:880px){.grid:has(.range-card){grid-template-columns:1fr}}@media(max-width:550px){.range-view{grid-template-columns:1fr}.range-shot{max-width:260px}}
+</style><main>
+<nav><a href="/">← 任務工作台</a><a href="http://localhost:8097/" target="_blank" rel="noopener">8097 手柄控制器 ↗</a></nav>
+<header><h1>任務驗收紀錄</h1></header>
+<section><h2 id="state">讀取中…</h2><p id="jobPrompt"></p><div id="archiveTof" hidden><div id="archiveScreen" class="tof-archive-screen"></div><div id="archiveControls"></div></div><div id="evidence"></div><div id="events" class="events"></div><img class="frame" id="photo" hidden alt="本場拍攝的影格"><p><a id="report" hidden>原始驗收紀錄</a></p></section></main>
+<script>
+const el=id=>document.getElementById(id);
+function item(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+const savedRun=/^#run=(duck1-\d{8}-\d{6}-[a-f0-9]{6})$/.exec(location.hash)?.[1];
+const taipeiClock=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',fractionalSecondDigits:3,hourCycle:'h23'});
+function frameGrid(r){
+  const box=item('div','');box.className='depth';
+  const table=item('table','');table.append(item('caption','ToF 8×8 原始距離（mm）'));
+  for(let row=0;row<8;row++){
+    const tr=table.insertRow();
+    for(let col=0;col<8;col++){
+      const i=row*8+col,td=tr.insertCell(),count=r.nb_target_detected?.[i];
+      td.textContent=r.distance_mm[i];td.title='列 '+(row+1)+'、欄 '+(col+1)+' · 狀態 '+(r.status?.[i]??'—')+(count==null?'':' · 目標數 '+count);
+      if(count===0)td.className='no-target';
+    }
+  }
+  const meta=[r.source,r.seq==null?null:'影格 #'+r.seq,r.at_us==null?null:'感測器相對時間 '+r.at_us.toLocaleString('zh-TW')+' µs',Number.isFinite(r.age_s)?'板端影格年齡 '+Math.round(r.age_s*1000)+' ms':null];
+  box.append(table,item('p',meta.filter(Boolean).join(' · ')));
+  if(Number.isFinite(r.received_unix_s))box.append(item('small','控制台收到（台北） '+taipeiClock.format(r.received_unix_s*1000)));
+  if(r.nb_target_detected?.some(n=>n===0))box.append(item('p','灰格為感測器回報零個目標，仍顯示原始讀值。'));
+  return box;
+}
+function rangeEvidence(r,goal){
+  const card=item('div','');card.className='range-card depth';
+  card.append(item('h3','指定物件測距'));
+  const layout=item('div','');layout.className='range-view';card.append(layout);
+  const figure=item('figure','');figure.style.margin='0';
+  const shot=item('div','');shot.className='range-shot';
+  const photo=item('img','');photo.src=r.frame;photo.alt='本次辨識使用的相機影格';
+  photo.width=r.width;photo.height=r.height;
+  const shape=(tag,attrs)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n};
+  const svg=shape('svg',{viewBox:'0 0 '+r.width+' '+r.height,'aria-label':'藍框為辨識範圍，綠點為採用格中心'});
+  const [x1,y1,x2,y2]=r.box;
+  svg.append(shape('rect',{x:x1*(r.width-1),y:y1*(r.height-1),width:(x2-x1)*(r.width-1),height:(y2-y1)*(r.height-1),fill:'none',stroke:'#31d7ff','stroke-width':3}));
+  const selected=new Set(r.used.map(([row,col])=>row*8+col));
+  for(const c of r.cells){
+    const used=selected.has(c.row*8+c.col),dot=shape('circle',{cx:c.u,cy:c.v,r:used?5:2.5,fill:used?'#31eb89':'#58626c',stroke:'#fff','stroke-width':1});
+    const title=shape('title',{});title.textContent='第 '+(c.row+1)+' 列、第 '+(c.col+1)+' 欄 · '+c.tof_mm+' mm'+(c.kind==='floor'?' · 導航標為地面':'')+(used?' · 已採用':'');dot.append(title);svg.append(dot);
+    if(c.kind==='floor')svg.append(shape('circle',{cx:c.u,cy:c.v,r:7,fill:'none',stroke:used?'#ffc554':'#c5a2ff','stroke-dasharray':used?'5 3':'none','stroke-width':2,'pointer-events':'none'}));
+    if(used){const label=shape('text',{x:c.u+6,y:c.v-4,fill:'white','font-size':12,'paint-order':'stroke',stroke:'#184437','stroke-width':3});label.textContent=(c.row+1)+','+(c.col+1);svg.append(label)}
+  }
+  shot.append(photo,svg);figure.append(shot,item('figcaption','藍框為目標，綠點為採用格。紫環為地面候選，金色虛環表示同時採為目標表面。'));layout.append(figure);
+  const side=item('div','');layout.append(side);
+  side.append(item('strong',Number.isFinite(r.distance_mm)?window.duckRangeSummary(r,goal):'無法確認距離'));
+  if(Number.isFinite(r.error_cm))side.append(item('p','直尺 '+r.ruler_cm+' cm · 誤差 '+(r.error_cm>0?'+':'')+r.error_cm.toFixed(2)+' cm（測距減直尺）'));
+  side.append(item('p','RGB #'+r.camera_sequence+' ／ ToF #'+r.tof_sequence+' · 接收時間差 '+r.skew_ms+' ms'));
+  side.append(item('small','兩影格依同一時鐘的接收時間配對；相機曝光與 ToF 量測各自觸發。'));
+  const table=item('table','');table.append(item('caption','8 × 8 ToF 投影格 · 原始軸向距離（mm）'));
+  const head=table.createTHead().insertRow();head.append(item('th','列／欄'));
+  for(let col=1;col<=8;col++)head.append(item('th',col));
+  const body=table.createTBody(),cells=new Map(r.cells.map(c=>[8*c.row+c.col,c]));
+  for(let row=0;row<8;row++){
+    const tr=body.insertRow();tr.append(item('th',row+1));
+    for(let col=0;col<8;col++){const i=row*8+col,c=cells.get(i),td=tr.insertCell();td.textContent=c?c.tof_mm:'—';td.className=selected.has(i)?'used':c?'':'no-target';
+      td.title=c?'原始 '+c.tof_mm+' mm · 導航分類 '+c.kind+(Number.isFinite(c.front_mm)?' · 前緣 '+(c.front_mm/10).toFixed(2)+' cm':''):'此格無有效投影'}
+  }
+  side.append(table,item('small','綠底 '+r.used.length+' 格用於測距；— 表示該格沒有可用投影。'));
+  if(r.cells.some(c=>selected.has(c.row*8+c.col)&&c.kind==='floor'))side.append(item('small',r.message||'導航將部分採用格標為地面候選。綠點顯示本次通過目標表面核對的格子。'));
+  side.append(item('p',r.model+' · 辨識 '+r.latency_s.toFixed(2)+' 秒'),item('small',r.observation.description),
+    item('small','RGB／ToF '+r.calibration_state+(r.front_reference==='cad_head_shell'?' · 頭殼前緣水平投影距軀幹原點 ':' · 舊版導航包絡距軀幹原點 ')+(r.front_extent_mm/10).toFixed(1)+' cm'));
+  const original=item('a','原始照片'),packet=item('a','配對影格資料');original.href=r.frame;packet.href=r.pair_file;
+  side.append(original,document.createTextNode(' · '),packet);
+  return card;
+}
+const tof=window.mountTofView(el('archiveScreen'),el('archiveControls'));
+let lastRender='';
+function showJob(j,busy){
+el('state').textContent=(j.target==='isaac'?'Isaac Sim':j.target==='duck1'?'一號機':j.target==='duck2'?'二號機':j.target)+' · '+j.state+' · '+(j.elapsed_s??Math.max(0,Date.now()/1000-j.received)).toFixed(1)+' 秒';el('jobPrompt').textContent=j.prompt;
+const key=j.id+' '+j.events.length+' '+j.state;
+if(lastRender===key)return;
+lastRender=key;const evidence=[],trace=[];
+const hasRange=j.events.some(e=>e.result?.cells&&e.result?.frame);el('archiveTof').hidden=!hasRange;tof.reset(hasRange?j.target:null);tof.update(j);
+for(const e of j.events){
+  const r=e.result;let detail=e.reason||(e.number?'#'+e.number:'')||(r?JSON.stringify(r):'');
+  if(e.phase==='回報'&&e.skill==='depth.read'&&r?.distance_mm?.length===64){
+    evidence.push(frameGrid(r));detail='8×8 距離網格'+(r.seq==null?'':' · 影格 #'+r.seq);
+  }else if(e.skill==='depth.target_range'&&r?.cells){
+    evidence.push(rangeEvidence(r,j.steps?.[e.step-1]?.standoff_cm));detail=Number.isFinite(r.distance_mm)?(r.distance_mm/10).toFixed(2)+' cm · 採用 '+r.used.length+' 格':'有效格不足，未出具距離';
+  }else if(e.phase==='回報'&&e.skill==='audio.sing'&&r?.board_receipt?.state==='played'){
+    const receipt=r.board_receipt;
+    const card=item('div','');card.className='receipt';card.append(item('strong','歌曲播放回執'));
+    detail=(r.song==='little_bee'?'小蜜蜂':r.song)+' · 板端回報 played';
+    if(Number.isFinite(receipt.duration_s))detail+=' · 音檔 '+receipt.duration_s.toFixed(2)+' 秒';
+    card.append(item('p',detail));evidence.push(card);
+  }
+  trace.push(item('p',e.elapsed_s.toFixed(2)+' s · '+e.skill+' · '+e.phase+' '+detail));
+}
+el('evidence').replaceChildren(...evidence);el('events').replaceChildren(...trace);
+const f=[...j.events].reverse().find(e=>typeof e.result?.frame==='string'&&e.result.frame.startsWith('/duck1/files/'));el('photo').hidden=!f||j.events.some(e=>e.result?.cells&&e.result.frame===f?.result.frame);if(f&&el('photo').getAttribute('src')!==f.result.frame)el('photo').src=f.result.frame;
+el('report').hidden=busy||!Number.isFinite(j.elapsed_s);el('report').href='/duck1/files/'+j.id+'/result.json'}
+(async()=>{
+  if(!savedRun){location.replace('/');return}
+  try{
+    const response=await fetch('/duck1/files/'+savedRun+'/result.json',{cache:'no-store'});
+    if(!response.ok)throw Error();
+    showJob(await response.json(),false);
+  }catch{el('state').textContent='找不到本場紀錄'}
+})();
+</script></html>

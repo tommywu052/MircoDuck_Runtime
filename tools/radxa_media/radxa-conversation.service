@@ -1,0 +1,38 @@
+[Unit]
+Description=Standalone MicroDuck voice conversation (local ALSA, wake and cloud)
+After=network-online.target sound.target robotd.service radxa-voice-agent.service
+Wants=network-online.target radxa-voice-agent.service
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=root
+Group=robot
+WorkingDirectory=/opt/robot/voice/current
+Environment=RADXA_LOCAL=1
+Environment=RADXA_WAKE_BACKEND=tflite
+Environment=OMP_NUM_THREADS=1
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=MKL_NUM_THREADS=1
+Environment=NUMEXPR_NUM_THREADS=1
+Environment=PYTHONUNBUFFERED=1
+Environment=PATH=/opt/robot/voice/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/opt/robot/voice/venv/bin/python tools/radxa_media/app.py --local --robot-id 1 --robot-host localhost --port 19543 --models models --state /var/lib/radxa-conversation --config-json /etc/robot/voice-config.json --public-origin http://127.0.0.1:19541 --listen-host 0.0.0.0
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=10
+KillMode=control-group
+Nice=10
+CPUWeight=20
+CPUQuota=100%
+MemoryMax=650M
+TasksMax=80
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

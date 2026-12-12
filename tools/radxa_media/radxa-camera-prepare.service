@@ -1,0 +1,14 @@
+[Unit]
+Description=Align IMX219 and ISP for native PC camera capture
+After=rkaiq_3A.service
+Wants=rkaiq_3A.service
+ConditionPathExists=/dev/media0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/radxa-camera-prepare
+RemainAfterExit=yes
+TimeoutStartSec=30
+
+[Install]
+WantedBy=multi-user.target

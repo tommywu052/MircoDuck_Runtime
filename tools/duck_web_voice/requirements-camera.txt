@@ -1,0 +1,9 @@
+# Additional CPU dependencies for the optional DFR1154 head-camera mode.
+# Install openwakeword==0.6.0 separately with --no-deps: its mandatory tflite-runtime
+# has no Python 3.13 wheel. We explicitly use its ONNX backend, including VAD.
+numpy>=1.26,<3
+scipy>=1.13,<2
+onnxruntime>=1.20,<2
+scikit-learn>=1.5,<2
+tqdm>=4,<5
+requests>=2.32,<3

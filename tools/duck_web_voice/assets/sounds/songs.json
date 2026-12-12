@@ -1,0 +1,18 @@
+{
+  "little_bee": {
+    "title": "小蜜蜂",
+    "seed": 2425421631,
+    "bpm": 112,
+    "duration_s": 5.0,
+    "sha256": "d0794099533bcc8be74c7beae661d6b11ff2698a33a25fd0ba8060ee8748ff21",
+    "arrangement": "Opening preview, traditional melody, solo duck, no lyrics or accompaniment"
+  },
+  "two_tigers": {
+    "title": "兩隻老虎",
+    "seed": 2425421631,
+    "bpm": 112,
+    "duration_s": 5.0,
+    "sha256": "9f9882f71bceafc57498508c05cfb366419bd42a5041e5b6229a0486b75f8387",
+    "arrangement": "Opening preview, traditional melody, solo duck, no lyrics or accompaniment"
+  }
+}

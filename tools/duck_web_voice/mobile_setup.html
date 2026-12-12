@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duck 手機語音設定</title>
+<style>body{max-width:680px;margin:32px auto;padding:0 20px;background:#101c25;color:#edf4f7;font:17px/1.7 system-ui}a{color:#86e0c5}li{margin:16px 0}.button{display:inline-block;padding:12px 18px;background:#2f6e60;border-radius:10px;color:white;text-decoration:none}code{overflow-wrap:anywhere;font-size:13px}small{color:#bdcbd3}</style>
+<h1>讓手機和 Duck 說話</h1><p>連上與 Duck 相同的 Wi-Fi。手機收音與播放，Uno Q 處理語音連線並控制實機；不需要開啟電腦。</p>
+<h2>首次使用 Android／Chrome</h2><ol>
+<li><a class="button" href="/duck-root-ca.crt">下載 Duck 憑證</a></li>
+<li>到手機「設定」搜尋「安裝憑證」，選擇「CA 憑證」，選取剛下載的 <strong>duck-root-ca.crt</strong>。部分手機位於「安全性與隱私 → 更多安全性設定 → 加密與憑證 → 安裝憑證」。依手機要求驗證鎖定畫面密碼。請安裝至個人設定檔，並用同一設定檔的 Chrome 開啟。</li>
+<li>回到 Chrome，開啟下方語音介面，確認不再出現憑證警告，再按「開始對話」並允許麥克風。</li></ol>
+<p><a class="button" href="__ORIGIN__/#voice-panel">開啟 Duck 語音控制</a></p>
+<p>要讓嘴巴與頭部跟著動，勾選「語音控制 Duck」，並依原本方式啟用行走／自動起身。純對話與試聽鴨叫不需要上力。保持頁面在前景；切換分頁或鎖定手機會停止對話。</p>
+<p>若顯示「連線不安全」，請檢查 CA 憑證是否安裝成功，再完整關閉並重開 Chrome；只略過警告不等於完成麥克風設定。</p>
+<small>憑證名稱：Duck UNO Q Voice CA<br>SHA-256：<code>__FINGERPRINT__</code><br>這是此台 Duck 的本地憑證。日後停用可到手機「使用者憑證」移除。</small>
+<p><small><a href="https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia">瀏覽器麥克風的 HTTPS 要求</a></small></p>
+</html>

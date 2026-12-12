@@ -1,0 +1,37 @@
+<section id="camera-voice-panel" aria-labelledby="camera-voice-title">
+  <small>HEAD CAMERA · DFR1154</small><h2 id="camera-voice-title">和頭上的小鴨說話</h2>
+  <p>使用小鴨頭部的麥克風、喇叭與相機。說 <strong>Hey Jarvis</strong>，或按下喚醒；聽到提示音後再說話。</p>
+  <p id="camera-state" role="status" aria-live="polite">正在取得相機狀態…</p>
+  <div class="camera-buttons">
+    <button data-camera-action="wake" disabled>喚醒對話</button>
+    <button data-camera-action="describe" disabled>拍照並描述環境</button>
+    <button data-camera-action="sleep" disabled>回到待機</button>
+    <button data-camera-action="disable" disabled>停止收音</button>
+    <button data-camera-action="calibrate" disabled>校正底噪（安靜 4 秒）</button>
+  </div>
+  <p id="camera-image-state" role="status">尚未送出照片。</p>
+  <p class="camera-note">右 Joy-Con 單按 X 可喚醒對話，不必開網頁。聽到提示音後說話；說「先休息」或等閒置時間到即可回待機。手柄剛連線時，先放開所有按鈕再按 X。</p>
+  <p class="camera-note">語音問「描述一下四周的環境」時，需勾選下方的「對話時看相機畫面」並儲存；每輪說完會自動拍照。也可直接按「拍照並描述環境」，單次拍照送至 Azure，不必先說話。只看得到鏡頭朝向的範圍。</p>
+  <form id="camera-settings">
+    <label>無人說話 <input id="camera-idle" type="number" min="5" max="300" step="1" value="20"> 秒後待機</label>
+    <label><input id="camera-vision" type="checkbox" checked> 對話時看相機畫面</label>
+    <label>收音 <select id="camera-sensitivity"><option value="sensitive" selected>靈敏（輕聲）</option><option value="standard">標準（較抗雜音）</option></select></label>
+    <label>麥克風增益 <select id="camera-mic-gain"><option value="1">1 倍</option><option value="2">2 倍</option><option value="4">4 倍</option><option value="8" selected>8 倍（替換板）</option><option value="16">16 倍</option><option value="32">32 倍</option><option value="64">64 倍</option><option value="128">128 倍</option><option value="256">256 倍</option><option value="512">512 倍</option></select></label>
+    <label>頭部喇叭音量 <select id="camera-volume"><option value="0.5">50%</option><option value="1">100%（原音量）</option><option value="1.5">150%</option><option value="2">200%</option><option value="3" selected>300%</option></select></label>
+    <label><input id="camera-captions" type="checkbox" checked> 顯示參考轉寫（下次喚醒生效）</label>
+    <button type="submit" disabled>儲存設定</button>
+  </form>
+  <p class="camera-note">麥克風使用固定增益，保留說話與安靜的音量差；增益也會放大環境聲。標準收音模式的增益上限為 64 倍。喇叭音量有峰值限制，百分比是數位增益，並非實際響度倍數。「收音」模式與字幕於下次喚醒生效。</p>
+  <p>可說「先休息」或「停止對話」回到待機。待機只在 UNO Q 本機偵測喚醒詞；喚醒後的語音與勾選的當下畫面會送至 Azure。</p>
+  <p>要沿用動作、嘴型和鴨聲選單，請在<a href="/#voice-panel">原 Web Voice 控制頁</a>選「頭部 ESP 相機」並開始對話；動作仍需開啟原有的控制開關。變聲設定會保留，關閉網頁後仍可與頭部對話。</p>
+  <details><summary>畫面、字幕與收音狀態</summary>
+    <label><input id="camera-preview" type="checkbox"> 顯示相機預覽（只在本機網頁顯示）</label>
+    <p><img id="camera-frame" alt="小鴨頭部相機畫面" hidden></p>
+    <p id="camera-metrics"></p><p id="camera-latency"></p>
+    <p class="camera-note">參考轉寫由 Azure Whisper 另外產生，可能聽錯或來不及顯示；Realtime 直接理解音訊，不靠這份字幕回答。</p>
+    <div id="camera-log" role="log" aria-live="polite"></div>
+  </details>
+  <p id="camera-transport" class="camera-note">正在確認音訊連線…</p>
+  <p class="camera-note">聽與說輪流進行，播音時無法接收口令；網頁可打斷回覆或停止收音。關閉控制頁後，頭部對話會繼續，網頁動作與嘴型會停止。</p>
+  <p><a href="/voice/camera">開啟獨立相機對話頁</a></p>
+</section>

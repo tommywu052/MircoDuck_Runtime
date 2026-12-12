@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>二號機 ToF 3D</title><link rel="icon" href="data:,">
+<style>
+body{background:#101923;color:#e6eef5;font:16px system-ui;margin:0}main{max-width:1100px;margin:auto;padding:24px}
+a{color:#8cceff}button{font:inherit;padding:9px 16px;margin:4px;border:1px solid #52728b;border-radius:6px;background:#20384c;color:white}
+canvas{display:block;width:100%;height:560px;border:1px solid #405267;border-radius:12px;touch-action:none;background:#131f2b}
+p{line-height:1.65}.muted{color:#b0c0cf}#status{font-variant-numeric:tabular-nums}
+</style><main><a href="/">← 控制頁與 8×8 深度</a><h1>ToF 即時 3D 點雲</h1>
+<p>依晶片使用名目視野：VL53L5CX 45° × 45°；VL53L7CX 60° × 60° · 每個可靠區域顯示一點，最多 64 點。拖曳旋轉，滾輪縮放。</p>
+<button id="start">開始顯示</button><button id="stop">停止顯示</button><button id="front">正面</button><button id="side">側面</button><button id="orbit">斜視</button><button id="save">儲存目前 PLY</button>
+<p id="status" role="status">尚未開始</p><canvas id="cloud" aria-label="ToF 三維點雲"></canvas>
+<p class="muted">單位：公尺。感測器座標 X 向右、Y 向下、Z 向前；原點是感測器。左右／上下仍沿用原始區域排列，需以實物確認安裝方向。只顯示 S5 且目標數大於 0 的距離；空白不表示無障礙物。</p>
+<p class="muted">這是未校正的區域中心近似投影，尚未對齊機身或 RGB 相機。切換分頁會停止本頁讀取；攝影機不會自動啟動。</p></main>
+<script>
+const canvas=document.querySelector('#cloud'),ctx=canvas.getContext('2d'),state=document.querySelector('#status');
+let cloud={points:[]},enabled=false,timer=null,yaw=.6,pitch=-.35,scale=280,drag=null;
+function project(p){let x=p.x,y=-p.y,z=p.z-.6;let a=x*Math.cos(yaw)+z*Math.sin(yaw),b=-x*Math.sin(yaw)+z*Math.cos(yaw);return [canvas.clientWidth/2+a*scale,canvas.clientHeight/2-(y*Math.cos(pitch)-b*Math.sin(pitch))*scale,b];}
+function draw(){let ratio=devicePixelRatio||1;canvas.width=canvas.clientWidth*ratio;canvas.height=canvas.clientHeight*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);
+function line(a,b,color,label){a=project(a);b=project(b);ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();if(label){ctx.fillStyle=color;ctx.fillText(label,b[0]+5,b[1]);}}
+for(let v=-1;v<=1.001;v+=.1){line({x:v,y:0,z:0},{x:v,y:0,z:2},'#263c4d');line({x:-1,y:0,z:v+1},{x:1,y:0,z:v+1},'#263c4d');}
+line({x:0,y:0,z:0},{x:.3,y:0,z:0},'#ff7979','X 右');line({x:0,y:0,z:0},{x:0,y:.3,z:0},'#7de5a0','Y 下');line({x:0,y:0,z:0},{x:0,y:0,z:.3},'#85baff','Z 前');
+for(const p of [...cloud.points].sort((a,b)=>project(b)[2]-project(a)[2])){let q=project(p);ctx.fillStyle=`hsl(${Math.min(1,p.z/2)*220} 85% 62%)`;ctx.beginPath();ctx.arc(q[0],q[1],6,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#eef7ff';ctx.stroke();}}
+async function control(action){const r=await fetch('/native/tof/'+action,{method:'POST',headers:{'X-Duck-Camera':'1'}});if(!r.ok)throw Error('深度讀取失敗');return r.json();}
+async function tick(){if(!enabled)return;try{await control('poll');const r=await fetch('/native/tof/cloud',{cache:'no-store'});if(!r.ok)throw Error('點雲讀取失敗');cloud=await r.json();state.textContent=cloud.fresh?`即時 · 序號 ${cloud.seq} · 可靠 ${cloud.points.length}/64 點 · ${cloud.age_s} 秒前`:(cloud.message||'等待深度資料');draw();}catch(e){cloud={points:[]};draw();state.textContent=e.message;}if(enabled)timer=setTimeout(tick,200);}
+document.querySelector('#start').onclick=async()=>{if(enabled)return;try{await control('start');enabled=true;tick();}catch(e){state.textContent=e.message;}};
+function halt(){enabled=false;clearTimeout(timer);cloud={points:[]};draw();state.textContent='顯示已停止';fetch('/native/tof/stop',{method:'POST',keepalive:true,headers:{'X-Duck-Camera':'1'}}).catch(()=>{});}
+document.querySelector('#stop').onclick=halt;document.addEventListener('visibilitychange',()=>{if(document.hidden)halt();});window.addEventListener('pagehide',halt);
+document.querySelector('#front').onclick=()=>{yaw=0;pitch=0;draw();};document.querySelector('#side').onclick=()=>{yaw=Math.PI/2;pitch=0;draw();};document.querySelector('#orbit').onclick=()=>{yaw=.6;pitch=-.35;draw();};
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);};canvas.onpointerup=()=>drag=null;canvas.onpointercancel=()=>drag=null;canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.008;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];draw();};canvas.onwheel=e=>{e.preventDefault();scale=Math.max(70,Math.min(1800,scale*Math.exp(-e.deltaY*.001)));draw();};
+document.querySelector('#save').onclick=()=>{if(!cloud.fresh||!cloud.points.length){state.textContent='目前沒有可儲存的可靠點';return;}let text=`ply\nformat ascii 1.0\ncomment tof_optical_frame metres uncalibrated\nelement vertex ${cloud.points.length}\nproperty float x\nproperty float y\nproperty float z\nend_header\n`+cloud.points.map(p=>`${p.x} ${p.y} ${p.z}`).join('\n');let url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));let a=document.createElement('a');a.href=url;a.download=`tof-${cloud.seq}.ply`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};window.addEventListener('resize',draw);draw();
+</script></html>

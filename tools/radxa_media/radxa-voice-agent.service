@@ -1,0 +1,22 @@
+[Unit]
+Description=Merge leased voice expressions with original gamepad intents
+After=robotd.service
+Wants=robotd.service
+Before=padd.service
+
+[Service]
+Type=simple
+User=radxa
+Group=robot
+RuntimeDirectory=radxa-voice
+RuntimeDirectoryMode=0750
+ExecStart=/usr/bin/python3 -u /home/radxa/radxa-media/board_voice_agent.py
+Restart=always
+RestartSec=1
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

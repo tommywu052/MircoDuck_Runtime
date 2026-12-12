@@ -1,0 +1,13 @@
+{
+  "1": {
+    "label": "MicroDuck",
+    "host": "192.0.2.10",
+    "port": 19541,
+    "motion": true,
+    "wake_word": false,
+    "camera_demand_engine": true,
+    "camera_leased_capture": true,
+    "camera_rotation_cw": 90,
+    "voice_execution": "board"
+  }
+}

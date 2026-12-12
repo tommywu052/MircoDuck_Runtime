@@ -1,0 +1,15 @@
+[Unit]
+Description=MicroDuck handheld controller gateway
+After=network.target webd.service
+[Service]
+Type=simple
+User=radxa
+Group=robot
+WorkingDirectory=/opt/microduck-runtime
+EnvironmentFile=-/etc/microduck-runtime.env
+ExecStart=/opt/microduck-runtime/.venv/bin/python tools/radxa_media/mobile_remote.py --cert /etc/duck-mobile/server.crt --key /etc/duck-mobile/server.key
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+[Install]
+WantedBy=multi-user.target

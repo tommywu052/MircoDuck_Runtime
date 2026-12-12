@@ -1,0 +1,31 @@
+Duck Web Voice integration
+
+Mouth opening mapping and the singing mouth smoothing formula are adapted from
+pollen-robotics/microduck, licensed under Apache License 2.0:
+https://github.com/pollen-robotics/microduck/tree/942e58e3aa6dbb28e7037203fff11866122c7567
+  duck-control/src/model.rs (mouth_target)
+  robotd/src/main.rs (CHORALE_MOUTH_TAU_S, chorale mouth slew)
+
+Changes: JavaScript port; calibrated Duck endpoints 0..30 degrees; browser
+playback amplitude input; explicit duration, stale-input and cancellation rules.
+The original Pollen robot's endpoint calibration has not been copied to Duck.
+See LICENSE-APACHE-2.0.txt for the license text.
+
+Duck vocalisations in assets/sounds are rendered from the Apache-2.0 sounds
+crate in JoyandAI/microduck commit b6b658a6e2bb888302236f8a5b35844b53685409,
+derived from pollen-robotics/microduck and apirrone/microduck_sounds.
+Seed 2425421631 and bank v5 match the user's existing RPi voice panel.
+Chirp/greet/coo/inquire/peck/alarm are unchanged variant-a WAVs; wheee joins
+start + loop + loop + end. Singing is the original builtin Wistful score,
+rendered as one soprano duck with the same seed. Browser playback applies
+25% gain and amplitude-based mouth animation; ensemble network sync and
+score-vowel choreography are not implemented. See assets/sounds/manifest.json.
+
+Little Bee and Two Tigers previews are melody-only arrangements of traditional
+tunes, rendered with the same upstream synth and seed; see build_songs.py and
+assets/sounds/songs.json. On-demand excerpts use model-generated approximate
+notes with the user's consent, not verified scores or original recordings.
+
+The voice transport is informed by the user's py-xiaozhi-realtime-rtc-robotctl.py
+reference. No key, original prompt, navigation implementation or AMR actuator code
+is redistributed with this integration.

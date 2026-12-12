@@ -1,0 +1,3 @@
+# Match the cloud/session stack verified on the Windows gateway.
+aiohttp==3.12.13
+openai[realtime]==2.31.0

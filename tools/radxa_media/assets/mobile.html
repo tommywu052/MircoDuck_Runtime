@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d06"><link rel="icon" href="data:,">
+<title>Duck · 掌上控制器</title><link rel="stylesheet" href="/assets/mobile.css?v=forward-hop-c7-test-20261211"></head>
+<body><main>
+<header><div class="brand"><span class="duck">●</span> microduck <small>掌上控制器</small></div>
+<div class="telemetry"><span id="mode">手動控制</span><span id="link">● 未連線</span><span id="battery">電量 —</span><span id="distance" title="障礙物距離（ToF）">障礙 —</span><span id="temperature">— °C</span></div>
+<button id="fullscreen" aria-label="全螢幕">⛶</button><button id="stop" class="danger">■ 停止</button></header>
+<section class="controller">
+<div class="wing"><div class="wing-controls"><button data-rpc="robot.init">起立</button><button id="enable">開始行走</button><button id="stand">站姿</button></div><div class="pad-label"><span>移動</span><small>MOVE</small></div><div class="stick" id="left-pad" role="group" aria-label="移動萬向圓盤" tabindex="0" aria-describedby="left-hint"><span class="stick-ring"></span><span class="knob"></span></div><p id="left-hint">前後行走 · 左右側移</p>
+<label class="speed">速度 <select id="speed"><option value="0.35">慢速</option><option value="0.65">標準</option><option value="1" selected>快速</option></select></label></div>
+<div class="center"><div class="viewfinder"><img id="video" alt="Duck 相機即時畫面" hidden><div id="camera-idle"><span class="camera-mark" aria-hidden="true"></span><strong>從小鴨的視角出發</strong><small>點右側相機圖示開啟畫面</small></div><output id="handoff-receipt" aria-live="polite" hidden></output><div class="view-label">DUCK CAM <span id="cam-status">待機</span></div></div><button id="camera-fit" class="icon-button" aria-label="顯示完整畫面" title="顯示完整畫面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+<div class="call-options"><label><input id="duck-mirror" type="checkbox" checked>Duck 同步播放</label><button id="call-interrupt" hidden>打斷回答</button></div>
+<div class="center-actions"><button id="camera" class="icon-button" aria-label="開啟相機" title="開啟相機" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 10 3h4l2 3h4a2 2 0 0 1 2 2v11H2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="12" r="4"/></svg></button><button id="mic" class="icon-button accent" aria-label="開始通話" title="開始通話" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></button></div>
+<p id="message" role="status" aria-live="polite">手機橫放，雙手操作更順手</p><p id="mic-help" hidden></p></div>
+<div class="wing"><div class="wing-controls"><button id="takeover">接管手動</button><button id="extras">更多功能</button></div><div class="pad-label"><span id="right-label">轉向</span><small>LOOK / TURN</small></div><div class="stick" id="right-pad" role="group" aria-label="轉向與頭部萬向圓盤" tabindex="0" aria-describedby="right-hint"><span class="stick-ring"></span><span class="knob"></span></div><p id="right-hint">左右轉向 · 上下無作用</p><div class="head-actions"><button id="head-reset" aria-label="頭部回正">◎ 回正</button><button id="head-mode">頭部左右看</button></div></div>
+</section>
+<footer><div class="skills" aria-label="動作快捷鍵">
+<button id="march" data-skill="march" class="pose-action" aria-pressed="false" disabled title="站穩後按一次開始，再按一次或按「停止」回到零速站立。"><img src="/assets/pose-walk.png" alt=""><span>原地大踏步</span></button>
+<button id="replica-hop-c1" data-skill="replica_hop_c1" class="pose-action" disabled aria-label="前跳 C1" title="目前預設前跳策略 C1；站穩兩秒後按一次。原版保留在更多功能。"><svg width="26" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M3 27h26M5 16Q12 2 27 10m-1-5 2 5-5 2" stroke-dasharray="3 3"/><path d="M10 16h10v6H10zm2 6-3 3m9-3 3 3M17 12h7v5h-7zm7 2h3"/></svg><span>前跳 C1</span></button>
+<button data-skill="soma_step" class="pose-action soma-action" title="SOMA R23 · 保守踏步測試"><img src="/assets/pose-walk.png" alt=""><span>SOMA 踏步<small>R23</small></span></button>
+<button data-skill="sit_toggle" class="pose-action"><img src="/assets/pose-sit.png" alt=""><span>坐下／站起</span></button>
+<button id="flamingo-test" class="pose-action" title="單腳站立：右腳支撐、左腳抬高" aria-label="單腳站立：右腳支撐、左腳抬高" disabled><img src="/assets/pose-stand.png" alt=""><span>單腳站立</span></button>
+<button id="vertical-hop" data-skill="vertical_hop" class="pose-action" disabled><img src="/assets/pose-stand.png" alt=""><span>原地小跳</span></button>
+<button data-skill="ground_pick" class="pose-action"><img src="/assets/pose-reach.png" alt=""><span>低頭撿拾</span></button>
+<button data-skill="kick_left" class="pose-action"><img src="/assets/pose-walk.png" alt=""><span>← 左踢</span></button>
+<button data-skill="kick_right" class="pose-action"><img src="/assets/pose-walk.png" class="mirror-pose" alt=""><span>右踢 →</span></button>
+<button data-skill="roulade" class="pose-action"><img src="/assets/pose-roll.png" alt=""><span>翻滾一次</span></button>
+<button data-skill="tumble" class="pose-action" title="Tumble · 從站姿帶側傾向前翻一圈"><img src="/assets/pose-roll.png" alt=""><span>側翻一次</span></button>
+<button data-skill="headstand_capture" class="pose-action handoff-brake"><span>側傾修正倒立（單次）</span></button>
+<button id="mouth" class="trigger" style="touch-action:none" aria-label="按住張嘴拉長音，放開閉嘴">按住長音</button>
+<button id="chirp" class="trigger" aria-label="隨機叫一聲">叫一聲</button></div><small>放開圓盤即停</small></footer>
+<dialog id="more"><div class="dialog-title"><h2>更多功能</h2><button id="close-more">關閉 ✕</button></div><div class="more-grid">
+<button id="replica-hop" data-skill="replica_hop" class="pose-action" disabled aria-label="前跳原版" title="先前的原版前跳；供比較或切回使用。"><svg width="26" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M3 27h26M5 16Q12 2 27 10m-1-5 2 5-5 2" stroke-dasharray="3 3"/><path d="M10 16h10v6H10zm2 6-3 3m9-3 3 3M17 12h7v5h-7zm7 2h3"/></svg><span>前跳原版</span></button>
+<button data-skill="headstand">原版三拍倒立</button>
+<button data-skill="soma_step" class="soma-action">SOMA R23 · 踏步</button><button id="soma-return">結束 SOMA · 回到行走</button><button data-skill="soma_bow">SOMA v6 · 彎腰（測試中）</button><p class="soma-help">R23 約 9.9 秒；先測晃動與跟隨，抬腳仍不足。跌倒尚不會自動起身。彎腰維持 v6。動作切換持續出力，按「停止」或操作移動圓盤可接回手動。</p>
+<button id="duck-voice">Duck 麥克風對話</button><button id="voice-stop">結束對話</button><button id="describe">看一看並描述</button><button id="obstacle">語音／手柄避障輔助</button><button id="cruise">自主巡航 60 秒</button><button id="relax" class="danger">卸力</button>
+</div><label>頸部俯仰<input type="range" id="neck" min="-1" max="1" step="0.05" value="0"></label><label>頭部側傾<input type="range" id="roll" min="-1" max="1" step="0.05" value="0"></label>
+<p>起立前請放穩小鴨；卸力後需要支撐。手機手動控制請自行避障；巡航期間方向鍵停用，按「接管手動」可結束巡航。</p></dialog>
+<script src="/assets/mobile-call.js"></script><script src="/assets/mobile.js?v=vertical-hop-20261212"></script></main><script defer src="/assets/mobile-laser.js"></script></body></html>

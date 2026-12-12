@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MicroDuck · Agent Harness Mode</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;font:16px/1.65 system-ui,sans-serif;background:#101411;color:#e9f0e8}*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:28px 22px}a{color:#b2e875}header{border-bottom:2px solid #76b900;padding-bottom:18px}h1{font-size:30px;line-height:1.3;margin:8px 0}h2{font-size:19px;margin:0 0 12px}.eyebrow{color:#a8d575;font-size:13px;letter-spacing:2px}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;margin:24px 0}section{padding:22px;background:#1b221d;border:1px solid #364536;border-radius:12px}label{display:block;margin:14px 0 6px}textarea,select,button{font:inherit;border:1px solid #53644f;border-radius:7px;padding:10px;background:#101811;color:inherit}textarea,select{width:100%}textarea{min-height:112px;resize:vertical}button{cursor:pointer;margin:12px 8px 0 0}button.primary{background:#76b900;color:#122000;border-color:#76b900;font-weight:700}button:disabled{opacity:.4;cursor:default}.note{font-size:14px;color:#b5c4b3}.badge{display:inline-block;padding:3px 10px;border-radius:20px;border:1px solid #76b900;color:#c0e897}.danger{border-color:#c98270}#h-message{min-height:52px}#h-error{color:#ffb2a1;white-space:pre-wrap}dl{display:grid;grid-template-columns:90px 1fr;gap:8px;margin:18px 0}dt{color:#a1b49c}dd{margin:0;overflow-wrap:anywhere}ol{list-style:none;margin:0;padding:0;max-height:490px;overflow:auto}li{border-top:1px solid #364536;padding:10px 0;overflow-wrap:anywhere}li strong{color:#b4dc8c}li p{margin:4px 0}.empty{color:#a1b49c}@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding:20px 14px}h1{font-size:25px}}
+</style></head><body><main>
+<aside id="isaac-upgrade" hidden><p><a href="http://127.0.0.1:19553/agent-harness">開啟新版：32 項既有能力／Isaac 物理驗證</a>。此頁保留早期合成場景測試；新版的完整能力驗收尚未全部通過。</p></aside>
+<header><span class="eyebrow">MICRODUCK / NOOA DEVELOPMENT</span><h1>Agent Harness Mode</h1><p>看看前面有沒有椅子，如果有，靠近到 10 cm</p><a href="/">回到原控制頁</a> <span id="h-robot" class="badge">讀取機器編號…</span><p id="h-model-info" class="note">讀取模型設定…</p></header>
+<div class="grid"><section><h2>下達任務</h2>
+<label for="h-mode">執行環境</label><select id="h-mode"><option value="model_simulation">真實 LLM 決策＋模擬工具</option><option value="replay">固定回覆測試 · 無模型推論</option><option value="live_observe">實機相機＋真實模型 · 僅觀察</option></select>
+<p id="h-mode-note" class="note"></p>
+<div id="h-scenarios"><label for="h-scenario">模擬場景</label><select id="h-scenario"><option value="chair">前方有椅子，距離 40 cm</option><option value="no_chair">視野未見椅子</option><option value="lost_target">接近一次後目標遺失</option><option value="invalid_depth">椅子深度無效</option></select></div>
+<label for="h-input">任務內容</label><textarea id="h-input" maxlength="1000">看看前面有沒有椅子，如果有，靠近到 10 cm</textarea>
+<p class="note">可自由修改文字、換句話下達任務或一般聊天。目前動作能力支援椅子 10 cm 任務，其餘要求會回報限制。執行中編輯的文字用於下一個任務。</p>
+<button id="h-mic" type="button">語音輸入</button><span id="h-mic-state" class="note"></span>
+<p class="note">語音輸入使用瀏覽器辨識服務，可能將音訊送至瀏覽器供應商；辨識後可修改文字，再按開始。小鴨原有喚醒詞語音尚未接入此模式。</p>
+<button id="h-start" class="primary" type="button">開始任務</button><button id="h-cancel" class="danger" type="button" disabled>取消任務</button>
+<p id="h-error" role="alert"></p><p class="note">此版本沒有實機移動工具。模擬成功只代表合成場景通過；實機目標距離與 10 cm 停靠尚待校正、整合及驗證。</p>
+</section><section aria-live="polite"><h2>任務狀態</h2><span id="h-status" class="badge">待命</span><p id="h-message">尚未下達任務；讀取此頁不會啟動相機或動作。</p><dl><dt>任務</dt><dd id="h-task">—</dd><dt>環境</dt><dd id="h-environment">—</dd><dt>規劃器</dt><dd id="h-planner">—</dd><dt>觀察</dt><dd id="h-observation">—</dd><dt>目標距離</dt><dd id="h-range">—</dd><dt>停止條件</dt><dd>機身前緣至椅子表面 100±10 mm，兩次新量測（暫定規格）</dd></dl>
+<p class="note">任務狀態由 controller 維持，重新整理頁面不會重送命令。關閉頁面後任務仍會執行至完成、取消或 240 秒逾時。</p></section></div>
+<section><h2>決策與工具紀錄</h2><p class="note">顯示下一步操作與實際工具結果；記錄不含原始相片與金鑰。</p><ol id="h-events"><li class="empty">尚無任務紀錄</li></ol></section>
+</main><script src="/agent-harness.js"></script></body></html>

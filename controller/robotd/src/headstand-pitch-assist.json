@@ -1,0 +1,9 @@
+{
+  "onset_gz": 0.25,
+  "finish_gz": 0.67,
+  "pitch_rate_rad_s": 3.5,
+  "transition_width_rad_s": 1.5,
+  "min_lateral_gravity": 0.13,
+  "assisted_handoff_gz": 0.67,
+  "assisted_blend_ticks": 3
+}

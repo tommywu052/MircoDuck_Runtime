@@ -1,0 +1,20 @@
+[Unit]
+Description=Duck autonomous personality and native skill showcase (starts idle)
+After=robotd.service tofd.service mapd.service duck-navigation-ui.service radxa-voice-agent.service padd.service
+Wants=robotd.service tofd.service mapd.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/duck-autod/current
+Environment=PYTHONUNBUFFERED=1
+Environment=DUCK_OFFICIAL_CORE=/opt/duck-autod/current/tools/duck_map_navigation/duck-official-core
+Environment=DUCK_TOF_FLOOR_PROFILE=/etc/robot/duck1-tof-floor-profile.json
+ExecStartPre=/usr/bin/python3 /opt/duck-autod/current/tools/duck_autod/cleanup.py
+ExecStart=/usr/bin/python3 /opt/duck-autod/current/tools/duck_autod/service.py --full-autod
+ExecStopPost=/usr/bin/python3 /opt/duck-autod/current/tools/duck_autod/cleanup.py
+Restart=no
+TimeoutStopSec=40
+
+[Install]
+WantedBy=multi-user.target

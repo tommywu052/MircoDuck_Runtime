@@ -1,0 +1,6 @@
+# Install into a separate Python 3.12/3.13 venv, NEVER the media/voice venv.
+nooa @ git+https://github.com/NVIDIA-NeMo/labs-OO-Agents.git@d8b09515fcc35e7a9ce1a711d585890116fc812b
+# Match the upstream workspace constraints at this commit.
+litellm==1.100.5
+openinference-instrumentation==0.1.54
+openinference-instrumentation-litellm==0.1.34

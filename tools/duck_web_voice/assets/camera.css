@@ -1,0 +1,7 @@
+#camera-voice-panel{font:16px/1.65 system-ui,sans-serif;background:#152736;color:#e6f3ef;border:1px solid #345044;border-radius:16px;padding:22px;margin:20px 0}
+#camera-voice-panel h2{font-size:25px;margin:4px 0 12px}#camera-voice-panel small{color:#a9cebe;letter-spacing:.1em}
+#camera-voice-panel a{color:#a7efcf}#camera-voice-panel button{font:inherit;background:#a7efcf;color:#10271e;border:0;border-radius:8px;padding:10px 15px;cursor:pointer}
+#camera-voice-panel button:disabled{opacity:.4;cursor:not-allowed}#camera-voice-panel .camera-buttons,#camera-settings{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+#camera-voice-panel input[type=number]{width:65px;font:inherit;padding:4px}#camera-voice-panel .camera-note{color:#b7c9c2;font-size:14px}
+#camera-state{padding:12px;background:#0b1922;border-radius:8px}#camera-log{max-height:260px;overflow:auto;white-space:pre-wrap}#camera-frame{max-width:100%;width:480px;border-radius:10px}
+body:has(>main>#camera-voice-panel){background:#0d1922;color:#e6f3ef;margin:0;padding:20px}body:has(>main>#camera-voice-panel) main{max-width:940px;margin:auto}body:has(>main>#camera-voice-panel) a{color:#a7efcf}

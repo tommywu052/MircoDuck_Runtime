@@ -1,0 +1,34 @@
+<section id="voice-panel" aria-labelledby="voice-title">
+  <div class="voice-heading"><div><small>DUCK WEB VOICE</small><h2 id="voice-title">和 Duck 說話</h2></div><span id="voice-state" role="status">尚未連線</span></div>
+  <p class="hint">選擇手機／電腦或頭部相機來對話。開啟動作後，Duck 會用頭部與嘴巴回應。</p>
+  <label>對話裝置 <select id="voice-source"><option value="browser">手機／電腦麥克風與喇叭</option><option value="camera">頭部 ESP 相機麥克風與喇叭</option></select></label>
+  <p class="hint">選頭部 ESP 相機後，下方的動作開關、嘴型、鴨聲與變聲同樣適用。動作需保持本頁連線；關閉頁面後頭部純對話仍可使用。</p>
+  <div class="buttons"><button id="voice-connect">開始對話</button><button id="voice-wake" hidden>喚醒小鴨</button><button id="voice-camera-describe" hidden>拍照並描述環境</button><button id="voice-mute" disabled>暫停收音</button><button id="voice-interrupt" disabled>打斷回覆</button><button id="voice-disconnect" disabled>結束對話</button></div>
+  <p id="voice-image-state" class="hint" role="status" hidden></p>
+  <div class="voice-options"><label><input id="voice-actions" type="checkbox"> 語音控制 Duck</label><label><input id="voice-lips" type="checkbox" checked> 說話時嘴巴開合</label><span id="voice-motion-state">動作關閉 · 可先純對話</span></div>
+  <div class="voice-options"><label><input id="voice-talking-head" type="checkbox" checked> 說話時頭部自然微晃</label><span class="hint">轉頭、點頭與側傾幅度已加大，每次節奏略有變化；也可說「輕輕點頭」或「大幅度搖頭」。</span></div>
+  <p id="voice-head-state" class="hint">頭部：動作關閉，可先純對話。</p>
+  <details id="voice-head-details" class="voice-head-details">
+    <summary>頭部角度與診斷</summary>
+    <p id="voice-head-reason" class="hint"></p>
+    <table aria-label="頭部目標角度"><thead><tr><th scope="col">角度（°）</th><th scope="col">命令</th><th scope="col">板上回讀</th></tr></thead><tbody>
+      <tr><th scope="row">頸部</th><td id="voice-head-command-0">—</td><td id="voice-head-feedback-0">—</td></tr>
+      <tr><th scope="row">俯仰</th><td id="voice-head-command-1">—</td><td id="voice-head-feedback-1">—</td></tr>
+      <tr><th scope="row">轉頭</th><td id="voice-head-command-2">—</td><td id="voice-head-feedback-2">—</td></tr>
+      <tr><th scope="row">側傾</th><td id="voice-head-command-3">—</td><td id="voice-head-feedback-3">—</td></tr>
+    </tbody></table>
+    <p class="hint">回讀為控制器目標，非實際角度。此處每半秒更新；短暫語音停頓會延續微晃，講完收回。</p>
+  </details>
+  <div class="voice-options"><label for="voice-style">回覆聲音 <select id="voice-style"><option value="cartoon" selected>卡通變聲中文（試聽）</option><option value="duck">原版鴨叫＋中文字幕</option><option value="human">原本人聲中文</option></select></label><label><input id="voice-interjections" type="checkbox" checked> 說話時隨機穿插鴨叫</label></div>
+  <div class="voice-options"><label for="voice-cartoon-strength">卡通變聲強度 <select id="voice-cartoon-strength"><option value="1">輕度（原設定）</option><option value="2" selected>明顯鴨聲</option><option value="3">更強鴨聲</option></select></label></div>
+  <p class="hint">卡通模式會提高音高、加上鼻音，仍保留中文；鴨叫模式完全不播人聲，請看字幕。這是本機變聲／音效播放，並非原版鴨聲直接合成中文。聲音設定會記住，切換時停止目前回覆。</p>
+  <p class="hint">第一次先手動選「啟用行走／自動起身」，之後可語音說「切回行走」、「切換固定站姿」、「坐下」或「站起來」。不必先按站立再按行走。僅測試可選「不上力預覽」。</p>
+  <p class="hint">試著說：「前進六步」、「後退四步」、「往左移四步」、「右轉兩步」或「前進三秒」。步數按下方節奏換算時間，四步與六步會有不同長度；不是實際落腳計數。每次最多20步／20秒，結束歸零；插話或手動操作可中止。</p>
+  <div class="voice-options"><label for="voice-move-scale">移動強度 <select id="voice-move-scale"><option value="standard">標準（前後 0.25／轉向 0.65）</option><option value="gentle">輕微（可能不位移）</option></select></label><label for="voice-step-seconds">每步秒數 <input id="voice-step-seconds" type="number" min="0.2" max="1" step="0.05" value="0.5"></label><button id="voice-diagnostics">下載語音移動診斷</button></div>
+  <p id="voice-move-state" class="hint" role="status">尚未收到語音移動指令。標準速度：前後 0.25 m/s、橫移 0.2 m/s、轉向 0.65 rad/s。預設四步＝2秒、六步＝3秒；板上接受命令不代表已確認實際位移。</p>
+  <div class="voice-sounds"><h3>鴨子原音</h3><div class="buttons"><button data-duck-sound="chirp">短叫</button><button data-duck-sound="greet">招呼</button><button data-duck-sound="coo">咕咕</button><button data-duck-sound="inquire">詢問</button><button data-duck-sound="wheee">拉長叫聲</button><button data-duck-sound="sing">張嘴唱歌</button><button id="voice-sound-stop">停止聲音與移動</button></div><p class="hint">原版合成音庫，由目前裝置的喇叭播放；不用開麥克風也能試音。語音可說「叫一聲」、「打個招呼」或「唱首歌」。啟用動作與嘴型後，Duck 嘴巴會同步；單獨「張嘴」是無聲動作。</p></div>
+  <div class="voice-sounds"><h3>鴨聲點歌 · 3–5秒試聽</h3><div class="buttons"><button data-duck-sound="little_bee">小蜜蜂</button><button data-duck-sound="two_tigers">兩隻老虎</button></div><p class="hint">可說「我想聽小蜜蜂」、「唱兩隻老虎」或「唱一小段造飛機」。未收錄曲目由模型產生近似旋律再合成鴨聲，沒有搜尋或核對原曲，可能與原曲不同；沒有歌詞。未指定歌名時播放 Wistful。</p></div>
+  <div id="voice-log" role="log" aria-live="polite"><p class="voice-placeholder">試著說：「向左看」、「左右傾斜」、「前進一下」、「叫一聲」或「唱首歌」。</p></div>
+  <form id="voice-text-form"><label class="sr-only" for="voice-text">文字訊息</label><input id="voice-text" autocomplete="off" maxlength="1000" placeholder="也可以輸入文字指令…" disabled><button id="voice-send" disabled>傳送</button></form>
+  <p id="voice-note" class="hint">連線時才會要求麥克風權限。</p>
+</section>

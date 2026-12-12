@@ -1,0 +1,43 @@
+{
+  "source": "https://github.com/JoyandAI/microduck",
+  "commit": "b6b658a6e2bb888302236f8a5b35844b53685409",
+  "original": "https://github.com/pollen-robotics/microduck",
+  "synth_origin": "https://github.com/apirrone/microduck_sounds",
+  "seed": 2425421631,
+  "bank_version": 5,
+  "song": "wistful, original builtin score, solo soprano, 58 BPM",
+  "files": {
+    "alarm.wav": {
+      "sha256": "7a72bdbeae5d3586d127e198d471e0fda4d2ee05d841728930881ecf8d67f36b",
+      "duration_s": 0.29004166666666664
+    },
+    "chirp.wav": {
+      "sha256": "b1bffd27e3129e557e632458bdfa977bb6cf4438cf93b479e2b45d1af66faf7c",
+      "duration_s": 0.15158333333333332
+    },
+    "coo.wav": {
+      "sha256": "a73f540219e8bba8fe9f90dc729148e176e1215d537c21e6027a066a8b350896",
+      "duration_s": 1.1890416666666668
+    },
+    "greet.wav": {
+      "sha256": "e06015d1b25590fad1de3b86249d74e02c2b66054e8a2503f50d6347ab695aef",
+      "duration_s": 0.3590625
+    },
+    "inquire.wav": {
+      "sha256": "3f52573ceebb78a375fc35fa66270ff4ae7f4472150dbd054ac268758da8ba0c",
+      "duration_s": 0.6540625
+    },
+    "peck.wav": {
+      "sha256": "f90bb261310e2478a9a30501dd0cba281e89cf94ce685ac6a89b5c248e7d0802",
+      "duration_s": 0.1911875
+    },
+    "sing.wav": {
+      "sha256": "63e036a62082fa983b6efac0b026bbd0fa9356023fcbf345bdc11f9f52f8c51f",
+      "duration_s": 61.206895833333334
+    },
+    "wheee.wav": {
+      "sha256": "a324a928b5cc89bac1e01c20f09c538b25204e25e697d8f9bddbce34b2d458fd",
+      "duration_s": 6.025416666666667
+    }
+  }
+}

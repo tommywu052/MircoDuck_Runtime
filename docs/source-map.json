@@ -1,0 +1,3470 @@
+[
+  {
+    "path": "LICENSE",
+    "source": "LICENSE-APACHE-2.0.txt",
+    "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+    "release_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "path": "config/robotd.example.toml",
+    "source": "tools/soma_continuous/runtime/deploy/robotd.toml",
+    "sha256": "1f5a5884e1d803da6e30784ec72726391051ac89160c13d5d81d81fdb69d6d5a",
+    "release_sha256": "cecc72b88fcb5c8451acd6fb8d57f6494eed4dfc39876713b288c5ed5a25b016"
+  },
+  {
+    "path": "config/systemd/radxa-camera-prepare.service",
+    "source": "tools/radxa_media/radxa-camera-prepare.service",
+    "sha256": "e264b4b045f9c0b40c4ea2c15e30c3e83bfd6f6223ac1ba6601d38870130e639",
+    "release_sha256": "e264b4b045f9c0b40c4ea2c15e30c3e83bfd6f6223ac1ba6601d38870130e639"
+  },
+  {
+    "path": "controller/.cargo/config.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/.cargo/config.toml",
+    "sha256": "18ef2b53900a28ade3dd58b8cc6f29b4c63bca6cbb014af011c2cbd3e4211961",
+    "release_sha256": "1640af64aa50e1365f7660f35ba3872cb5c0a1f1bc3ead2f1d146c29b1392b44"
+  },
+  {
+    "path": "controller/CONTRIBUTING.md",
+    "source": "tools/soma_continuous/runtime/CONTRIBUTING.md",
+    "sha256": "8f05da8e2565a8ad4b5d6a63a57753e6f2c234bf7502436de986a5936ff62e68",
+    "release_sha256": "e90e52c7140962b83aa12c9c4a5ba7e42711fe59d1d707ea0b4b64ae6aacc2c5"
+  },
+  {
+    "path": "controller/Cargo.lock",
+    "source": "tmp/duck1-p15-board-source-20261212/Cargo.lock",
+    "sha256": "2452d25aeebb91f95012afc54decfc6fe0a7efff3fcc671da40b004b1682b710",
+    "release_sha256": "2452d25aeebb91f95012afc54decfc6fe0a7efff3fcc671da40b004b1682b710"
+  },
+  {
+    "path": "controller/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/Cargo.toml",
+    "sha256": "fb696a636c4de870b118848f55453316e8681380d6d68c216c30285e87cd7140",
+    "release_sha256": "d623c881a7e16af77c0a11815394e10349cc51a58d60614aad959d1a277a94e8"
+  },
+  {
+    "path": "controller/LICENSE",
+    "source": "tools/soma_continuous/runtime/LICENSE",
+    "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+    "release_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+    "path": "controller/btd/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/btd/Cargo.toml",
+    "sha256": "004d52003cf62d591680b1f01a3fac49d7fbcb84d8630aac9bcfb8b54b7de141",
+    "release_sha256": "660b1fe5593f9f9e4ff111b092561095bcb293c9354bcb665c17cdfac2a413a6"
+  },
+  {
+    "path": "controller/btd/src/adv.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/btd/src/adv.rs",
+    "sha256": "f58e2957cd7d5fc33e1e7f7ece6e4f5225614ea724a1cbd9928dc05bfa835cba",
+    "release_sha256": "c349d33e49adae7110f970ce91096a787e89f5b09a4b984dbebbff5c35f088e0"
+  },
+  {
+    "path": "controller/btd/src/bluez.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/btd/src/bluez.rs",
+    "sha256": "806e6a0d28521e37d4f89763e0229a6e27ed23f8708b3569ebf9caa077319859",
+    "release_sha256": "30feca59fdb94cfb10ab97f7092baf8262cbfd79493b54bfdc3f768c0a37ca47"
+  },
+  {
+    "path": "controller/btd/src/chorale.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/btd/src/chorale.rs",
+    "sha256": "1ec22bcdd96765ea046847a397f4300d560f6597d68b2af9923cdd64fb06b475",
+    "release_sha256": "9e2bffc1d893eda240f20e344d996e8a8a3b8c90c872b3c3862791deba5ee52f"
+  },
+  {
+    "path": "controller/btd/src/framing.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/btd/src/framing.rs",
+    "sha256": "ae17f7bc3ea9025dce69a54a24ba49b63c01119b5fd6a868cabe752343daadcb",
+    "release_sha256": "d3d65704f7050cee3217f74511abb7c9bd4c11db5bd3c53e0f0f0ae35161c22e"
+  },
+  {
+    "path": "controller/btd/src/gatt.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/btd/src/gatt.rs",
+    "sha256": "ab7887da9b6cc2dda3d14b48d060c7004ffbe04d8daa9c160fdac7e0b20d99aa",
+    "release_sha256": "ec262a9b5675eac4c2cdebc50f71f07c7974009fe3f25dd7716c06ceb697fef4"
+  },
+  {
+    "path": "controller/btd/src/lib.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/btd/src/lib.rs",
+    "sha256": "03e1b9497286d6531e87d36d09469bb5b59efee0b7fb782874f2c22d80977ccb",
+    "release_sha256": "6282d76733dba1f0149c6d8f2008b7d897af0b983dc9955d1463e93cbd4c2c72"
+  },
+  {
+    "path": "controller/btd/src/link.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/btd/src/link.rs",
+    "sha256": "9c38fb20b1e1256861f0acd34806e2eb90a02acd37def1bde252da28ae61ed95",
+    "release_sha256": "2960ba5add76c5543f823bdb9101730e463266abb73c3738c8deaa57f828198d"
+  },
+  {
+    "path": "controller/btd/src/main.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/btd/src/main.rs",
+    "sha256": "5bfdb9bbf885e7f776348f793686833f69e87b2904a4d18ddfcd5625659ad308",
+    "release_sha256": "181535f650331b7a21c77f21d333a8f4af713e58d7abff05cd52bfaa1aab9e16"
+  },
+  {
+    "path": "controller/btd/src/pairing.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/btd/src/pairing.rs",
+    "sha256": "b242ade8e7654b9fe558132a62114676e1daef342d03feb1aab9791b31f806a2",
+    "release_sha256": "6e47d08a9dca998570a5f001a415eb53ab87151ef48497b54476780dfda6bbaf"
+  },
+  {
+    "path": "controller/btd/src/route.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/btd/src/route.rs",
+    "sha256": "e0bfb77494899925df5b77c89895d08d0dd12444727243d920ce616b0689d6ba",
+    "release_sha256": "4767f538cbc9ed084664a5817dce5c5d926a44ee0d9e2a86aa0052f6e8be9203"
+  },
+  {
+    "path": "controller/btd/src/session.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/btd/src/session.rs",
+    "sha256": "b5590ce3ce2e17d590914d444869dab6aa70897edeed1f6edbf0a2b00cefe949",
+    "release_sha256": "d190743f1ebd76f2a745617a40a0ea8f17dfb14c7a3ff394addd237823a9aea3"
+  },
+  {
+    "path": "controller/btd/src/upstream.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/btd/src/upstream.rs",
+    "sha256": "777408bd26acc18411715f55385ea69b627c7c07a2d318954c3b7d8bb2156ea2",
+    "release_sha256": "52eb3d17e405d2dec6bf15b392a945673994439b2a07267217939afa20e329c8"
+  },
+  {
+    "path": "controller/configd/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/configd/Cargo.toml",
+    "sha256": "4ce8005ba442e12d9456b81bf71fba5792c8896d57393f63ee7d238230961e3b",
+    "release_sha256": "7b24d57f7c088db7561be250fe59eabd7e157faf47aacc0ba22dc260eeb25642"
+  },
+  {
+    "path": "controller/configd/src/beacon.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/configd/src/beacon.rs",
+    "sha256": "fc82a3971f6a5add70827bc1d83015748edc7f7e5b5dc8ad9a11432d953c7af3",
+    "release_sha256": "22c69813923fbab98ebf22d3ed939fb29f00483080694214fe80450d3bad9240"
+  },
+  {
+    "path": "controller/configd/src/bluez.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/configd/src/bluez.rs",
+    "sha256": "0a055077d647d03a9c3fae866ee3042c32640cd3165961447291bdbb324eeafe",
+    "release_sha256": "6ef19dce713c959bb872ed04be6c1bd1114b71ad8de72f99f1845db5e146baf0"
+  },
+  {
+    "path": "controller/configd/src/identity.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/configd/src/identity.rs",
+    "sha256": "434530db0b2b69b4234242a68a503d0f2c88b5423e83925a3359a18f33c7c899",
+    "release_sha256": "7357e76df9ef3202c9dc985a86bac0a059fd3828172938c85c21d14bd03c4b0c"
+  },
+  {
+    "path": "controller/configd/src/lib.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/configd/src/lib.rs",
+    "sha256": "bbbdf6bc7d4cae2b8b24e02e78999bb323275b765150b21b82a445f90584697a",
+    "release_sha256": "552b6af710e90560b05e4847c7b45c797464779003b7cc0d9366c64da1aa094c"
+  },
+  {
+    "path": "controller/configd/src/main.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/configd/src/main.rs",
+    "sha256": "2cd06e44bd0df52c6c48d5bc65d6cd6c07f542d073f747f037bcd329f506379a",
+    "release_sha256": "0f4487f32d9314f0013fa947186a6b9f109ab0de15d5348c89a506193575f117"
+  },
+  {
+    "path": "controller/configd/src/net.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/configd/src/net.rs",
+    "sha256": "1bb28bf61f005bff104a85f40cb615dae30b969f34059824493500f7818b378f",
+    "release_sha256": "28f8dea0e9986cc14154b11caa2827ebc51efa86692db4dcf9f0d5ce3c6b7444"
+  },
+  {
+    "path": "controller/configd/src/nm.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/configd/src/nm.rs",
+    "sha256": "d949c68ac8d5b7934f833ba34e2173fdc917a10846901112da570e7c73d58459",
+    "release_sha256": "c8e8d4a51d0cb609254d1c4ca420e14fecaec92da10996c025eaf08e1e0973c4"
+  },
+  {
+    "path": "controller/configd/src/pad.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/configd/src/pad.rs",
+    "sha256": "a7f39fdcf8a7c41c5972b2219225f6f3fa2a91ac7b638657c54d88ce07d83dea",
+    "release_sha256": "97987eb82c8af8d718579447d9d83b6dcf1109754b33c5b85ee1123069988890"
+  },
+  {
+    "path": "controller/configd/src/power.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/configd/src/power.rs",
+    "sha256": "7716637fa7df0bfe602bc7adb38f9f38cbb09561eb2e3a6e6c96db2dd778601f",
+    "release_sha256": "eec7fd812765c248e261c62fe1a4621cd0ba77f33f5406b02c0140c6141762ab"
+  },
+  {
+    "path": "controller/configd/src/store.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/configd/src/store.rs",
+    "sha256": "52f212721301051a0df14a4548a39dee01db733b9d1db8adfc215f503d354ca4",
+    "release_sha256": "a138b5cce1ef41dfa64c844fe972011abc6a6ae66bdce4c7e21e4eb6480fc4d4"
+  },
+  {
+    "path": "controller/configd/src/units.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/configd/src/units.rs",
+    "sha256": "f7f2ccd2a64290dc317d94d36951b1c94351544763b22dc34bf55914ca193756",
+    "release_sha256": "9aa63845b32dadd430689f3b38df01f44ca380ad042a6ba0e7c2d70090c3b18a"
+  },
+  {
+    "path": "controller/deploy/robotd.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/deploy/robotd.toml",
+    "sha256": "1f5a5884e1d803da6e30784ec72726391051ac89160c13d5d81d81fdb69d6d5a",
+    "release_sha256": "eff7772ea24ad4c2bc2d3f19a925423c1900e257373e765dd28833c034cc7817"
+  },
+  {
+    "path": "controller/deploy/robotd_openmd.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/deploy/robotd_openmd.toml",
+    "sha256": "7caba9166f64041185a43453da87a23b2f55b2384f2c84c180b1331427f9371c",
+    "release_sha256": "a2c76a3ff2fecf2b3ee34b29b1e000717872982068ee9f11a87f5a3854303680"
+  },
+  {
+    "path": "controller/deploy/updater.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/deploy/updater.toml",
+    "sha256": "9f45fc8c681a2452893da5d8ce32f6d1181918d70a7ba6a7d47ba2fb0671db26",
+    "release_sha256": "0eea6f24d214cb335e65c2c24a999ab45f17178b84ba30d24e0e7693ada7d885"
+  },
+  {
+    "path": "controller/docs/README.md",
+    "source": "tools/soma_continuous/runtime/docs/README.md",
+    "sha256": "b422694719fc2dab1313078cada648f4abd36bc600f4c43dab6e590be70b6d9d",
+    "release_sha256": "2cbc9ced5714c30a6916f9e9b889f188ec268989ec263267741a28c67867031e"
+  },
+  {
+    "path": "controller/docs/design/app-connect.md",
+    "source": "tools/soma_continuous/runtime/docs/design/app-connect.md",
+    "sha256": "4c7393aaf7da3b0bb202a8b3e9bc225e72960fec34c516889e6709b9db88e242",
+    "release_sha256": "6a4c77f068e90aa18aae254f75bccf528e1518cd247bf011d313443582154a8a"
+  },
+  {
+    "path": "controller/docs/design/app-path-design.md",
+    "source": "tools/soma_continuous/runtime/docs/design/app-path-design.md",
+    "sha256": "ca6d20cd3389aea4a77eacbfa56f0bacc3f5f47fb1af6c5bef60d07c74eee153",
+    "release_sha256": "5e8336c612416adf9f6aefd1efd9f42c80b2b0a500903990b8978dc2e6b1ce6d"
+  },
+  {
+    "path": "controller/docs/design/architecture.md",
+    "source": "tools/soma_continuous/runtime/docs/design/architecture.md",
+    "sha256": "5cdc1dece0ed0e4676763a313a7cf11d14103696579d4cddbf987fa7027d5caf",
+    "release_sha256": "7702db311eb10669b7ae9bf0c2d5f1ba4371015bccab6c28a35c77d146e61b0d"
+  },
+  {
+    "path": "controller/docs/design/boot-recovery-net.md",
+    "source": "tools/soma_continuous/runtime/docs/design/boot-recovery-net.md",
+    "sha256": "45096bc821ba9ac389405ee27cf8409c2e7a0d650e14cb8379302bb2ca1d6d04",
+    "release_sha256": "2286272909879890f29de82fbe9f8b0464ffdb0e1b76c074aa18065a037db7f2"
+  },
+  {
+    "path": "controller/docs/design/hd1910-i2c-imu-migration.md",
+    "source": "tools/soma_continuous/runtime/docs/design/hd1910-i2c-imu-migration.md",
+    "sha256": "f3163cf10333bcf0d8e4ab1489cc93cb1701759d6e539b312c3467f86c0ca42f",
+    "release_sha256": "8ebca615e34618ba6afc1293231617458bd526affa952b23c51effbe0e82098d"
+  },
+  {
+    "path": "controller/docs/design/imu-env-setup.md",
+    "source": "tools/soma_continuous/runtime/docs/design/imu-env-setup.md",
+    "sha256": "08294b014d3c1f26c71681159d8e3619d52bb7282f2e6e868577233276bd6196",
+    "release_sha256": "95d8d8a5e0e2e331fe944b97a120802d8c900247e75d5d1a48ec65fa860027a8"
+  },
+  {
+    "path": "controller/docs/design/remote-webrtc.md",
+    "source": "tools/soma_continuous/runtime/docs/design/remote-webrtc.md",
+    "sha256": "033f5cdcb1fb90b109bab207b31191fd43f88bf95dc6660fd0edc89f79fe91ad",
+    "release_sha256": "4ee1ea703eb20b03fe59f41d9c61725532c02414e36428e5e57fa13fbe89b861"
+  },
+  {
+    "path": "controller/docs/design/restart-order.md",
+    "source": "tools/soma_continuous/runtime/docs/design/restart-order.md",
+    "sha256": "37f9d8bc6f4e43cc2d471fccd92c979f23f28dd466244a5d785d26c57305824b",
+    "release_sha256": "a7c308e64b2f064a5538136a1328d91653c39b4f8b1dd3c8b77be21436b44c19"
+  },
+  {
+    "path": "controller/docs/design/robotd-design.md",
+    "source": "tools/soma_continuous/runtime/docs/design/robotd-design.md",
+    "sha256": "6d6c391651c3b3b4c56e57c9d2d85962b70dba73d4e21c84ed274cf80c3be97b",
+    "release_sha256": "349ba8a95eb97aaa74e8057f48d21b976ae1f9b522095fb01ec7fbc6a3f3a508"
+  },
+  {
+    "path": "controller/docs/design/updater-design.md",
+    "source": "tools/soma_continuous/runtime/docs/design/updater-design.md",
+    "sha256": "1e58fd86468e212c7665b069b7248377a6620b0e2c6542d887b97acdd8bf4296",
+    "release_sha256": "26994ccc26708faa12f731b284e049774241163ffdf04464ff96f972c7881c63"
+  },
+  {
+    "path": "controller/docs/design/webrtc-console.md",
+    "source": "tools/soma_continuous/runtime/docs/design/webrtc-console.md",
+    "sha256": "053fd3ac72b5faafa23cb316096c422bd39c7a36974be27b0f2b655c6ad4ff27",
+    "release_sha256": "12a078929009e6cd7d6da29f1b7030c882ebc39c2663925bfe916649c0904cd2"
+  },
+  {
+    "path": "controller/docs/ideas/autonomous_behavior.md",
+    "source": "tools/soma_continuous/runtime/docs/ideas/autonomous_behavior.md",
+    "sha256": "09e8370788b80e9e84460b7f921760dd44d44165c02e1e74d2a56a288734ac01",
+    "release_sha256": "3eb2d06bfacb611cc91755ce9d5a3e4341757cac71efde8b19dff61148fb47e5"
+  },
+  {
+    "path": "controller/docs/microduck-fact-check.md",
+    "source": "tools/soma_continuous/runtime/docs/microduck-fact-check.md",
+    "sha256": "9933aadd5ae95cfc4cb33ff904dac439a68240f9b8d6ca6cadee90dd6bd5f80b",
+    "release_sha256": "db14dd7e539157d7ee8087d361e2adb1583900d8875933efac76d9cbcd5450b3"
+  },
+  {
+    "path": "controller/docs/microduck-hardware-architecture-blog.md",
+    "source": "tools/soma_continuous/runtime/docs/microduck-hardware-architecture-blog.md",
+    "sha256": "2d4334f23bd3175e92be6817fdd1f5cf173091dc18d15372348b1634e0bc35c7",
+    "release_sha256": "aecfe6e5b989251c2b1a7f65622823d4dc9d66771711c41c2eea6cc465204ed4"
+  },
+  {
+    "path": "controller/docs/onboarding.md",
+    "source": "tools/soma_continuous/runtime/docs/onboarding.md",
+    "sha256": "ccd608513af1dc9bece7b1a313a6961414c7237236d67d4c32316740968312a5",
+    "release_sha256": "884a71dd33e45b2fd165603aad015d8c5630ff1208ee2956adcec376552d2cdd"
+  },
+  {
+    "path": "controller/docs/project/ci-setup.md",
+    "source": "tools/soma_continuous/runtime/docs/project/ci-setup.md",
+    "sha256": "6b85bc7da475f18e791cfe15e84e95afa29c4ff82d74b75a25f81dab1eec631d",
+    "release_sha256": "4183ac420ab5e4d2dc02e001bad528fd5bc62271e1be4a5b28cbf66af6d3e215"
+  },
+  {
+    "path": "controller/docs/project/install-path-gap.md",
+    "source": "tools/soma_continuous/runtime/docs/project/install-path-gap.md",
+    "sha256": "96a249ff666457bcef9c75ac908447b7c83d8e01002bc4ea2befadc83b2ef0cd",
+    "release_sha256": "fedce11fa19a48ebb8bdae647ddcfa50c0aa02b2e0e0414d3e9123a7b4e188f6"
+  },
+  {
+    "path": "controller/docs/project/media-bringup.md",
+    "source": "tools/soma_continuous/runtime/docs/project/media-bringup.md",
+    "sha256": "01b9e1143250228b0f820e15fcaf28d653740205931634c347ae7b4face6c8bb",
+    "release_sha256": "0b9d434b86d19771eb0a7ac5f0d89937f0e4c4e273fc93bd0c2809c190a5350e"
+  },
+  {
+    "path": "controller/docs/project/npu-bringup.md",
+    "source": "tools/soma_continuous/runtime/docs/project/npu-bringup.md",
+    "sha256": "29f26551e821c2273c543f99109fc1ddc12de7fc6c77e7cea005734739f8be53",
+    "release_sha256": "8eaa0629e19e90a05cd1ab36aea703aff0678c126bfe8db6b88fe3a16793cc87"
+  },
+  {
+    "path": "controller/docs/project/pad-minimal-pairing.md",
+    "source": "tools/soma_continuous/runtime/docs/project/pad-minimal-pairing.md",
+    "sha256": "065fd66d99b58e673412adeeb1345b763becb575e095f4bde99c1521f9446030",
+    "release_sha256": "b6c31fc9fd2d21c34bb838b150b9a58b861bc73f2f81a681aecea66efa0e1d27"
+  },
+  {
+    "path": "controller/docs/project/roadmap.md",
+    "source": "tools/soma_continuous/runtime/docs/project/roadmap.md",
+    "sha256": "5f55a73523affd9ad645b12390d6286892eae77cbbb9ad15ae765b4f2c6b6c83",
+    "release_sha256": "2e2a2a4d6a5c91d4eafb81faeb1d0a2324ba9741fe1645b8bcd19f85ac45c5ba"
+  },
+  {
+    "path": "controller/docs/project/slice-2-bringup.md",
+    "source": "tools/soma_continuous/runtime/docs/project/slice-2-bringup.md",
+    "sha256": "a08f535478e34140292d3617eeb1c08e89d6735920688994c918c62a91526332",
+    "release_sha256": "ef8c2c6becdd9cefd0936556375389b9ad035b18ef39afeaf0f2d4f9a976091a"
+  },
+  {
+    "path": "controller/docs/project/update-over-ble.md",
+    "source": "tools/soma_continuous/runtime/docs/project/update-over-ble.md",
+    "sha256": "45c45d5a59a40b21e6253ee9f2658e0a88d178046815fe7cc6869b6fb3fbf461",
+    "release_sha256": "0c91d45fc90a0007dcb39dccf42da060f2f777d35e74563034cfb313c176f62b"
+  },
+  {
+    "path": "controller/docs/robot/bringup-examples.md",
+    "source": "tools/soma_continuous/runtime/docs/robot/bringup-examples.md",
+    "sha256": "003b5724bc230dd85b074e83638ebbfdd003aa15b0ad97506997134d9056f04b",
+    "release_sha256": "bb635a4b13fe00a5a6b6b42fdc3219e6296f82f4e1fbd9f30a2b1588833247a2"
+  },
+  {
+    "path": "controller/docs/robot/cheatsheet-dev.md",
+    "source": "tools/soma_continuous/runtime/docs/robot/cheatsheet-dev.md",
+    "sha256": "9d3a91dc17b2756e1f492012c285a696073ebbdedee8b0734e06630b294fbccf",
+    "release_sha256": "aec40bbf4585a574488f6ae1d5c8d95985ef34517fc99f2c420661df879d0ab1"
+  },
+  {
+    "path": "controller/docs/robot/cheatsheet.md",
+    "source": "tools/soma_continuous/runtime/docs/robot/cheatsheet.md",
+    "sha256": "ac16bef2dc6c55e993ccf6ba16048f5e4caff47f37c32b3411db8da95b0700c0",
+    "release_sha256": "5bb0bcafe9fc33b3ffdee8b1b8bd734be23f5070915c7be111e38c8895a19d36"
+  },
+  {
+    "path": "controller/docs/robot/dev-push.md",
+    "source": "tools/soma_continuous/runtime/docs/robot/dev-push.md",
+    "sha256": "58d688973b4f96085cd6168ecf4f733554557348d53c6f1e179be46eae6c0305",
+    "release_sha256": "92edb91cdb8ad33be107fbbd7bca72d183ecadd3ce93458ff7cd3d6cec3bc997"
+  },
+  {
+    "path": "controller/docs/robot/duckctl.md",
+    "source": "tools/soma_continuous/runtime/docs/robot/duckctl.md",
+    "sha256": "a1f4dfb2277a10e330cf2b6570e31544b7d08516ba711c8d1fc9f01cd009b459",
+    "release_sha256": "b0147f7d2a45fda7cff9aebc133c9fe59642f2f5720b48c53b86837fd80e2c0e"
+  },
+  {
+    "path": "controller/docs/robot/install-by-hand.md",
+    "source": "tools/soma_continuous/runtime/docs/robot/install-by-hand.md",
+    "sha256": "373f8035051783443a94773471f2a0a1619c2db8720e705f57494720345a5012",
+    "release_sha256": "043a62c98e638814c5f9ba2db8e4dd61f8d4397efe409bd5f3e420c8fdcb4643"
+  },
+  {
+    "path": "controller/docs/robot/install-dev.md",
+    "source": "tools/soma_continuous/runtime/docs/robot/install-dev.md",
+    "sha256": "b81dcc45eba0e4dd8bd8b6ef92bdcfa7e0a18e1cba65511e9fae894118a77f03",
+    "release_sha256": "72b089e630bd81170c6ca1eec5d2a93514ba99bafa7e3c47073dc330380003aa"
+  },
+  {
+    "path": "controller/docs/robot/pack-zip.md",
+    "source": "tools/soma_continuous/runtime/docs/robot/pack-zip.md",
+    "sha256": "6367065ee97662f4e5b2210c99594d20beeece46993404e6a91123e7bc60f4b6",
+    "release_sha256": "7259b6d455726cc584a5ca6a888054e79d380ae32651d5f2aa8d4a0da9214d17"
+  },
+  {
+    "path": "controller/docs/robot/pair-a-gamepad.md",
+    "source": "tools/soma_continuous/runtime/docs/robot/pair-a-gamepad.md",
+    "sha256": "8707dcfac42a3a21d26b13d1dc1ff25eee1a05dc30b2c46b98ea99507c174415",
+    "release_sha256": "4c86767a49c8aa83c76ec6a6569708149926afcdc62fa4d458f34d6424a239dd"
+  },
+  {
+    "path": "controller/docs/robot/robotd_with_crc_error_after_shortR33",
+    "source": "tools/soma_continuous/runtime/docs/robot/robotd_with_crc_error_after_shortR33",
+    "sha256": "5acd4ca71ff9cc3da60b3a3858255fd23b52b80dd098715c2fb7cd68b02bf82f",
+    "release_sha256": "659e1a95c3b9295d976c7f47f52110fa4fba7072c66c9d831e263159e042bc93"
+  },
+  {
+    "path": "controller/docs/robot/servo_communication.md",
+    "source": "tools/soma_continuous/runtime/docs/robot/servo_communication.md",
+    "sha256": "f747bec9a4206cef268d720037543105a8daccf9901e05cd04c78eab7b11628a",
+    "release_sha256": "683ad3e9c981e4cbf897c2f64d8b1acbc9a42afb435101c05a8ae419bb6e3c12"
+  },
+  {
+    "path": "controller/docs/robot/ttl_bus_communication.md",
+    "source": "tools/soma_continuous/runtime/docs/robot/ttl_bus_communication.md",
+    "sha256": "f41e27441c60d1ccb306c4659eb2b48c6d31518db39c772e259c727dfc5d87c5",
+    "release_sha256": "3e88d09ac3dd9c08aa4f44beb90d937c35568eb8e8108ef1aed889c41ac4321f"
+  },
+  {
+    "path": "controller/duck-control/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/Cargo.toml",
+    "sha256": "59bfdd68df594da2893a42e43d4254ce47751cd46ec3f4721d0f7326f11b6d52",
+    "release_sha256": "59bfdd68df594da2893a42e43d4254ce47751cd46ec3f4721d0f7326f11b6d52"
+  },
+  {
+    "path": "controller/duck-control/examples/hls_control.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/examples/hls_control.rs",
+    "sha256": "e39598cc100d12e4b2cc9676683ebec66656e9cf627f168d98caa6d4e52035b2",
+    "release_sha256": "2cec2c5388294175c604f64fab8b2e7dc8fab7dd3319b88a76b017342f226f81"
+  },
+  {
+    "path": "controller/duck-control/examples/hls_read.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/examples/hls_read.rs",
+    "sha256": "cfe55a51fe657eea2a45ea511191d9cd83e7538fdbbc79c8a53764c62ce1e72c",
+    "release_sha256": "e3505d0bcb04d4f29fc4798f18767e670dfde31fd669fcccf69aa9a8714f7155"
+  },
+  {
+    "path": "controller/duck-control/examples/imu_probe.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/examples/imu_probe.rs",
+    "sha256": "cb4add856b33b12a8a5327a1a24836f44b48536af032b320b787395225ebda27",
+    "release_sha256": "57caabe06351aaae315842a495b5e3ecd6af8a55588dfad2a39d385705c2bbf5"
+  },
+  {
+    "path": "controller/duck-control/examples/imu_servo_read.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/examples/imu_servo_read.rs",
+    "sha256": "0df561416ee0ad520e3589086a1fc7a050dd1a2b59021b2f97182a828c378d7b",
+    "release_sha256": "4c3df24af257537c8a7be1ff64bb76129ede865ba0a72abc5fdeaa224b4bd2ed"
+  },
+  {
+    "path": "controller/duck-control/src/bus.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/src/bus.rs",
+    "sha256": "87bf38aecb9e99f9518521b053fc0811a1c6eb5dcbc1bcfabebb392e8075833b",
+    "release_sha256": "1ecdc556d7eeb2e2ea3f87d558725cd9ebec7f4410f2d8f102437c9eaa6a42db"
+  },
+  {
+    "path": "controller/duck-control/src/fall.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/src/fall.rs",
+    "sha256": "73d1c4ef3fd3116fb391470a6ab95921b3205931f4da51f778a655f6e26a5737",
+    "release_sha256": "6560a08585884214ccd3c54e2dd54bffcf378abbf8b4da29f26da7924da51dca"
+  },
+  {
+    "path": "controller/duck-control/src/ftbus.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/src/ftbus.rs",
+    "sha256": "8470f74691dce5a649bf750b3d60ef304b3d3b66a5b4ccc5d7508f6caf50d10e",
+    "release_sha256": "8470f74691dce5a649bf750b3d60ef304b3d3b66a5b4ccc5d7508f6caf50d10e"
+  },
+  {
+    "path": "controller/duck-control/src/hardware.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/src/hardware.rs",
+    "sha256": "b01c4d2dab3463f3cca9a58f50147553ae994d6010a3b058f2b84c7dbf297ae2",
+    "release_sha256": "760074be7819e5ef2eaa3c1e0895331b5c2b34b6fb0f00e1a58fcba2a4c29c78"
+  },
+  {
+    "path": "controller/duck-control/src/imu.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/src/imu.rs",
+    "sha256": "a7855267ad4087c69bba92f821d9587f2e1e612720730d94a6ba04753c47e8d2",
+    "release_sha256": "4fffb72b63c41eb7e5867bb806073558a5c619b59c1f6b43e61e48a16eb9d9d6"
+  },
+  {
+    "path": "controller/duck-control/src/imui2c.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/src/imui2c.rs",
+    "sha256": "6fdc4277d75def724866bb2cc694e20c4d20b7e972d716fff29c15216b93a62c",
+    "release_sha256": "d6acbdaabb6b5916d8c5241004dc878adde11f5a6d1a71e945fbe638d64475f6"
+  },
+  {
+    "path": "controller/duck-control/src/io.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/src/io.rs",
+    "sha256": "19ef1f55e6ee33f3006fe7feb9c424a37f7b37c87efa3b34e3af66de67487dbd",
+    "release_sha256": "19ef1f55e6ee33f3006fe7feb9c424a37f7b37c87efa3b34e3af66de67487dbd"
+  },
+  {
+    "path": "controller/duck-control/src/lib.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/src/lib.rs",
+    "sha256": "53e855107f4af5fc8135b64f2a2701e9fe90e5f292c2a20732e1276ba413ecdf",
+    "release_sha256": "7d826a691d412f4ad291b10bcbbb0800914fe4ee4af2b27d2491f47a2b192e95"
+  },
+  {
+    "path": "controller/duck-control/src/model.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/src/model.rs",
+    "sha256": "a041717e0833487e733716606af91baf10f50bcf386b29ae7d19a606db140675",
+    "release_sha256": "f97627c5fcf95756ccf442fb226571a60679ddb76e39b04dbabe968a6e0bf038"
+  },
+  {
+    "path": "controller/duck-control/src/obs.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/src/obs.rs",
+    "sha256": "eebe8c74e779fff95d8ba0313a2afa5843bd28dbbdfeb6f4bc2d5703bad58a21",
+    "release_sha256": "590192dea9f61307fba0892fb1b20f210563600b16eeb2a9134ad5404ba2cd78"
+  },
+  {
+    "path": "controller/duck-control/src/policy.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/src/policy.rs",
+    "sha256": "9a4192fb750da9ff32bede77af55d72baff4bee64e267c4e2a827f4eca4b1dae",
+    "release_sha256": "06c363464323dd178fa9ac01f068ed1ef32ebc65c2fa729b98b77dfd694c8fce"
+  },
+  {
+    "path": "controller/duck-control/src/safety.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/src/safety.rs",
+    "sha256": "8b5429d157551e06a78c46760037053667bb417a40de8135cea04c6ff3755125",
+    "release_sha256": "58e2cec2473ba2826f5987592d3cac1caf20c740c38ec94cc882d1b48ad74b3e"
+  },
+  {
+    "path": "controller/duck-control/src/shell_capture_ort.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/src/shell_capture_ort.rs",
+    "sha256": "8a0ca0d2b8326d32ba20a465665ad1f2767d6d1390a3da63219594bfc57ac49e",
+    "release_sha256": "8a0ca0d2b8326d32ba20a465665ad1f2767d6d1390a3da63219594bfc57ac49e"
+  },
+  {
+    "path": "controller/duck-control/src/soma.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/src/soma.rs",
+    "sha256": "95acd398ab34f27cfae161cb1d0dd5d8783c2ad2da54ccea30d5f6f5002ce838",
+    "release_sha256": "95acd398ab34f27cfae161cb1d0dd5d8783c2ad2da54ccea30d5f6f5002ce838"
+  },
+  {
+    "path": "controller/duck-control/src/stall-gated-transition.onnx",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-control/src/stall-gated-transition.onnx",
+    "sha256": "c2ac3db02dda99da17d0265e6b6bf1fb39464172975243dbc76dba59af4cefe9",
+    "release_sha256": "c2ac3db02dda99da17d0265e6b6bf1fb39464172975243dbc76dba59af4cefe9"
+  },
+  {
+    "path": "controller/duck-detect/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-detect/Cargo.toml",
+    "sha256": "fc57f21b22ab44bacb3685cf01bc5ed48ba35ba34aa2979375637a2e6fcf2af9",
+    "release_sha256": "585658f207793f7b8e99bab58537e4f89ff8a60ebb2486c7343c57c2386463de"
+  },
+  {
+    "path": "controller/duck-detect/src/bin/duck-bench.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-detect/src/bin/duck-bench.rs",
+    "sha256": "245be3b9bdea96e920ba97e9950a1b7cff0d2e91d60d32d392f69d8de113c0e5",
+    "release_sha256": "7463f62c66cfa955907bee0d42a15df240156bd9c2e729d2613e992023300b3d"
+  },
+  {
+    "path": "controller/duck-detect/src/lib.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-detect/src/lib.rs",
+    "sha256": "537976b2bee960f6ab1c667861a46558ae4b5ae720b36e9ad4dcd2113e18b527",
+    "release_sha256": "ec6e32130b5800ea1cba75eb1e066a3ee0b3ce4249b8ce69ad1f5bd7849765d5"
+  },
+  {
+    "path": "controller/duck-detect/src/onnx.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-detect/src/onnx.rs",
+    "sha256": "28b8c0fb97958b8f5d8fffbc4d8942ed8e3c0b7bd82707a03385bb9b1cf42a9d",
+    "release_sha256": "90202a3112fa70bace22bc40596c0582c717bb3b7c7735577d950949c202032a"
+  },
+  {
+    "path": "controller/duck-detect/src/rknn.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-detect/src/rknn.rs",
+    "sha256": "f09b97d04dd10e226e85ceb04f9cc88707e503ea71c40bc9a879751052afc45e",
+    "release_sha256": "c0231af64cc10f6e7751bc36c48d296d6e0aa1c39870920f107cbd5e76a3981d"
+  },
+  {
+    "path": "controller/duck-ipc-proto/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-ipc-proto/Cargo.toml",
+    "sha256": "3469932de0425a4214eef0755dd542e6eb91067da39ed35747736108383c1ad6",
+    "release_sha256": "5d529590c413cb9298259a0577783842bde33e3b59612cee7e96f393d48ef5ea"
+  },
+  {
+    "path": "controller/duck-ipc-proto/src/lib.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duck-ipc-proto/src/lib.rs",
+    "sha256": "0f76efc07cdbb2d28bc54f2b691d4c9a12e2cddde8e672377256bc7f5fe5aec8",
+    "release_sha256": "d4ba361540e595cca7beaae0744782ec994a0193ffd33443fa8da41e10b618c3"
+  },
+  {
+    "path": "controller/duckctl/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/duckctl/Cargo.toml",
+    "sha256": "98120dd4752e8d75cbdc10414148f3d006655557a36d60436ba99635423baba3",
+    "release_sha256": "a0a90f7e99a86519527fae1ea91a216beac28602ae8b8b1ec9777789772e5860"
+  },
+  {
+    "path": "controller/duckctl/examples/advwatch.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duckctl/examples/advwatch.rs",
+    "sha256": "1b11ab5fc414308ade41e1de76dfd169ca658a9b02af7bc685b7188ab8b25217",
+    "release_sha256": "fc80e34c6fd6adc8e93648499877e17bc1e3a988dd04783810ff54df54d10326"
+  },
+  {
+    "path": "controller/duckctl/src/main.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/duckctl/src/main.rs",
+    "sha256": "3ead202568669a6a9ad75bf02bc2371fdd9fd01b8d22b842324f437fad5c0f7e",
+    "release_sha256": "4f6b616a230acd98b4f0a632e73abdbe7090f34acb4728bc4a0bd76a6b4f08d0"
+  },
+  {
+    "path": "controller/hooks/postinstall",
+    "source": "tools/soma_continuous/runtime/hooks/postinstall",
+    "sha256": "c5eb76d190f697457f149e8ea963aa018b2e51c6d93438dfee4512682cf4aa67",
+    "release_sha256": "c5eb76d190f697457f149e8ea963aa018b2e51c6d93438dfee4512682cf4aa67"
+  },
+  {
+    "path": "controller/hooks/preinstall.in",
+    "source": "tools/soma_continuous/runtime/hooks/preinstall.in",
+    "sha256": "594c26355b10f0902278fe35cfdf9bd268a3c35a4a00f5d327b0aacc4b21eaa6",
+    "release_sha256": "594c26355b10f0902278fe35cfdf9bd268a3c35a4a00f5d327b0aacc4b21eaa6"
+  },
+  {
+    "path": "controller/kinematics/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/kinematics/Cargo.toml",
+    "sha256": "b1b3b0e811052d9f580882d7b7f2f1189b91d6e48dda04cfe009279afb0bfde4",
+    "release_sha256": "a62537e0a9e2c12a34d469569e46d084623b27084b6a7c9289f8c2245fac7fbc"
+  },
+  {
+    "path": "controller/kinematics/assets/alpha/robot_walk.xml",
+    "source": "tmp/duck1-p15-board-source-20261212/kinematics/assets/alpha/robot_walk.xml",
+    "sha256": "e41f0619795a62a6f99a39c33230a7552064938ebe7b0a181368fdb5aaaef7a6",
+    "release_sha256": "078693dff3bcd5e69eb6cc483974178e1511a11f762b1a4dd00370bc5d58b8a8"
+  },
+  {
+    "path": "controller/kinematics/src/hand.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/kinematics/src/hand.rs",
+    "sha256": "e504dec02ec39bfedf8e9eb0dd09dcd5c3a4a58cce2f11cc08b17f3beb0c4661",
+    "release_sha256": "f891b8c3419788c05663323873c4c9ada1ba1a37cd0c9c075855c40e5bb6a569"
+  },
+  {
+    "path": "controller/kinematics/src/head.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/kinematics/src/head.rs",
+    "sha256": "05cff37d9a74714698ee1754f14ecbf3d6b7ed7621ff588cc68a39f5928961bd",
+    "release_sha256": "5620296511a67199e68155f7ec058e2613dbcf2abf45febd1d07dbb854553ff4"
+  },
+  {
+    "path": "controller/kinematics/src/lib.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/kinematics/src/lib.rs",
+    "sha256": "f3ae3e7bfdfdcf61b9209bf42073d1c4f13aa2a37e3b31f138355c9662543410",
+    "release_sha256": "9382bb43c6f4108ba87400a62c8c391258b8e9bc46f127f014d7a07380a5465c"
+  },
+  {
+    "path": "controller/kinematics/src/math.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/kinematics/src/math.rs",
+    "sha256": "0a3f520f64fb164b86819dbd60ff328a36fb4dfd59dd95f163c5c227090a8f0d",
+    "release_sha256": "f5ef74e4abb1cbe4410be561a85abab7d8e9bd374b1157480d1b00918474c316"
+  },
+  {
+    "path": "controller/kinematics/src/mjcf.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/kinematics/src/mjcf.rs",
+    "sha256": "45a94a8b346bbec1d4c3982afe4e456311dd0661db478330102641cb44f77e75",
+    "release_sha256": "95a2372a4e50691132c984428ed95a78ff5cc85299fc0f11c174945277e68225"
+  },
+  {
+    "path": "controller/kinematics/src/tof.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/kinematics/src/tof.rs",
+    "sha256": "8913caa3ed0a233bcfc926549ad3e4fd4ec454ecce49bb5976a561815de51035",
+    "release_sha256": "1c613f352c9db19080b9dbad2c045223956cefc6fec09c9d894218d82a5deea9"
+  },
+  {
+    "path": "controller/kinematics/tests/fixtures/fk_alpha.json",
+    "source": "tools/soma_continuous/runtime/kinematics/tests/fixtures/fk_alpha.json",
+    "sha256": "ec47086927f1a0b6e35be3e98dbe09c0636fcac9c80eba4385666d007f9ef7ed",
+    "release_sha256": "dc7b69ac2c2bfe4c527f46bfec2ff7f5740cc4afb69676d9b4fa77f2d5885c2b"
+  },
+  {
+    "path": "controller/kinematics/tests/fk_against_mujoco.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/kinematics/tests/fk_against_mujoco.rs",
+    "sha256": "d09027b0a3277023258b1ed2317717d202d51727ad29cfab2cb8f89b29af3e33",
+    "release_sha256": "0d5857a0e77d187316faa71e50dede6ebe448dfa94829e192598d6407ef9ada7"
+  },
+  {
+    "path": "controller/kinematics/tests/perf_probe.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/kinematics/tests/perf_probe.rs",
+    "sha256": "a1dd792f9807528a04749a67921c76a1440363b7dd8a99d866d7e1f1b6f70e68",
+    "release_sha256": "df95426f45e23fa124c2f2cb81963ca0eb89f4e04803127c2a00f67cb0ce3891"
+  },
+  {
+    "path": "controller/mediad/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/mediad/Cargo.toml",
+    "sha256": "db6ccc5fcc5c559abedd9716e8ae0c82063905917624ee77976816f3d2c8b91e",
+    "release_sha256": "787d98e5c81c8844995974fd05bef980b703996108b528cd2b6ef13cb311060f"
+  },
+  {
+    "path": "controller/mediad/src/config.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/mediad/src/config.rs",
+    "sha256": "f137d11726736a8651c150193e03f16efefddd8b3d2cd17bc149bad5df799196",
+    "release_sha256": "1f0c4c6176f22ad8528d9cdd847367c575e1730ffdb4671781dff5ddd099dab1"
+  },
+  {
+    "path": "controller/mediad/src/detect.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/mediad/src/detect.rs",
+    "sha256": "43649f5bdaf5b85d62e9127d01330fb48a91a5c2d5155cc8024cba68d18934c3",
+    "release_sha256": "823efc6970d827c7e3b81eda06777f3fc653463f6afea617f724f77464a0ef8d"
+  },
+  {
+    "path": "controller/mediad/src/exposure.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/mediad/src/exposure.rs",
+    "sha256": "c2abe01d7621e6c2241d809ab9b4d573fc696f6a793714f1b5b5977a454b333b",
+    "release_sha256": "c4a6af424929b814b5960e4dd0b3e723f26904f3bd23bd9d34406487a99f0031"
+  },
+  {
+    "path": "controller/mediad/src/lib.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/mediad/src/lib.rs",
+    "sha256": "44fefece23431fd29e177e5e00cb10782051862b17c7bb95e3315b037dba2409",
+    "release_sha256": "1bb749cf7c8439b9c26fdbf2328fa9565aab16608e4a741a2775a5d4fd40be0f"
+  },
+  {
+    "path": "controller/mediad/src/main.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/mediad/src/main.rs",
+    "sha256": "f121bfa1cfe6784a1a7c56f28ce49c50b6c300140349240f5a40106ca8764608",
+    "release_sha256": "87904d2ba43b9f89cee65c9ee3ad29d1e798deab5aa2d81d86445b9f4218d12d"
+  },
+  {
+    "path": "controller/mediad/src/pipeline.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/mediad/src/pipeline.rs",
+    "sha256": "a62dd652f05b2d8b9d79d31c22a6fbe9d6842abeba1871799c6d7f3d41d70ade",
+    "release_sha256": "10273a99e03654ee681594fa5b496b4842164204bfc62526411db8e40c8985e9"
+  },
+  {
+    "path": "controller/mediad/src/producer.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/mediad/src/producer.rs",
+    "sha256": "0d97b3627b7ff9740cbfe2691e49bbdfc38849335baf191ce8c17e11fbc8acd1",
+    "release_sha256": "a7bb25e53f83aaacfef0e7e48cffb647f5e82368cde0f886bba79ce4663cf26b"
+  },
+  {
+    "path": "controller/mediad/src/route.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/mediad/src/route.rs",
+    "sha256": "234a97eac8ed5cfbdcac5a01a2b049028a2f0df88bd1001342a44bcf0254d3b1",
+    "release_sha256": "336f089dbe6e1c603774b6c02a7bb05db75b364d6aa8c106c3eda3eca063f16e"
+  },
+  {
+    "path": "controller/mediad/src/session.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/mediad/src/session.rs",
+    "sha256": "eb8bbcf1e6aa756cfaec958e78965a254fe07b428caa5f238528ade65b904749",
+    "release_sha256": "b2c5e99c6f9328da237c8876557b766086fca91c211181de1d37336d65e20ad8"
+  },
+  {
+    "path": "controller/mediad/src/upstream.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/mediad/src/upstream.rs",
+    "sha256": "edb8bc26a72aeafa6417965dac2a6ca44fe60ddc131f8127b9d3cb780231fb1b",
+    "release_sha256": "f77ff2d533e5e8f305466a25198500a3b27efe37fc410f0fddb4da21efa71bd9"
+  },
+  {
+    "path": "controller/mediad/src/web.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/mediad/src/web.rs",
+    "sha256": "9fbca38d7688502e1d032b5a90b49567ce8e19af48c3cceeb6b30bdb0d5a4bf4",
+    "release_sha256": "812a95e1163be34e1d39b8ec709eca68f4154b18f54e4788965fad49e261d997"
+  },
+  {
+    "path": "controller/mediad/webclient/index.html",
+    "source": "tools/soma_continuous/runtime/mediad/webclient/index.html",
+    "sha256": "677e719434ab0554707f958c999bcacab74f50c42742c0c2014a8946fa2b4a25",
+    "release_sha256": "14c26587229e80da468a563f47c438cbd02603d3b0bd3c35edb9ccc8ae182e0b"
+  },
+  {
+    "path": "controller/odometry/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/odometry/Cargo.toml",
+    "sha256": "b7fb2d5daf361b5c70090ddfe849db5138da55feced17b9614e9431a843bf04d",
+    "release_sha256": "67eca960b2b2774656ca3e06491efa994eaa7f14bb41513053222dd91a571f7f"
+  },
+  {
+    "path": "controller/odometry/src/lib.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/odometry/src/lib.rs",
+    "sha256": "f11c5655143f2af105d92814246a73559b4a0936b13927abe57a113211ba8489",
+    "release_sha256": "6f3801a25d3235ba5cd3f32af52886e63440b54f5e44c5bcb11f12947000a98a"
+  },
+  {
+    "path": "controller/padd/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/padd/Cargo.toml",
+    "sha256": "0a5b2c1cdc0c7c63cb84280ff7ce80be425c01a505ad1ee00c5cb9bb9cd7f197",
+    "release_sha256": "e1455eea120a911288e91124ace8c2ec92c71bb6d7046693e40a592e59acd829"
+  },
+  {
+    "path": "controller/padd/src/main.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/padd/src/main.rs",
+    "sha256": "d4d7280398f9bacd45e6cdd7c040673b26ea2a8d9bace37b4dc9010da6df5198",
+    "release_sha256": "d4d7280398f9bacd45e6cdd7c040673b26ea2a8d9bace37b4dc9010da6df5198"
+  },
+  {
+    "path": "controller/padd/src/tap.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/padd/src/tap.rs",
+    "sha256": "6aea9fb187364e11cca19bcfcbe2c201eb1ca52a29aee848ab31de84d75e4337",
+    "release_sha256": "704009a691de8fd5ecbd9401f4a38a72fa7078ddffc3c78ede26fea9f2aa8662"
+  },
+  {
+    "path": "controller/pet-detect/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/pet-detect/Cargo.toml",
+    "sha256": "427deb29ac6e75526c6794ade80bbd135a5dda09d0196abceeb664e6f13ca7e2",
+    "release_sha256": "1af344691e40c4cb4525455ee5dc4cbdfb3f0bb5eb8e97429492e4b94d594c6d"
+  },
+  {
+    "path": "controller/pet-detect/src/bin/detect.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/pet-detect/src/bin/detect.rs",
+    "sha256": "1f63aa88582fae287b1bbec21573d0010f5ef3e47e7b55a013501f5163031548",
+    "release_sha256": "dd238d7930753b40d5b8b08d91fedda93f9e3cf7fc23a036dcf4ca314f5f4351"
+  },
+  {
+    "path": "controller/pet-detect/src/bin/features.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/pet-detect/src/bin/features.rs",
+    "sha256": "3b9a786cb666c44934e56713653e35acbb5987abba8a00d85a5dccad81bcb89b",
+    "release_sha256": "bfbaddc9f84daaf53c5dcb4bf645e9dfe5c3fd67e4ecfc5d50f3b4a5938c85f5"
+  },
+  {
+    "path": "controller/pet-detect/src/lib.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/pet-detect/src/lib.rs",
+    "sha256": "efeeaf2a02bd7263e8813b755247e8b25f69251457f71c6e6468d9826b682b8e",
+    "release_sha256": "9660b1ccb956e89734bb731f9c3627144f553006b06fd61d550233593333ccb6"
+  },
+  {
+    "path": "controller/pet-detect/src/worker.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/pet-detect/src/worker.rs",
+    "sha256": "60d31153c4393bb88dcdca7e54ce50063d988a95151c11708953dc8b42cc1c2c",
+    "release_sha256": "309828aa6e4223b04394c93338c1d0ec61daae75aea7a57f6634706f67a2337b"
+  },
+  {
+    "path": "controller/robotctl/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/robotctl/Cargo.toml",
+    "sha256": "4cc4abfff8f25f8a14fbefb7af1722beda62242a8233b451cd3be208105dff46",
+    "release_sha256": "00d753e306eacd60cb6ab0d9b404f6dfe4ef346b1b94505a0068aad2ea2f014b"
+  },
+  {
+    "path": "controller/robotctl/assets/duck.bin",
+    "source": "tmp/duck1-p15-board-source-20261212/robotctl/assets/duck.bin",
+    "sha256": "1e1200053e2326706632306bc80831d5e0dfa5462d792a677fc05a43f145651e",
+    "release_sha256": "1e1200053e2326706632306bc80831d5e0dfa5462d792a677fc05a43f145651e"
+  },
+  {
+    "path": "controller/robotctl/src/configure.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotctl/src/configure.rs",
+    "sha256": "f723b115af32fd9754696f3ac230d040f902941b53917d2ae6be57307b6c62eb",
+    "release_sha256": "f723b115af32fd9754696f3ac230d040f902941b53917d2ae6be57307b6c62eb"
+  },
+  {
+    "path": "controller/robotctl/src/duck.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotctl/src/duck.rs",
+    "sha256": "cca8fa31031b91a677dab0acbde5142383a92a3e6a2962d53d0c49f323140ad0",
+    "release_sha256": "25b22ba4c996bb4d2e5cc700fc61fc7689d0b468105fcd0a471672498047eb32"
+  },
+  {
+    "path": "controller/robotctl/src/main.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotctl/src/main.rs",
+    "sha256": "056815169782b5f692307caa7d7f297ce8b88a354da3b98f20a6cd093b8675e9",
+    "release_sha256": "056815169782b5f692307caa7d7f297ce8b88a354da3b98f20a6cd093b8675e9"
+  },
+  {
+    "path": "controller/robotctl/src/monitor.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotctl/src/monitor.rs",
+    "sha256": "8868884f760b83aecdb1c7b542f125fe38754036d04e02b0297a1546fdebe4b4",
+    "release_sha256": "8868884f760b83aecdb1c7b542f125fe38754036d04e02b0297a1546fdebe4b4"
+  },
+  {
+    "path": "controller/robotctl/src/path_map.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotctl/src/path_map.rs",
+    "sha256": "3596139de464baff89dcdee2462d3c632a6bd5add1ce3c6404e286420888ce59",
+    "release_sha256": "88d0dc7eac871d146a979df05f19846632f0fbb8fb01c7574f290c72c8939941"
+  },
+  {
+    "path": "controller/robotctl/src/show.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotctl/src/show.rs",
+    "sha256": "b189f23d04e102c2ba13b303ce4c18f8b4398eb6321396c417567681415a17f9",
+    "release_sha256": "3504cd545251d8e17baae24cbe26701f02bcc7d0f65da384efc87c79b43e6205"
+  },
+  {
+    "path": "controller/robotd-params/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd-params/Cargo.toml",
+    "sha256": "e0a49a56ef3a82b42c56f3f4c034231b37ffce5f3a31ab2efa8e594a5c3a832c",
+    "release_sha256": "2977fa2409d4fb6b882922335e606f870b69da03c55496f2c62cda5f0e3c124b"
+  },
+  {
+    "path": "controller/robotd-params/src/lib.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd-params/src/lib.rs",
+    "sha256": "cae88007e70585fd313394af2ade8726761019129de4307745d89dab3516c4da",
+    "release_sha256": "cae88007e70585fd313394af2ade8726761019129de4307745d89dab3516c4da"
+  },
+  {
+    "path": "controller/robotd-params/src/registry.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd-params/src/registry.rs",
+    "sha256": "f32e66397713d509555002e4ce8de6b5cf9f83266bc9b24376fe6d9ecb030097",
+    "release_sha256": "f32e66397713d509555002e4ce8de6b5cf9f83266bc9b24376fe6d9ecb030097"
+  },
+  {
+    "path": "controller/robotd/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/Cargo.toml",
+    "sha256": "c87b1fe7dc075e6aa0bbe82b3814c70a1699cc39abf60e12a9e608b71dfe1c4f",
+    "release_sha256": "c87b1fe7dc075e6aa0bbe82b3814c70a1699cc39abf60e12a9e608b71dfe1c4f"
+  },
+  {
+    "path": "controller/robotd/build.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/build.rs",
+    "sha256": "ec4d90860c98eb8d2606cdd29624be5518a60fcf7d258218711ceaad24ea7d0e",
+    "release_sha256": "ec4d90860c98eb8d2606cdd29624be5518a60fcf7d258218711ceaad24ea7d0e"
+  },
+  {
+    "path": "controller/robotd/examples/r7_control_replay.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/examples/r7_control_replay.rs",
+    "sha256": "0c58a94b05c645977d396449adc6b28efc44859b5d835289617a95d4248b6d4a",
+    "release_sha256": "0c58a94b05c645977d396449adc6b28efc44859b5d835289617a95d4248b6d4a"
+  },
+  {
+    "path": "controller/robotd/native-catch/catch.cpp",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/native-catch/catch.cpp",
+    "sha256": "60abc6032820f40068073d2d0f9e14d31c2238ace4a71f7dadb1fda69af65903",
+    "release_sha256": "60abc6032820f40068073d2d0f9e14d31c2238ace4a71f7dadb1fda69af65903"
+  },
+  {
+    "path": "controller/robotd/native-catch/frozen.inc",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/native-catch/frozen.inc",
+    "sha256": "f761aa455f65605304e6f5159ba76766bd454a12b8e2b0e50a60a1fa9dd3dd6e",
+    "release_sha256": "f761aa455f65605304e6f5159ba76766bd454a12b8e2b0e50a60a1fa9dd3dd6e"
+  },
+  {
+    "path": "controller/robotd/native-catch/r83_data.inc",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/native-catch/r83_data.inc",
+    "sha256": "a438289d404c0e1f8c4c7f63828727bf3b892c473e66b259379b9638b3192572",
+    "release_sha256": "a438289d404c0e1f8c4c7f63828727bf3b892c473e66b259379b9638b3192572"
+  },
+  {
+    "path": "controller/robotd/src/bin/crown_board_replay.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/bin/crown_board_replay.rs",
+    "sha256": "49021e097fe9a98cfcc58ff4403b13a7cf99398b43a7a7276495e948db1cbd39",
+    "release_sha256": "49021e097fe9a98cfcc58ff4403b13a7cf99398b43a7a7276495e948db1cbd39"
+  },
+  {
+    "path": "controller/robotd/src/bin/headstand_replay.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/bin/headstand_replay.rs",
+    "sha256": "1b0daab8602fa5707ebc2f7768fcb5bf376c65e0d453b1c97f1ba5581ede9ba0",
+    "release_sha256": "1b0daab8602fa5707ebc2f7768fcb5bf376c65e0d453b1c97f1ba5581ede9ba0"
+  },
+  {
+    "path": "controller/robotd/src/bin/state_brake_replay.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/bin/state_brake_replay.rs",
+    "sha256": "7c64aaf59009c8bc73f4ffccbeb1dfd19cab7aa50da3c201a8def4aa7ab8fe36",
+    "release_sha256": "7c64aaf59009c8bc73f4ffccbeb1dfd19cab7aa50da3c201a8def4aa7ab8fe36"
+  },
+  {
+    "path": "controller/robotd/src/chorale.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/chorale.rs",
+    "sha256": "6e921d640a71cf06a37c66a6755d7ec8ec9fabb78839a4c69afe925d38e9fd14",
+    "release_sha256": "f4b67edd128fc3d679c76261c3fb342fbd687e65c82991ca802869ada1f40110"
+  },
+  {
+    "path": "controller/robotd/src/control.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/control.rs",
+    "sha256": "f42b6ee09ba8365d4c81f47dbfa9bff91d31c1b903f49cca32b703bc91d4c3d6",
+    "release_sha256": "f42b6ee09ba8365d4c81f47dbfa9bff91d31c1b903f49cca32b703bc91d4c3d6"
+  },
+  {
+    "path": "controller/robotd/src/crown_board.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/crown_board.rs",
+    "sha256": "68776da7f93d3ef7d37e4fbf9de128ec6735e99b044a6426afead58057cbf182",
+    "release_sha256": "68776da7f93d3ef7d37e4fbf9de128ec6735e99b044a6426afead58057cbf182"
+  },
+  {
+    "path": "controller/robotd/src/crown_params.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/crown_params.rs",
+    "sha256": "354a5f6aa0db973241402182ecc35795870e6e495da90fd650c18d6ba52e4ba1",
+    "release_sha256": "354a5f6aa0db973241402182ecc35795870e6e495da90fd650c18d6ba52e4ba1"
+  },
+  {
+    "path": "controller/robotd/src/flamingo_catch.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/flamingo_catch.rs",
+    "sha256": "ef1f3e78cea39a73bd93c87179b5c983361ac0605fc254f21a5657cb5f9d2c89",
+    "release_sha256": "ef1f3e78cea39a73bd93c87179b5c983361ac0605fc254f21a5657cb5f9d2c89"
+  },
+  {
+    "path": "controller/robotd/src/headstand-pitch-assist.json",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/headstand-pitch-assist.json",
+    "sha256": "30827fad43316f6dc2d0f15688c703f99435e0246521283fa9ebf7a80dcbdb9e",
+    "release_sha256": "30827fad43316f6dc2d0f15688c703f99435e0246521283fa9ebf7a80dcbdb9e"
+  },
+  {
+    "path": "controller/robotd/src/headstand.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/headstand.rs",
+    "sha256": "9ea7968c7d9958d6afc90388efcedd63aed9eb203c62bbb7fd2236e379ba886c",
+    "release_sha256": "b4f0a1d08008f8d73e2835d5c6f642caa3ac94c99feed5cd27d00d6668498898"
+  },
+  {
+    "path": "controller/robotd/src/intents.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/intents.rs",
+    "sha256": "f21d5e5f5e43738ca2183666680518ab100613afae9c279216ceba12e40c06f7",
+    "release_sha256": "f21d5e5f5e43738ca2183666680518ab100613afae9c279216ceba12e40c06f7"
+  },
+  {
+    "path": "controller/robotd/src/main.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/main.rs",
+    "sha256": "30ac06d81bd4efa74422430fb1de23a2813cead18b15aea9480a770087e17b97",
+    "release_sha256": "30ac06d81bd4efa74422430fb1de23a2813cead18b15aea9480a770087e17b97"
+  },
+  {
+    "path": "controller/robotd/src/march.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/march.rs",
+    "sha256": "0c2226a63e6fb0556b3ef65680b701029d67efb8d1f6f5774735b5fdff5fc78b",
+    "release_sha256": "0c2226a63e6fb0556b3ef65680b701029d67efb8d1f6f5774735b5fdff5fc78b"
+  },
+  {
+    "path": "controller/robotd/src/march_weights.json",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/march_weights.json",
+    "sha256": "72ccec5ec07170492c66f6221cddff03a154a840be9c4d10dd65e13f46018cc7",
+    "release_sha256": "72ccec5ec07170492c66f6221cddff03a154a840be9c4d10dd65e13f46018cc7"
+  },
+  {
+    "path": "controller/robotd/src/omni_constants.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/omni_constants.rs",
+    "sha256": "ab8ab429ce7feceb7c5afbe3e7128d4874094bcbc2f58eaca86f1c6484a01885",
+    "release_sha256": "ab8ab429ce7feceb7c5afbe3e7128d4874094bcbc2f58eaca86f1c6484a01885"
+  },
+  {
+    "path": "controller/robotd/src/p15_hop_constants.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/p15_hop_constants.rs",
+    "sha256": "099435c08becb312c686578ea57c2624437254a605e2af765b585dd65f50e3aa",
+    "release_sha256": "1d2a895367cfdff82262941dfa7d632b69e7946107af54742ed8bf78786bd4f1"
+  },
+  {
+    "path": "controller/robotd/src/p15_hop_kernel.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/p15_hop_kernel.rs",
+    "sha256": "a988df688f8429ac685a3d6065adf88c2095fd98be678c39dc8db4193bd5341b",
+    "release_sha256": "a988df688f8429ac685a3d6065adf88c2095fd98be678c39dc8db4193bd5341b"
+  },
+  {
+    "path": "controller/robotd/src/params.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/params.rs",
+    "sha256": "6aab7eca576eb9671986ab691678c8e4d6afe34a3a68f23d8a6da669fbe27e2d",
+    "release_sha256": "386305e3ce00a409f6527d2be2048a927c2b448423ed1bb9fc63f29af0ff3064"
+  },
+  {
+    "path": "controller/robotd/src/pick_mouth.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/pick_mouth.rs",
+    "sha256": "a212f81fd06c5f491350b726b0b305838c0f3998b7016ca7a454e62506667b12",
+    "release_sha256": "a212f81fd06c5f491350b726b0b305838c0f3998b7016ca7a454e62506667b12"
+  },
+  {
+    "path": "controller/robotd/src/replica_hop.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/replica_hop.rs",
+    "sha256": "9ac46babc74a52ff31a001a3b04c779f9c37ce6b870d8b8293e176fc9aadc3f4",
+    "release_sha256": "32a380f3450608e8005055b44d31e201dfb42a0232ba4ba016e491b4e8b6c3b4"
+  },
+  {
+    "path": "controller/robotd/src/rescue_constants.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/rescue_constants.rs",
+    "sha256": "5c325c3b0a63955297a4ffa972652d5d6f5572724db425e29eec4ca9d5381674",
+    "release_sha256": "5c325c3b0a63955297a4ffa972652d5d6f5572724db425e29eec4ca9d5381674"
+  },
+  {
+    "path": "controller/robotd/src/seated_trial.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/seated_trial.rs",
+    "sha256": "15ab9fa1f98a69e13c1e7b34900db67eec3ce0e84791978181f2239de8d65f8b",
+    "release_sha256": "15ab9fa1f98a69e13c1e7b34900db67eec3ce0e84791978181f2239de8d65f8b"
+  },
+  {
+    "path": "controller/robotd/src/soc.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/soc.rs",
+    "sha256": "c4092b23a4409f5e5b12857cba78c8d688f4aa15b04f4367b1542f47eb142d34",
+    "release_sha256": "a0952f1e10eca4a44f655b0d90ff3f07ecdb7198e16f0be0a3e45a3916070ce9"
+  },
+  {
+    "path": "controller/robotd/src/sound.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/sound.rs",
+    "sha256": "7e99cb2bb3dbcac27bcb95b0d44fbfd2de3b72eb689608ae995834ce0bc9119e",
+    "release_sha256": "9682c35f6242d86ae0c3a2e9182d2a9a85159bbb0ab6ecff6fe31d049f404c55"
+  },
+  {
+    "path": "controller/robotd/src/state_brake.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/state_brake.rs",
+    "sha256": "bf04a75fff3e1f99610eb8175df861e8a8e2a284ae217ba89dab1259fa8a9969",
+    "release_sha256": "bf04a75fff3e1f99610eb8175df861e8a8e2a284ae217ba89dab1259fa8a9969"
+  },
+  {
+    "path": "controller/robotd/src/sustain_geometry.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/sustain_geometry.rs",
+    "sha256": "2968fb78c4e6a4e722a5bc924d3ee62e7837c5a9a4c38582e5b02e030d404ce0",
+    "release_sha256": "2968fb78c4e6a4e722a5bc924d3ee62e7837c5a9a4c38582e5b02e030d404ce0"
+  },
+  {
+    "path": "controller/robotd/src/sustain_guard.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/sustain_guard.rs",
+    "sha256": "a9062a99631e3e24d17c53df673feda14ecf6fe04b7091fb916b9874e0f4ccf5",
+    "release_sha256": "a9062a99631e3e24d17c53df673feda14ecf6fe04b7091fb916b9874e0f4ccf5"
+  },
+  {
+    "path": "controller/robotd/src/theremin.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/theremin.rs",
+    "sha256": "fc117656709fe0a4786772153d6028d6f173e8c969cd71be0179f1c8a756a576",
+    "release_sha256": "498335f69f7ba185fac85bdbc2ad692db7c89d1b729b3a86e06c0254d7f24749"
+  },
+  {
+    "path": "controller/robotd/src/tumble.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/tumble.rs",
+    "sha256": "15629c866d5c757e791a90a10217367b8034cb2d0ba1c9a4c10766504daa0a93",
+    "release_sha256": "15629c866d5c757e791a90a10217367b8034cb2d0ba1c9a4c10766504daa0a93"
+  },
+  {
+    "path": "controller/robotd/src/vertical_hop.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/src/vertical_hop.rs",
+    "sha256": "26752e3197a68e7e16280d891fa4e9ff063f860489c97994cd0f8659b9210ee7",
+    "release_sha256": "e68412fdd9989ba8868f268f05b83bbdb14c9e691d55c0de744f00692fb44728"
+  },
+  {
+    "path": "controller/robotd/tests/updater_gate.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/robotd/tests/updater_gate.rs",
+    "sha256": "64b8cb390d7df9eed4c03abd4d4fb5fd915e41a3b72b8f1ef48500686da35a32",
+    "release_sha256": "43b0221b0cffb6c181c5b182197d68a5971f218ac2f93d77e6d129019e54172a"
+  },
+  {
+    "path": "controller/scripts/bake-duck-mesh.py",
+    "source": "tools/soma_continuous/runtime/scripts/bake-duck-mesh.py",
+    "sha256": "ce2c10cc5e8edcf5941cffccd3c62838002ce2d090843efea3a32a67a12bfc93",
+    "release_sha256": "3cb2060e2bf44d3fa93a4fbf736e6b0797dce54c9995b0c0a53f4900b1205044"
+  },
+  {
+    "path": "controller/scripts/board-test.sh",
+    "source": "tools/soma_continuous/runtime/scripts/board-test.sh",
+    "sha256": "7ba6190f1238276ce9d7e8a25545c6ab7dee61c3fc039046d4249a5450747f8e",
+    "release_sha256": "7ba6190f1238276ce9d7e8a25545c6ab7dee61c3fc039046d4249a5450747f8e"
+  },
+  {
+    "path": "controller/scripts/ci-release-notes.sh",
+    "source": "tools/soma_continuous/runtime/scripts/ci-release-notes.sh",
+    "sha256": "eb3edd66ebd0a34e5b9491c1c553e98cc2e9a55ae797a1ef5abce94aaa1d6377",
+    "release_sha256": "eb3edd66ebd0a34e5b9491c1c553e98cc2e9a55ae797a1ef5abce94aaa1d6377"
+  },
+  {
+    "path": "controller/scripts/cross-sysroot.sh",
+    "source": "tools/soma_continuous/runtime/scripts/cross-sysroot.sh",
+    "sha256": "24e92c4c69fc669e167437855853275fc1229cecece5b978eea57472a68dfeed",
+    "release_sha256": "24e92c4c69fc669e167437855853275fc1229cecece5b978eea57472a68dfeed"
+  },
+  {
+    "path": "controller/scripts/dev-build.Dockerfile",
+    "source": "tools/soma_continuous/runtime/scripts/dev-build.Dockerfile",
+    "sha256": "b1028e761c57dc9a9c555f95cc661f1b8f14b98e4d902b6895e8631ee580b9b8",
+    "release_sha256": "a18fd5087ca9e397ef8edfd7e8a67292fd428debd0bfd09fbe1e3067458041b1"
+  },
+  {
+    "path": "controller/scripts/dev-push.sh",
+    "source": "tools/soma_continuous/runtime/scripts/dev-push.sh",
+    "sha256": "bd3877b3f1e1404e67bd8eba19cd00a59263e359a4a63b756904df913f999dbf",
+    "release_sha256": "bd3877b3f1e1404e67bd8eba19cd00a59263e359a4a63b756904df913f999dbf"
+  },
+  {
+    "path": "controller/scripts/install-zip.sh",
+    "source": "tools/soma_continuous/runtime/scripts/install-zip.sh",
+    "sha256": "4b9922b6b91c779c50249bc7626951a8786184edcdf420fb9387c424586c4b27",
+    "release_sha256": "4b9922b6b91c779c50249bc7626951a8786184edcdf420fb9387c424586c4b27"
+  },
+  {
+    "path": "controller/scripts/install.sh",
+    "source": "tools/soma_continuous/runtime/scripts/install.sh",
+    "sha256": "b95134024fe8cfef4ce8adfcbc3744dd0d47b117ba0a9ecc291bb34d012119d5",
+    "release_sha256": "b95134024fe8cfef4ce8adfcbc3744dd0d47b117ba0a9ecc291bb34d012119d5"
+  },
+  {
+    "path": "controller/scripts/migrate-network.sh",
+    "source": "tools/soma_continuous/runtime/scripts/migrate-network.sh",
+    "sha256": "522afefacd5ccfa9254559fa2e9405a874505917a90008cdcf70716341baad90",
+    "release_sha256": "522afefacd5ccfa9254559fa2e9405a874505917a90008cdcf70716341baad90"
+  },
+  {
+    "path": "controller/scripts/pack-zip.sh",
+    "source": "tools/soma_continuous/runtime/scripts/pack-zip.sh",
+    "sha256": "5c1b3b3f487e9c8e01635ac6b48540b57511665d60f2357c1ac2448e67bdcca4",
+    "release_sha256": "5c1b3b3f487e9c8e01635ac6b48540b57511665d60f2357c1ac2448e67bdcca4"
+  },
+  {
+    "path": "controller/scripts/pad-link-test.sh",
+    "source": "tools/soma_continuous/runtime/scripts/pad-link-test.sh",
+    "sha256": "d6c0c6638ae03927064dcf98218cd27b3e02a1a9da058892547bace40d6d48ad",
+    "release_sha256": "d6c0c6638ae03927064dcf98218cd27b3e02a1a9da058892547bace40d6d48ad"
+  },
+  {
+    "path": "controller/scripts/pad-stack-report.sh",
+    "source": "tools/soma_continuous/runtime/scripts/pad-stack-report.sh",
+    "sha256": "a93d055e888463ba006afcb9007ddffb1c00bd5414c6da97cbe3f158b6bd7770",
+    "release_sha256": "a93d055e888463ba006afcb9007ddffb1c00bd5414c6da97cbe3f158b6bd7770"
+  },
+  {
+    "path": "controller/scripts/provision-board.sh",
+    "source": "tools/soma_continuous/runtime/scripts/provision-board.sh",
+    "sha256": "52d55cbde503205dda12f9e8ca637b6b4ee4d9aaf41f158a431b861eea5dfa5d",
+    "release_sha256": "52d55cbde503205dda12f9e8ca637b6b4ee4d9aaf41f158a431b861eea5dfa5d"
+  },
+  {
+    "path": "controller/scripts/provision-hls.py",
+    "source": "tools/soma_continuous/runtime/scripts/provision-hls.py",
+    "sha256": "40fffd09e66148f018687578ee7cd7a65575185134eb28cc402eb4cec71d9214",
+    "release_sha256": "05f76d9f67fc662c803200375ae57ac79166f2f6439d23b66bf9d53634119223"
+  },
+  {
+    "path": "controller/scripts/provision.sh",
+    "source": "tools/soma_continuous/runtime/scripts/provision.sh",
+    "sha256": "eac1ab270715bc5eb6a4e37f7c5b1354e183bd4344ab34018dabb699540e2fdd",
+    "release_sha256": "eac1ab270715bc5eb6a4e37f7c5b1354e183bd4344ab34018dabb699540e2fdd"
+  },
+  {
+    "path": "controller/scripts/riscv-env.sh",
+    "source": "tools/soma_continuous/runtime/scripts/riscv-env.sh",
+    "sha256": "618c7a4cac343559ba29a2810497b854f421a3b827a96d17a4cfdcf4ecd65346",
+    "release_sha256": "618c7a4cac343559ba29a2810497b854f421a3b827a96d17a4cfdcf4ecd65346"
+  },
+  {
+    "path": "controller/scripts/rkaiq-modinfo-shim.c",
+    "source": "tools/soma_continuous/runtime/scripts/rkaiq-modinfo-shim.c",
+    "sha256": "2f8ceeb6c69e97c821b2f52201ac6ffcf474a36bc6700813d181b26919f73aee",
+    "release_sha256": "f78344c0346bf3a67890d3c01197995cc76fbce554c59da1ea7f651a2290cb6b"
+  },
+  {
+    "path": "controller/scripts/robot-boot-check",
+    "source": "tools/soma_continuous/runtime/scripts/robot-boot-check",
+    "sha256": "f9f200979893bc289fd5161820e2d223754992e6832a7107e4a45f548e1acea0",
+    "release_sha256": "1ac92f6c727d07e7f9f1c0556cd1b015e5efb9ae799509aa56e4af656a66d1a8"
+  },
+  {
+    "path": "controller/scripts/robot-rescue",
+    "source": "tools/soma_continuous/runtime/scripts/robot-rescue",
+    "sha256": "b0072ab1fe8ebea4481bb895a2dabc91c910877579e934812659a349745bda2f",
+    "release_sha256": "b78473d7f4be7796ad88714f49c76f72370c069d68e46bc3671c2cf8de698795"
+  },
+  {
+    "path": "controller/scripts/setup-board.sh",
+    "source": "tools/soma_continuous/runtime/scripts/setup-board.sh",
+    "sha256": "2e3e290ab5ee9ed3fa6bbd2805db90e4746a13faa09ef34c9212fa188468a8ee",
+    "release_sha256": "2e3e290ab5ee9ed3fa6bbd2805db90e4746a13faa09ef34c9212fa188468a8ee"
+  },
+  {
+    "path": "controller/scripts/setup-gstreamer.sh",
+    "source": "tools/soma_continuous/runtime/scripts/setup-gstreamer.sh",
+    "sha256": "a8ee6034f22aa2a361c7dacdeb8a4552dd4ba5179177b2980c8d725c696c566e",
+    "release_sha256": "a8ee6034f22aa2a361c7dacdeb8a4552dd4ba5179177b2980c8d725c696c566e"
+  },
+  {
+    "path": "controller/scripts/setup-login.sh",
+    "source": "tools/soma_continuous/runtime/scripts/setup-login.sh",
+    "sha256": "23152c2ecf1ebf4b89c51f0a74ff02171fb4d0860be01e6d8f7c7c24dc7d507b",
+    "release_sha256": "23152c2ecf1ebf4b89c51f0a74ff02171fb4d0860be01e6d8f7c7c24dc7d507b"
+  },
+  {
+    "path": "controller/scripts/setup-npu.sh",
+    "source": "tools/soma_continuous/runtime/scripts/setup-npu.sh",
+    "sha256": "f42c60f4482ff3430580be8f06c05f0015d52d0ca0dfada1b5e6f1401a268ceb",
+    "release_sha256": "f42c60f4482ff3430580be8f06c05f0015d52d0ca0dfada1b5e6f1401a268ceb"
+  },
+  {
+    "path": "controller/scripts/setup-rkaiq.sh",
+    "source": "tools/soma_continuous/runtime/scripts/setup-rkaiq.sh",
+    "sha256": "621e3507d9ab791ba946d51d65bb9e2cfdd57616044e0d7a57eb5483264e6a33",
+    "release_sha256": "621e3507d9ab791ba946d51d65bb9e2cfdd57616044e0d7a57eb5483264e6a33"
+  },
+  {
+    "path": "controller/scripts/systemd-test.Dockerfile",
+    "source": "tools/soma_continuous/runtime/scripts/systemd-test.Dockerfile",
+    "sha256": "4214e1fceaf32733bd5cd154df8bdb1bc87911dc144b754a8ee64098cb3f944c",
+    "release_sha256": "8858341bc74a87665766504680ecfbf3f071889dbf50418842d75500e0a1a2eb"
+  },
+  {
+    "path": "controller/scripts/systemd-test.sh",
+    "source": "tools/soma_continuous/runtime/scripts/systemd-test.sh",
+    "sha256": "12160ca379243d2b1b130daaa576ccab705dc814877a500448fce5f3d33b1d5c",
+    "release_sha256": "12160ca379243d2b1b130daaa576ccab705dc814877a500448fce5f3d33b1d5c"
+  },
+  {
+    "path": "controller/sounds/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/sounds/Cargo.toml",
+    "sha256": "50121ca9e634638183367f4588391b14a9c2ba9414ea2c29bb51a19b05994cc6",
+    "release_sha256": "7440862f12528dd8b44e285239e84b8e566a8f98ed226329dd1e29c78dc74fdc"
+  },
+  {
+    "path": "controller/sounds/scores/duck_strut.mid",
+    "source": "tmp/duck1-p15-board-source-20261212/sounds/scores/duck_strut.mid",
+    "sha256": "221b8a64a9dfe9567909bca372bbeb00b1bf40a1bc96112f503a69651b32eed4",
+    "release_sha256": "221b8a64a9dfe9567909bca372bbeb00b1bf40a1bc96112f503a69651b32eed4"
+  },
+  {
+    "path": "controller/sounds/scores/outer_wilds.mid",
+    "source": "tmp/duck1-p15-board-source-20261212/sounds/scores/outer_wilds.mid",
+    "sha256": "1d4852c1485699dc58147f5da90ac81c2143694958e3dfac1ca67514915133ff",
+    "release_sha256": "1d4852c1485699dc58147f5da90ac81c2143694958e3dfac1ca67514915133ff"
+  },
+  {
+    "path": "controller/sounds/scores/wistful.duckscore",
+    "source": "tmp/duck1-p15-board-source-20261212/sounds/scores/wistful.duckscore",
+    "sha256": "f277c7355e34f3ac36047ba14668ac3355d56c123aaaaaacb0c8ef9c2dc7334d",
+    "release_sha256": "4baa780c5a90ca6bf92b1a0f20a0ef17dbaa826cbe20ed715484d5a9889d051a"
+  },
+  {
+    "path": "controller/sounds/src/chorale/beat.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/sounds/src/chorale/beat.rs",
+    "sha256": "79bda372c8174f9970a4496d0e0df3a5c197de1a0b8c41dde99d8b40394d7dcd",
+    "release_sha256": "9bff98288a5e0534ec3a1be6075920b9bcbef87588fb3ae144d0c7efb9147728"
+  },
+  {
+    "path": "controller/sounds/src/chorale/midi.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/sounds/src/chorale/midi.rs",
+    "sha256": "d8b2e0a7022aef2a40d3813f6f5cbc1ea5bad044b9619c81c72b0b8f649c030e",
+    "release_sha256": "b3097ae290c6185a44fc9b03a8e0e8508b18084ccbe91f99d92a5b46fd6a260a"
+  },
+  {
+    "path": "controller/sounds/src/chorale/mod.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/sounds/src/chorale/mod.rs",
+    "sha256": "3bb27d79f594a3f1d9388b3c50a3ab56da3ee5ad6db83a5340708c63b94903ee",
+    "release_sha256": "7805f4132a175164f5a07e0b6db770dffc690a5439b0f3d07f30595efcd8b3fc"
+  },
+  {
+    "path": "controller/sounds/src/chorale/text.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/sounds/src/chorale/text.rs",
+    "sha256": "69b1f46b6a507597e7682d076238f714478cec9bbcaf7d554e139801f6954e94",
+    "release_sha256": "3442975227291eb760dc0dba56b2f250b91a63a8a0bd0570232e9993c8ab7223"
+  },
+  {
+    "path": "controller/sounds/src/lib.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/sounds/src/lib.rs",
+    "sha256": "addc03b4a6ebdf69bbafadc596afa9c0c5d697b62f5eda0c111f970855c47c43",
+    "release_sha256": "7660b1b660cd70544645d7b05021d50a7b7e2dfad46f5fc7d5242af867de0005"
+  },
+  {
+    "path": "controller/sounds/src/main.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/sounds/src/main.rs",
+    "sha256": "32d9d186cc95a4c4b8350420b0eae7fba521be5edf6b9bbb1c9d04e08587b8e9",
+    "release_sha256": "c19a5c2bcfce0e1bbc53a3d3b39e012c160f83c717624e7d9a9ed1c741dc66a9"
+  },
+  {
+    "path": "controller/sounds/src/personality.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/sounds/src/personality.rs",
+    "sha256": "4715be05bfd3de0a727e37489cdef4c9d9d494d4101403fe177aee3f38b7651b",
+    "release_sha256": "17f738ab3940ff084a808c61aa5e76e6e7e4f4e0c1fea9323fd0daa090a6c0cd"
+  },
+  {
+    "path": "controller/sounds/src/rng.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/sounds/src/rng.rs",
+    "sha256": "c7b992e6954ebe56d164f7dacca8ce45b692558a712523c7be35c0797da93503",
+    "release_sha256": "d697f7b2e318add8547c22360f94bf8be638e0513f69b6847e7cb20c307122be"
+  },
+  {
+    "path": "controller/sounds/src/stream.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/sounds/src/stream.rs",
+    "sha256": "cbc4756e8939a75e743d3bd85447c6ef7fa52bdf472eeb4f45a811d6333592f4",
+    "release_sha256": "4adcccd524477659b368fde8d44adef36f9fdb7e8495bb23752ef9700513b564"
+  },
+  {
+    "path": "controller/sounds/src/synth.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/sounds/src/synth.rs",
+    "sha256": "d37c0c1bc27fde19e43f243790806882f324e9ffcfd0ec611eb9929f1845cec6",
+    "release_sha256": "2cff1e97cac3ae16d6d384ecd25b709a81937654942df2fee5c572b89818b4c6"
+  },
+  {
+    "path": "controller/sounds/src/voices.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/sounds/src/voices.rs",
+    "sha256": "ea633fe2b968024fcaba7d4ff66c673eb118446a8ae7eb439ee4b34b886a2a67",
+    "release_sha256": "05374c5c557bfd76b7e7c04fadeaf45ff2a9e2d3af70233d2f9e0c99e28ced07"
+  },
+  {
+    "path": "controller/test-support/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/test-support/Cargo.toml",
+    "sha256": "9722792c44afe42314ae2f804068f79d7a4cb39a89b343b9451a87a6dd626812",
+    "release_sha256": "1e92f5852f5354cacd4195c46037b17ed3bbb7ca6fd04e38727c9cbc8b509d0e"
+  },
+  {
+    "path": "controller/test-support/examples/fake-release.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/test-support/examples/fake-release.rs",
+    "sha256": "70a462fb63068c7d370c4abb747feb8ffc4c4c1e0bf85bc1699903cfaf4a2cd5",
+    "release_sha256": "81d971a761bad67631e9ea8b4668be305d948b4a52cc921a7dd460e6f99878f5"
+  },
+  {
+    "path": "controller/test-support/examples/systemd-fixture.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/test-support/examples/systemd-fixture.rs",
+    "sha256": "7de354b46335243e6c51f698aad66b71cdd010ecb3d8fb7c943285bafdd447f7",
+    "release_sha256": "39eebd8f2cfa0ac434c184a593393ce82062332a95b26cf1034a5ae1143abd2a"
+  },
+  {
+    "path": "controller/test-support/src/lib.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/test-support/src/lib.rs",
+    "sha256": "00a80425035bbab6bad128c4ed2b3e4d33a1ccf2c3fda4c7c1839b39ae672226",
+    "release_sha256": "5382b6e3636b968971ee03a6d307395d9ce19175a0a6bc14e1997f5db52b557f"
+  },
+  {
+    "path": "controller/tof/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/tof/Cargo.toml",
+    "sha256": "19fe2567eb6e3b541fed5fde9fba2f2c8de9eee94c94fe68056e94efe3c3894c",
+    "release_sha256": "7221c1ae7964df1d134be510242b016096e28a937794d1f20f2f2c145881f57f"
+  },
+  {
+    "path": "controller/tof/build.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/tof/build.rs",
+    "sha256": "913da92b1215a7f277999c3ddc6170827b49f1299de1501317a645a6229110bf",
+    "release_sha256": "d07e5a7a001425450c65fd6668bd838f0da65846780f5f7e5612fac39dd13742"
+  },
+  {
+    "path": "controller/tof/src/lib.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/tof/src/lib.rs",
+    "sha256": "5c8e6494803a0a0301c014afcb2b872a20d381b1ca196d19b9d27ae553700a0b",
+    "release_sha256": "6ec6bf7ebd69d5d9713a08215075a1e0e2c2e32bd6fc6424ef2a6a153488c201"
+  },
+  {
+    "path": "controller/tof/src/main.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/tof/src/main.rs",
+    "sha256": "fd634db40a5f6efec458a1c829bd49383425c28152e02274a097328640a2eeb1",
+    "release_sha256": "84c9381865abcd22f7aed488fb9b07a6a8f9e99b2206ce09c5ee78f8706f8123"
+  },
+  {
+    "path": "controller/tof/src/sensor.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/tof/src/sensor.rs",
+    "sha256": "23c41fbef6692a6bcd5493ab9e6f3d746f99e9669ea619d5976c68449294c914",
+    "release_sha256": "809382a79afa448f27cc956fb66a56d86d0cf88101c7e8ae2c7440f27ccaaf17"
+  },
+  {
+    "path": "controller/tof/src/status.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/tof/src/status.rs",
+    "sha256": "631eb82a0a648176af5c4811eee6a9675b64120472dca568a610a09e56d745c0",
+    "release_sha256": "7f464e6fb541cc77c07008f2e49d51f078d3997d4058c4dab75903e6b7855997"
+  },
+  {
+    "path": "controller/tof/vendor/LICENSE.txt",
+    "source": "tools/soma_continuous/runtime/tof/vendor/LICENSE.txt",
+    "sha256": "bdc7b0f98db4846279336431024c49a01d578a2ea1d19ec68797bbe33e718d2d",
+    "release_sha256": "d5a162f3eaf2b7b6762f00700017cae5695ebbdce7932fead8316448baafd9c1"
+  },
+  {
+    "path": "controller/tof/vendor/platform.c",
+    "source": "tools/soma_continuous/runtime/tof/vendor/platform.c",
+    "sha256": "41d7f8a154eaa241f8c450151062bd02b2c3bb62e6046f68a6268c2905bb88e1",
+    "release_sha256": "b85b7e04e3a25308430d64675598319643b272f192fb76b0724109ee0b1a442c"
+  },
+  {
+    "path": "controller/tof/vendor/probe.c",
+    "source": "tools/soma_continuous/runtime/tof/vendor/probe.c",
+    "sha256": "4bc6c82f1076be72be8f9c1b935600fd6ec1ba85966c4e60141d3649ef19f70b",
+    "release_sha256": "7e9a8f41b2785cb3c1ad73d23b044f59ae8662e4c859c9468cad5c219592c32d"
+  },
+  {
+    "path": "controller/tof/vendor/vl53l5cx/platform.h",
+    "source": "tools/soma_continuous/runtime/tof/vendor/vl53l5cx/platform.h",
+    "sha256": "b46bbd5d92d7f321773cfada2f4dd2d61b809463d61a58da475560338bdca49f",
+    "release_sha256": "d08c4877dc41186fd3dfcf38360e07fdbd56a9b176a1b0bebe7d87de6dea3083"
+  },
+  {
+    "path": "controller/tof/vendor/vl53l5cx/shim.c",
+    "source": "tools/soma_continuous/runtime/tof/vendor/vl53l5cx/shim.c",
+    "sha256": "3f81227a21772da6f1b65e6b0d2c80dbac20d1a91bbfe2299172c3a784358071",
+    "release_sha256": "fe4d6e3c6031dd917aad8d439af26bbe4f3023b58ca3f50152c63a284094fc08"
+  },
+  {
+    "path": "controller/tof/vendor/vl53l5cx/vl53l5cx_api.c",
+    "source": "tools/soma_continuous/runtime/tof/vendor/vl53l5cx/vl53l5cx_api.c",
+    "sha256": "9342465cdb16459ca84cb73f6eeccd9a59d848f8ba11734307897991eba378c5",
+    "release_sha256": "2f7166891f405f102c7f2c0b987160c196ab6a2fcc7af98cd54979bee8e427de"
+  },
+  {
+    "path": "controller/tof/vendor/vl53l5cx/vl53l5cx_api.h",
+    "source": "tools/soma_continuous/runtime/tof/vendor/vl53l5cx/vl53l5cx_api.h",
+    "sha256": "38001f5c72785eeecb1a908622ef7f4dc08fdce3fa485b62f9a35a3cd4363bb7",
+    "release_sha256": "49438c5f892d690b34229290b64990dd7aa96b1b51fe588be06eef6c46a486b3"
+  },
+  {
+    "path": "controller/tof/vendor/vl53l5cx/vl53l5cx_buffers.h",
+    "source": "tools/soma_continuous/runtime/tof/vendor/vl53l5cx/vl53l5cx_buffers.h",
+    "sha256": "597889d0a23fd5a86bbdfd303daedafd7e31772a4c43633f94d38d4fb13d234f",
+    "release_sha256": "c4e2b6738dfc9bb313020ce550cfbe7a60137e8ebc73f6957700d54e08864853"
+  },
+  {
+    "path": "controller/tof/vendor/vl53l8cx/platform.h",
+    "source": "tools/soma_continuous/runtime/tof/vendor/vl53l8cx/platform.h",
+    "sha256": "36b35e78990736441641900332f2b82fd6f599604e0d9a8e4bcf2b95bc45dcde",
+    "release_sha256": "2c5638b1e4dc6168d9394538f34a0fff566fd0e3afd095b16912641c9d9e2008"
+  },
+  {
+    "path": "controller/tof/vendor/vl53l8cx/shim.c",
+    "source": "tools/soma_continuous/runtime/tof/vendor/vl53l8cx/shim.c",
+    "sha256": "fbe7b36cc9374d01fa2a38178be1cafeb2fde3ddfff61c963165d9b7b19c6904",
+    "release_sha256": "b11c69812e851c9e9ce36e0297baf54ac4b29ab3a802d22bf71b8b3e84c52023"
+  },
+  {
+    "path": "controller/tof/vendor/vl53l8cx/vl53l8cx_api.c",
+    "source": "tools/soma_continuous/runtime/tof/vendor/vl53l8cx/vl53l8cx_api.c",
+    "sha256": "eb7d2e03e6be41fd7df60cb56f16bda8403d2937328e71716f1c00a7704ddb0a",
+    "release_sha256": "c036ad41c1f85d64935aab3244f920af9add290206ebcf3d2d10afa819c5469a"
+  },
+  {
+    "path": "controller/tof/vendor/vl53l8cx/vl53l8cx_api.h",
+    "source": "tools/soma_continuous/runtime/tof/vendor/vl53l8cx/vl53l8cx_api.h",
+    "sha256": "246712f488ec782049b3802bf37d86407694d2d755b4dfe6ed563e08d1ad8c45",
+    "release_sha256": "1515b53bc8d8aa5938a7809a32b70d2212c28cdc4b07109ed35a5d9c78eeaa12"
+  },
+  {
+    "path": "controller/tof/vendor/vl53l8cx/vl53l8cx_buffers.h",
+    "source": "tools/soma_continuous/runtime/tof/vendor/vl53l8cx/vl53l8cx_buffers.h",
+    "sha256": "a079e954216874d0dbfec5138b3fd6316d234a4584e084a33190f994b8dc3a7d",
+    "release_sha256": "392721459d81bd901d19809f6b03725f88826e8eff94854a36956cf8d5a9998a"
+  },
+  {
+    "path": "controller/updater/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/Cargo.toml",
+    "sha256": "7e99e93d81ca1b98da276594f9a0108f6fe15c0c5b4918445d07291ad2db9e5a",
+    "release_sha256": "62f03b67c1b7854f4b12bedebda46bdf3e7da455b60adb8161e5bc6fb0b10033"
+  },
+  {
+    "path": "controller/updater/src/config.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/config.rs",
+    "sha256": "e923add89e0ac74a50c4e6d3e7ccc3e49018124caef15d16c2e6d0ab6b0fd89e",
+    "release_sha256": "f11cdb56f60bebc0d438ad10a9afd282f97385f4454d21af62df76a2bd44bb38"
+  },
+  {
+    "path": "controller/updater/src/engine.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/engine.rs",
+    "sha256": "4770076f1ff6c6854c3ed210c66f1a2829c50297c683d835ebccd55928e6f0e4",
+    "release_sha256": "f971351816c55a557e8b64a203431de410fd6740e591d07eacd683673b74204e"
+  },
+  {
+    "path": "controller/updater/src/faults.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/faults.rs",
+    "sha256": "bac0b3faccbb024de7b259d6b342f4cf6806e3a1a55686b707b59b3115e8ecf8",
+    "release_sha256": "f12eb5cd3e3ad69074f5ffe7ee6069a0ef29d792c9a92f610e0f785e2747f9e0"
+  },
+  {
+    "path": "controller/updater/src/fsutil.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/fsutil.rs",
+    "sha256": "39adb3246568547cae325ea679b288f38908c186a758918adedc39b94f0d86f9",
+    "release_sha256": "cfb64e8c2020fcee7909b09f7486a5f226f14c9dee9f17962a9981a4cb8d27f3"
+  },
+  {
+    "path": "controller/updater/src/hooks.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/hooks.rs",
+    "sha256": "1bce7008d5d6f200143836b1b727fc3cc853ab7843257e1c9a71f53d1585ee2d",
+    "release_sha256": "82e512e9a8f0bf2e1e48300855576975881fba8880837fc398218a3706a43372"
+  },
+  {
+    "path": "controller/updater/src/ipc.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/ipc.rs",
+    "sha256": "3bddd9eed04ddca4ee8e50ef873446bea3e0d0335bc0ced56cc12a62a232135d",
+    "release_sha256": "53580767df213d6cc8b11868d6b41c5a44102d238b54275cc7abe2b77b9482c7"
+  },
+  {
+    "path": "controller/updater/src/journal.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/journal.rs",
+    "sha256": "7f5d13fa2c36375eff50f15929db24ebbfb5b759d13199f1abe092bc53be752e",
+    "release_sha256": "1fef2466d1bd46b5a8e451244fd9458562bd3f85e53204a2886be6e0783cb5ae"
+  },
+  {
+    "path": "controller/updater/src/lib.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/lib.rs",
+    "sha256": "b812722e65c0c457f94e0860176410f99fa8b6b6a3b9f5bc7a116c616ffa5450",
+    "release_sha256": "98d5cc29901f94d641dd960cfd15ffe7282bce90cf3972dede4f0f2cf58762ce"
+  },
+  {
+    "path": "controller/updater/src/main.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/main.rs",
+    "sha256": "20f6dadfa2ae1c68f189af0c8f22ca112084614a1d035aac0966c563936aefca",
+    "release_sha256": "dfacaf34ecae164d96e10b4eb1f36650541cf5f785bcc19a825a72dd6b801a01"
+  },
+  {
+    "path": "controller/updater/src/manifest.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/manifest.rs",
+    "sha256": "d8f25f2fd75f4889f8f0501368e9578bc8cecef7ac0a1b1af62b815fc26674f4",
+    "release_sha256": "3d4622b31e25e30d693e9f841c1b08e21ba7e1463ccc3794e113a5e8ef7e175d"
+  },
+  {
+    "path": "controller/updater/src/orphan.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/orphan.rs",
+    "sha256": "7ff26156eafe545af70a8ff6277dda66c27366edd7bfaed0c35efb4c419101c1",
+    "release_sha256": "0e31a8e142e9d72e35bc91862c5c94d59b6abfe2df95ce3c39febf59b91f440a"
+  },
+  {
+    "path": "controller/updater/src/preflight.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/preflight.rs",
+    "sha256": "b2a930493ee179168d18a35ffc9b277787a77865ae05b0600bafef846a0e7b78",
+    "release_sha256": "c0cce867e98c4c88109022b6728d080718f49c9cb298d0eabf233ce8342c03f7"
+  },
+  {
+    "path": "controller/updater/src/reconcile.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/reconcile.rs",
+    "sha256": "794197a502e7ad886a0131997e044ff05bba8e99d77798ac95207f05621b3b24",
+    "release_sha256": "64ae4ac5580dde099e4c7e51a174e63d551540be795556b72776267724e9a38c"
+  },
+  {
+    "path": "controller/updater/src/robot.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/robot.rs",
+    "sha256": "c761bfea25c365abea9a97b2338b62cd06a38163304c138e81497d62ba1b71c0",
+    "release_sha256": "caaaaff7b304dd800ec3230e17c3825edcbc26453855336e4c1ecce63407edee"
+  },
+  {
+    "path": "controller/updater/src/source/github.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/source/github.rs",
+    "sha256": "beca09ae356fa4449638c143cfb81a35069d0c4816c88b1e36636e42316faa98",
+    "release_sha256": "91aba1d6baec248418591805de1476522f0679a6fe537ff5c88378812eed5c46"
+  },
+  {
+    "path": "controller/updater/src/source/hf_hub.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/source/hf_hub.rs",
+    "sha256": "6a8b1165aeef9cd2ad9ab404b28fa7cf0b68917ab00734d68b33c42851b1586a",
+    "release_sha256": "c41313e9875baf1a793022894c7de0c6a18f24743a4071c22095fb506f60e9a8"
+  },
+  {
+    "path": "controller/updater/src/source/http.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/source/http.rs",
+    "sha256": "832ce23e7614cc5460738c668c6c549ad4985589ed7117e30399cfd45b07e7a7",
+    "release_sha256": "1a18f5bb37e73aed95e45a7ebb8eecd6aa97b286771e30e3263b81e692d44ada"
+  },
+  {
+    "path": "controller/updater/src/source/local.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/source/local.rs",
+    "sha256": "15e608d3dc9e536d090a5f9c43dcd45cf5f222df8cbd6387b489fb93f6413db9",
+    "release_sha256": "1c2f19cd514a925539c0b842a6a77fd6d3904a34f56f60ee837f998cd96df498"
+  },
+  {
+    "path": "controller/updater/src/source/mod.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/source/mod.rs",
+    "sha256": "1c09facbf3d0b8726ceb91f07d73b62629e0af08f38b108a0522bb12adbd467b",
+    "release_sha256": "61c554a958aaa197a3ef5c4deb69c7e21429c71b5b0fce1b8839fd8306a44cfa"
+  },
+  {
+    "path": "controller/updater/src/spawn.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/spawn.rs",
+    "sha256": "18263df01089e8eae409319201e9f276aa6546377b68c4946d9090549b15e76e",
+    "release_sha256": "23c074e4e8ae4834a1aadfa773aecefa0d9cdca34b69301ad86c6650b645bd45"
+  },
+  {
+    "path": "controller/updater/src/store.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/store.rs",
+    "sha256": "f52d7bf43c21f062be4394951fe0e3c652ade0f2979a32f33886b94e27eddb45",
+    "release_sha256": "fa4f80e79b619da18a7526cfff6e6b5c9c11b9f95deff5339d73364ba7e4791e"
+  },
+  {
+    "path": "controller/updater/src/transcript.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/transcript.rs",
+    "sha256": "a5bad5dfb2ad23b34c53777ae15158ee1631c64193b35606b5ece1db082078da",
+    "release_sha256": "79f1f4dcb575a21189a2119c2428b6bbbf07c45f40fb0145692cb28601c0fa08"
+  },
+  {
+    "path": "controller/updater/src/verify.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/src/verify.rs",
+    "sha256": "71ab7542788fbb838bb1577546b5c139c817345401c796a0001f81441bb7bb68",
+    "release_sha256": "3ca3296edd8f49aa16a7035b8f0cc0e80f0d2644d059b8cbb7c22e357145071e"
+  },
+  {
+    "path": "controller/updater/tests/apply.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/tests/apply.rs",
+    "sha256": "304384038991979a70db1a97e703c7ae86bf2f09fbb9e81ddba65ec0103a28b9",
+    "release_sha256": "aea550ac7aeb40bb3e7087127f859692de353079aede80679043cea5f9db0002"
+  },
+  {
+    "path": "controller/updater/tests/download.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/tests/download.rs",
+    "sha256": "be91b24b866b32dd780c6f1b9d5eec587fd24976d6c4d8a5ad6ee0ad06803dd3",
+    "release_sha256": "fc154908f3318503a481b1728c32b0fde070bff069a96337c2b6fd85419e6e96"
+  },
+  {
+    "path": "controller/updater/tests/install.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/tests/install.rs",
+    "sha256": "20a863bf70dd9eb4e6f24f492fabc6b3a9f873a3439b001547292bc3f1e24176",
+    "release_sha256": "cb31f20786ad766fa816b5546f628194b42673068ba889288cc4c1fb56296153"
+  },
+  {
+    "path": "controller/updater/tests/ipc.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/tests/ipc.rs",
+    "sha256": "7773e9bf1444253d3857e04ee6a75751a0a470046b7b63b34c848bf8767209f4",
+    "release_sha256": "5b841250a7844d833fcabeb299e44ed8614edeaef274da7b8178608a1c737163"
+  },
+  {
+    "path": "controller/updater/updater.example.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/updater/updater.example.toml",
+    "sha256": "3a7975e9c8bc4f2f610575085376986fa40f9b68687723cce1225e305d21ddb2",
+    "release_sha256": "f755e8ba6cfd4ac101e9eef4a4d8907a3808efc23198114caa549a891361b1e0"
+  },
+  {
+    "path": "controller/vendor/bisync/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/vendor/bisync/Cargo.toml",
+    "sha256": "6a4e5d52773a202a58777b61d70cb754bd58e5ac66e73afc7edbf45c228f9c74",
+    "release_sha256": "bbd01f3d8f45a6756495c43ad2471c4b3c41f9b8a60788848fa3bc5b7904a65e"
+  },
+  {
+    "path": "controller/vendor/bisync/src/lib.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/vendor/bisync/src/lib.rs",
+    "sha256": "a1d4eb58cd011503267059815e3c07fc65cee8269775ea00678e110f6552a57c",
+    "release_sha256": "56d03c1766a720f28f36587d0a766c40f2517ace2db5966e541810022c883136"
+  },
+  {
+    "path": "controller/webd/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/webd/Cargo.toml",
+    "sha256": "ac798499f3489882e0228eb4dbb2c50c675145f441fc066934261888f5292588",
+    "release_sha256": "b2a3fdc6eeb0b7d4c1665351429de3b13ef761dfc775826b09d4272700cb0d15"
+  },
+  {
+    "path": "controller/webd/src/logs.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/webd/src/logs.rs",
+    "sha256": "957f25b15efcfcaed77b4a2bb498d5a9f8e51ec6401e0b2dae655d22ab2f39c5",
+    "release_sha256": "b9013e95acfc7662ece7e755a3b41c2ff3ba89e0f021a42e1293874a54c20067"
+  },
+  {
+    "path": "controller/webd/src/main.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/webd/src/main.rs",
+    "sha256": "56f4f358cfb06ede12e374b387e6ea970dc88af83549432e743ba2346b968290",
+    "release_sha256": "e577d186fd7223a41680a04001f3b44bf51328c2a9060a1e8b3f3ac23252dd38"
+  },
+  {
+    "path": "controller/webd/web/app.js",
+    "source": "tools/soma_continuous/runtime/webd/web/app.js",
+    "sha256": "e807a8150d66b8b5c7844ccd68140d1a44ca82663725b00c3240333961687be9",
+    "release_sha256": "2b459ef6aa1086c502ad03f9f26ed2d07a4da68c6e51efd4ef4c84dbf38c3954"
+  },
+  {
+    "path": "controller/webd/web/calibrate.html",
+    "source": "tools/soma_continuous/runtime/webd/web/calibrate.html",
+    "sha256": "64579c38eb24843d0661e49e2635871fc2aa0069c4df21379e2342b6bc7b9f8f",
+    "release_sha256": "eaf99afafc24157acf234f069489b72e7da33c722197a46965b0963bee7bb7eb"
+  },
+  {
+    "path": "controller/webd/web/calibrate.js",
+    "source": "tools/soma_continuous/runtime/webd/web/calibrate.js",
+    "sha256": "76f275f58d0a6f049e47cd1fe7da81a3f3c62c20fd16b24e20f01fe3ef1f9da8",
+    "release_sha256": "b30a1c3733cecd09fc91ac194432348e96dd5083871e1651a40efcc9bd6c96ac"
+  },
+  {
+    "path": "controller/webd/web/index.html",
+    "source": "tools/soma_continuous/runtime/webd/web/index.html",
+    "sha256": "ba505b31002f4764e55ae58502b9b16169d1c7a52d190b4d70b9345e74195e3c",
+    "release_sha256": "eca0d75062e5f3610952c4d5515c03b2c3244b8db58093f518d744807bc8c066"
+  },
+  {
+    "path": "controller/webd/web/logs.html",
+    "source": "tools/soma_continuous/runtime/webd/web/logs.html",
+    "sha256": "173d4d23be2f535173fa7ec25cd7d0e1d846ee24bca4019f5b4bc37786b63291",
+    "release_sha256": "d7b21992c34ec22d29349bda23299aece5ff59fc7c4f027b772fcd6e326d0d43"
+  },
+  {
+    "path": "controller/webd/web/logs.js",
+    "source": "tools/soma_continuous/runtime/webd/web/logs.js",
+    "sha256": "b22b9498bdece4b73a7f6a347a07f0a24b6d8652506546db6e2bc18c977e81ff",
+    "release_sha256": "6bddc2f16c848cba5a8dcfdbb343b0dacc9d1b73e071916b341cc1815bd22cca"
+  },
+  {
+    "path": "controller/webd/web/servo.html",
+    "source": "tools/soma_continuous/runtime/webd/web/servo.html",
+    "sha256": "f33c7e259a699370379ee2dc3af598b398fda8df6f60ab359d0e8a01a166190f",
+    "release_sha256": "c833da24f489143bdb16911e7f943418484cdf54a93959fbebccf1220cc9a788"
+  },
+  {
+    "path": "controller/webd/web/servo.js",
+    "source": "tools/soma_continuous/runtime/webd/web/servo.js",
+    "sha256": "169308ec0f42603268316225530861f82bac62257d31f6f50ef373ac15f33458",
+    "release_sha256": "de87ab9eca8d571fe7d308f3f537f8335b0f2e59f2d825c655d333a4d7ec1113"
+  },
+  {
+    "path": "controller/webd/web/style.css",
+    "source": "tools/soma_continuous/runtime/webd/web/style.css",
+    "sha256": "b50c9e6ea73146488cf2c211c680591aaf938a4bb0e8eb618782e6c0319c7453",
+    "release_sha256": "87a1321f6ca4f47e78f08717cb2d3d4cda614fcef3a0ee42a634c79bb0907a6e"
+  },
+  {
+    "path": "controller/xtask/Cargo.toml",
+    "source": "tmp/duck1-p15-board-source-20261212/xtask/Cargo.toml",
+    "sha256": "bbb52bfdf5369ed55761f4456ebc90f6aa06eb616e14dc6694f96707e9cb6083",
+    "release_sha256": "76a4f5de0a761eb6ca496f9e3e360091931d4e46b719f06e1c965a2bd4a6b58c"
+  },
+  {
+    "path": "controller/xtask/src/main.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/xtask/src/main.rs",
+    "sha256": "31b6b14136b179808a1100d1b327c56a1d0c6d1885cf70296bc94f9d8c239ea3",
+    "release_sha256": "b331aee047af83c6adf621dc8fbe1eda7a8ad4850a91124d6983088ae2f1bd89"
+  },
+  {
+    "path": "controller/xtask/tests/artifact.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/xtask/tests/artifact.rs",
+    "sha256": "7aeee842efe4038db6b1ef2859f37ba03c0ab84a9e749f0c59d5b1a3aebac1b9",
+    "release_sha256": "c719a81b44e01192246be9fcb109885cb8f57545b0a2239b083a155aa2a67fb1"
+  },
+  {
+    "path": "controller/xtask/tests/rescue.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/xtask/tests/rescue.rs",
+    "sha256": "d69bc2af9b1b415a155535424e133a339370e172dd52a1e29ca202bfc13115e2",
+    "release_sha256": "863f620f5afa9938eccbbb78f2ec7a1534c6e18981e23885f984e3b559fd99a1"
+  },
+  {
+    "path": "controller/xtask/tests/sideload.rs",
+    "source": "tmp/duck1-p15-board-source-20261212/xtask/tests/sideload.rs",
+    "sha256": "75a3cf43127b291477b6283bb37e77b0b82f895e96e7b8ebae1d2b3bbedcced3",
+    "release_sha256": "ebc31c945615cb2d40b86ee10d2d894aa9b44f404acc403b96cb0c44238f5c76"
+  },
+  {
+    "path": "policies/base/README.md",
+    "source": "tools/upstream/microduck/policies/README.md",
+    "sha256": "a5367c3c0f42e9cdb04b39962bbbbcd8480e7fc8148694a61200ed79e2ac64ac",
+    "release_sha256": "8445d1082b334a0980db76aae0eaaf6d6631e015a183e4658a7c7d0718a55177"
+  },
+  {
+    "path": "policies/base/alpha_ground_pick.onnx",
+    "source": "tools/upstream/microduck/policies/alpha_ground_pick.onnx",
+    "sha256": "ffbf5109982ff999b0ba53afe86b9ae731bbec679d67fb7f8ab4c52152c88872",
+    "release_sha256": "ffbf5109982ff999b0ba53afe86b9ae731bbec679d67fb7f8ab4c52152c88872"
+  },
+  {
+    "path": "policies/base/alpha_sitstand.onnx",
+    "source": "tools/upstream/microduck/policies/alpha_sitstand.onnx",
+    "sha256": "c6c40e35e726eabd803d633e090d112994f469921152448367953fbaf9799bc8",
+    "release_sha256": "c6c40e35e726eabd803d633e090d112994f469921152448367953fbaf9799bc8"
+  },
+  {
+    "path": "policies/base/alpha_stand.onnx",
+    "source": "tools/upstream/microduck/policies/alpha_stand.onnx",
+    "sha256": "1569268713e40deea795dd2922dba50d3621e15a872855408b6b1b125b1c094b",
+    "release_sha256": "1569268713e40deea795dd2922dba50d3621e15a872855408b6b1b125b1c094b"
+  },
+  {
+    "path": "policies/base/alpha_walking.onnx",
+    "source": "tools/upstream/microduck/policies/alpha_walking.onnx",
+    "sha256": "e36332d383997d51401897734cd3e79cf5038406feddb18b4d57ecfb141daa6c",
+    "release_sha256": "e36332d383997d51401897734cd3e79cf5038406feddb18b4d57ecfb141daa6c"
+  },
+  {
+    "path": "policies/base/ball_kick_left.onnx",
+    "source": "tools/upstream/microduck/policies/ball_kick_left.onnx",
+    "sha256": "d6928284dccd3dd61e08bf2f760effa74309fbefd97b2b31afb2a60f526d196a",
+    "release_sha256": "d6928284dccd3dd61e08bf2f760effa74309fbefd97b2b31afb2a60f526d196a"
+  },
+  {
+    "path": "policies/base/ball_kick_right.onnx",
+    "source": "tools/upstream/microduck/policies/ball_kick_right.onnx",
+    "sha256": "147a32c388c6b19111b3ac3b550a9a6dc8b8bf267118af4d8c3712522eedb5af",
+    "release_sha256": "147a32c388c6b19111b3ac3b550a9a6dc8b8bf267118af4d8c3712522eedb5af"
+  },
+  {
+    "path": "policies/base/roller.onnx",
+    "source": "tools/upstream/microduck/policies/roller.onnx",
+    "sha256": "cf05651d2708a2f9364212e86b866c97a70ace8131c492500105e8f28bf99afd",
+    "release_sha256": "cf05651d2708a2f9364212e86b866c97a70ace8131c492500105e8f28bf99afd"
+  },
+  {
+    "path": "policies/base/roller_crouch.onnx",
+    "source": "tools/upstream/microduck/policies/roller_crouch.onnx",
+    "sha256": "a1a084be240469c76ac9d3fa44d4792f16d4b1da60398b3ecd3cfc5e2244d990",
+    "release_sha256": "a1a084be240469c76ac9d3fa44d4792f16d4b1da60398b3ecd3cfc5e2244d990"
+  },
+  {
+    "path": "policies/base/roulade.onnx",
+    "source": "tools/upstream/microduck/policies/roulade.onnx",
+    "sha256": "3d60da08fc13f29c1b57f41977aa898132c0d60042100149d8e775affcbca32b",
+    "release_sha256": "3d60da08fc13f29c1b57f41977aa898132c0d60042100149d8e775affcbca32b"
+  },
+  {
+    "path": "policies/flamingo/joy.onnx",
+    "source": "output/duck1_flamingo_r84_trials_20261201/models/joy.onnx",
+    "sha256": "783951c98a745a80994abad3dc18681916648c7012a51dc0fe34732edc3d48c4",
+    "release_sha256": "783951c98a745a80994abad3dc18681916648c7012a51dc0fe34732edc3d48c4"
+  },
+  {
+    "path": "policies/flamingo/settle.onnx",
+    "source": "artifact:duck1-r85-fresh-calibration-20261201/models/r83-original.onnx",
+    "sha256": "9f7e3bcb30cff9b9e000fbe06d5d18e7fe1063d3017fb93cdf6335c34b0b7715",
+    "release_sha256": "9f7e3bcb30cff9b9e000fbe06d5d18e7fe1063d3017fb93cdf6335c34b0b7715"
+  },
+  {
+    "path": "policies/headstand/crown159-delta.onnx",
+    "source": "output/duck1_tumble_20261202/physical-terminal-crown/crown159-delta.onnx",
+    "sha256": "7d6a15340bbb164596f4bc2a521b3a2793cdec20a2847315904724f04755aeec",
+    "release_sha256": "7d6a15340bbb164596f4bc2a521b3a2793cdec20a2847315904724f04755aeec"
+  },
+  {
+    "path": "policies/headstand/handstand_db_5000.onnx",
+    "source": "output/duck1_tumble_20261202/physical-terminal-crown/handstand_db_5000.onnx",
+    "sha256": "d8bc24da4ca5585963e1ac2a4dbde9704f64bd38a26ff5f82f8c82630a2381b2",
+    "release_sha256": "d8bc24da4ca5585963e1ac2a4dbde9704f64bd38a26ff5f82f8c82630a2381b2"
+  },
+  {
+    "path": "policies/headstand/roulade.onnx",
+    "source": "output/duck1_tumble_20261202/physical-terminal-crown/roulade.onnx",
+    "sha256": "3c54f3b3111cbd1792b8b42943a8ff6aadbb88b2a8c61224cfc5a4a6c88a6240",
+    "release_sha256": "3c54f3b3111cbd1792b8b42943a8ff6aadbb88b2a8c61224cfc5a4a6c88a6240"
+  },
+  {
+    "path": "policies/headstand/transition133.onnx",
+    "source": "output/duck1_tumble_20261202/physical-terminal-crown/transition133.onnx",
+    "sha256": "365fff2f06fe7bf1303c2b9c0b85edb969edc10653d4d660bb28fbbf1c1ec39d",
+    "release_sha256": "365fff2f06fe7bf1303c2b9c0b85edb969edc10653d4d660bb28fbbf1c1ec39d"
+  },
+  {
+    "path": "policies/headstand/transition159-delta.onnx",
+    "source": "output/duck1_tumble_20261202/physical-terminal-crown/transition159-delta.onnx",
+    "sha256": "4625841881f42375b2522223809b20c3c8e19797d82b332c68ab0a88bbacf2a3",
+    "release_sha256": "4625841881f42375b2522223809b20c3c8e19797d82b332c68ab0a88bbacf2a3"
+  },
+  {
+    "path": "policies/hop/c1.onnx",
+    "source": "output/replica-hop-finetune-20261208/replica-hop-finetune-c1/candidate.onnx",
+    "sha256": "056af887e4723b0321d816c81903d62338549d9f39064957153d9aa19fcd6e92",
+    "release_sha256": "056af887e4723b0321d816c81903d62338549d9f39064957153d9aa19fcd6e92"
+  },
+  {
+    "path": "policies/hop/c7.onnx",
+    "source": "output/replica-hop-c7-deployment-20261211/c7.onnx",
+    "sha256": "e12d5893340878ff654e4e127b690d834cf55d72a79158628001108b42b16b00",
+    "release_sha256": "e12d5893340878ff654e4e127b690d834cf55d72a79158628001108b42b16b00"
+  },
+  {
+    "path": "policies/hop/original.onnx",
+    "source": "output/replica-hop-c1-heading-20261208/replica-hop-c4-review/reference.onnx",
+    "sha256": "ddc7f7a0221b5c3e0cfa1d7cc392bba3e270a348b9cf21d66bef3cd7eff37bca",
+    "release_sha256": "ddc7f7a0221b5c3e0cfa1d7cc392bba3e270a348b9cf21d66bef3cd7eff37bca"
+  },
+  {
+    "path": "policies/march.onnx",
+    "source": "output/xgo_march_feedback_20261206/package/march_refined.onnx",
+    "sha256": "ab35348485001b046db79cfbfab52fbb0b8dda103e7604d33de8b4f2767c38c6",
+    "release_sha256": "ab35348485001b046db79cfbfab52fbb0b8dda103e7604d33de8b4f2767c38c6"
+  },
+  {
+    "path": "policies/repaired/ground_pick.onnx",
+    "source": "output/duck1_pick_mouth_repair_20261203/models/ground_pick.onnx",
+    "sha256": "b14e3a8b56ddbb8d2d831e727774a168c8f5b00194e3e431ae7593a840498c69",
+    "release_sha256": "b14e3a8b56ddbb8d2d831e727774a168c8f5b00194e3e431ae7593a840498c69"
+  },
+  {
+    "path": "policies/repaired/kick_right.onnx",
+    "source": "output/duck1_pick_mouth_repair_20261203/models/kick_right.onnx",
+    "sha256": "31ce29f29a76ebb933646406a5e6e5a55b151d518e9a50c635339467fd68f5f2",
+    "release_sha256": "31ce29f29a76ebb933646406a5e6e5a55b151d518e9a50c635339467fd68f5f2"
+  },
+  {
+    "path": "policies/repaired/roulade.onnx",
+    "source": "output/duck1_pick_mouth_repair_20261203/models/roulade.onnx",
+    "sha256": "3c54f3b3111cbd1792b8b42943a8ff6aadbb88b2a8c61224cfc5a4a6c88a6240",
+    "release_sha256": "3c54f3b3111cbd1792b8b42943a8ff6aadbb88b2a8c61224cfc5a4a6c88a6240"
+  },
+  {
+    "path": "policies/repaired/sitstand.onnx",
+    "source": "output/duck1_pick_mouth_repair_20261203/models/sitstand.onnx",
+    "sha256": "1c94934c6421ec72ed48079cea74966868a7a59f7d732e0207d0f7bdaeed3c50",
+    "release_sha256": "1c94934c6421ec72ed48079cea74966868a7a59f7d732e0207d0f7bdaeed3c50"
+  },
+  {
+    "path": "policies/repaired/stand.onnx",
+    "source": "output/duck1_pick_mouth_repair_20261203/models/stand.onnx",
+    "sha256": "783951c98a745a80994abad3dc18681916648c7012a51dc0fe34732edc3d48c4",
+    "release_sha256": "783951c98a745a80994abad3dc18681916648c7012a51dc0fe34732edc3d48c4"
+  },
+  {
+    "path": "policies/repaired/walk.onnx",
+    "source": "output/duck1_pick_mouth_repair_20261203/models/walk.onnx",
+    "sha256": "24267be20b81ecfea545512d1832f4c9a49d416dc35fde2314c8505760e99402",
+    "release_sha256": "24267be20b81ecfea545512d1832f4c9a49d416dc35fde2314c8505760e99402"
+  },
+  {
+    "path": "policies/soma-r23/bow/policy.onnx",
+    "source": "output/soma_r23_hardware_20261129/release/bundle/bow/policy.onnx",
+    "sha256": "b2f259dab2a2f470820fc4310cb2499358415855d4f1b3a408cf77762a1a0793",
+    "release_sha256": "b2f259dab2a2f470820fc4310cb2499358415855d4f1b3a408cf77762a1a0793"
+  },
+  {
+    "path": "policies/soma-r23/bow/reference.json",
+    "source": "output/soma_r23_hardware_20261129/release/bundle/bow/reference.json",
+    "sha256": "ca1622e2955748827c13af1100b3b6c68d71052c5894e92f6c709a3e9db08c0c",
+    "release_sha256": "ca1622e2955748827c13af1100b3b6c68d71052c5894e92f6c709a3e9db08c0c"
+  },
+  {
+    "path": "policies/soma-r23/bundle.json",
+    "source": "output/soma_r23_hardware_20261129/release/bundle/bundle.json",
+    "sha256": "8d0ee9d40c1b14cf7a842b7203101597ba1068e86128dc75fe71f20d1f672907",
+    "release_sha256": "762577f5c55702711985f8e4606cc10c18dd354532840250a63d59ad544d7cd4"
+  },
+  {
+    "path": "policies/soma-r23/stand.onnx",
+    "source": "output/soma_r23_hardware_20261129/release/bundle/stand.onnx",
+    "sha256": "783951c98a745a80994abad3dc18681916648c7012a51dc0fe34732edc3d48c4",
+    "release_sha256": "783951c98a745a80994abad3dc18681916648c7012a51dc0fe34732edc3d48c4"
+  },
+  {
+    "path": "policies/soma-r23/step/policy.onnx",
+    "source": "output/soma_r23_hardware_20261129/release/bundle/step/policy.onnx",
+    "sha256": "30f2859544483a3851cd33f6f57c7e5409831822f39928ff2b350e5b66e41016",
+    "release_sha256": "30f2859544483a3851cd33f6f57c7e5409831822f39928ff2b350e5b66e41016"
+  },
+  {
+    "path": "policies/soma-r23/step/reference.json",
+    "source": "output/soma_r23_hardware_20261129/release/bundle/step/reference.json",
+    "sha256": "0f25820cc574db58bebeab57a354d0222f1bd550173f2e7924cfff2cb0ce91b9",
+    "release_sha256": "0f25820cc574db58bebeab57a354d0222f1bd550173f2e7924cfff2cb0ce91b9"
+  },
+  {
+    "path": "policies/tumble.onnx",
+    "source": "output/duck1_tumble_20261202/soft-final/release/tumble.onnx",
+    "sha256": "3d9fb4992edfa2602d0559c71add6a649c7c3a32173b45a2c9e3fa666e40f3fe",
+    "release_sha256": "3d9fb4992edfa2602d0559c71add6a649c7c3a32173b45a2c9e3fa666e40f3fe"
+  },
+  {
+    "path": "tools/duck_autod/avoidance.py",
+    "source": "tools/duck_autod/avoidance.py",
+    "sha256": "ae1ef11610ad70b91b8f35d819d60a760dedd02ee11aa0aa1a4f7eb1796173bf",
+    "release_sha256": "a4887d5353cabe2cd2e1386aa86b042a9b83f46400e861a73c88fc22c6b44e20"
+  },
+  {
+    "path": "tools/duck_autod/behaviour.py",
+    "source": "tools/duck_autod/behaviour.py",
+    "sha256": "e9dc1b44115d90570afeeea49e994949cfc38a55552c4c81c89e97e0fd1655f1",
+    "release_sha256": "917ffee440512641f4a952e0536f284aee025ca4f4aa8d3672e7129e3fd4c4ac"
+  },
+  {
+    "path": "tools/duck_autod/choreography.py",
+    "source": "tools/duck_autod/choreography.py",
+    "sha256": "5f3b1d928cff765a7bce926065ddf79413ba7f157d8ef86486741338164e86b3",
+    "release_sha256": "5f3b1d928cff765a7bce926065ddf79413ba7f157d8ef86486741338164e86b3"
+  },
+  {
+    "path": "tools/duck_autod/cleanup.py",
+    "source": "tools/duck_autod/cleanup.py",
+    "sha256": "282a339362c2d3ea4b6dc6769c385fb80c9cf0c0c5a0eb797e3adfecb68fab9f",
+    "release_sha256": "282a339362c2d3ea4b6dc6769c385fb80c9cf0c0c5a0eb797e3adfecb68fab9f"
+  },
+  {
+    "path": "tools/duck_autod/coexist_patch.py",
+    "source": "tools/duck_autod/coexist_patch.py",
+    "sha256": "8e9e9f5fb9a9a4336ed3d2449e5c08fab8738294507967d09428b896e999a4e0",
+    "release_sha256": "8e9e9f5fb9a9a4336ed3d2449e5c08fab8738294507967d09428b896e999a4e0"
+  },
+  {
+    "path": "tools/duck_autod/control_health.py",
+    "source": "tools/duck_autod/control_health.py",
+    "sha256": "7600ccb4f00692cd5c6e3ac396f51e3c2a738b686eb6581b34a9b04efaf703d5",
+    "release_sha256": "7600ccb4f00692cd5c6e3ac396f51e3c2a738b686eb6581b34a9b04efaf703d5"
+  },
+  {
+    "path": "tools/duck_autod/demo_safety.py",
+    "source": "tools/duck_autod/demo_safety.py",
+    "sha256": "04d8eef6769580941e8e8ac685f89e8f19b4865125017bc7922eac3b19cc5cf1",
+    "release_sha256": "19f69b00435150830f739af033aec57757e385fd8058c04d74f8402011238da7"
+  },
+  {
+    "path": "tools/duck_autod/duck-autod.service",
+    "source": "tools/duck_autod/duck-autod.service",
+    "sha256": "2844939574ed4703d32190434b04e2313cea37d7b057771eb853fa274213d6da",
+    "release_sha256": "2844939574ed4703d32190434b04e2313cea37d7b057771eb853fa274213d6da"
+  },
+  {
+    "path": "tools/duck_autod/full_service.py",
+    "source": "tools/duck_autod/full_service.py",
+    "sha256": "7ba26f23f93094bfa44cc6308d6c8c538d4c5598cfc0dfc9f9c3360adb5e8d5e",
+    "release_sha256": "7ffbf110845555d4284ed7e470ecfc0784c120e501f04f4360fa7c44b7756a5b"
+  },
+  {
+    "path": "tools/duck_autod/gamepad_control.py",
+    "source": "tools/duck_autod/gamepad_control.py",
+    "sha256": "01479484994344ac1afb03eb5a533c5236aafc5f6081add8aae04772f3d3221f",
+    "release_sha256": "a7a955a70d10a87acdb8f42ba5511bdcaedfe5d16660f393f92e11cc567ade1b"
+  },
+  {
+    "path": "tools/duck_autod/index.html",
+    "source": "tools/duck_autod/index.html",
+    "sha256": "9a0f08f27f3e88c3231c2433e638017584cd6cd7d05759f8c5fd11a958473ff6",
+    "release_sha256": "57768d9425681aa2788009a216b42d44ac7e775cb1947786b876624148b4a318"
+  },
+  {
+    "path": "tools/duck_autod/isaac_loop.py",
+    "source": "tools/duck_autod/isaac_loop.py",
+    "sha256": "4d488df962a0984eb7f5b407c83c15552ed9fa0239b9394b67184eea36c31360",
+    "release_sha256": "3dcd00897dd4edbe20810ce9232e21f23623fa6265cc0b51212960c0e1d6a130"
+  },
+  {
+    "path": "tools/duck_autod/isaac_ooa.py",
+    "source": "tools/duck_autod/isaac_ooa.py",
+    "sha256": "c8dfe4f7b2fe6b074f3dd4f7e16445b107b8cce53c3b767b8bc87cd439356cf1",
+    "release_sha256": "1e9f66b3b03bcd8b5da71dfa42a60ea68d2a7daeacf39239e101f5b75823a03b"
+  },
+  {
+    "path": "tools/duck_autod/isaac_ooa_autod.py",
+    "source": "tools/duck_autod/isaac_ooa_autod.py",
+    "sha256": "8acb61e0de80fbe310628c8f49e719ea00cd24afdb8151ba42ddd48356c4c313",
+    "release_sha256": "8acb61e0de80fbe310628c8f49e719ea00cd24afdb8151ba42ddd48356c4c313"
+  },
+  {
+    "path": "tools/duck_autod/isaac_parity_policies.py",
+    "source": "tools/duck_autod/isaac_parity_policies.py",
+    "sha256": "104f4267aaed87cd8bd11c74c0bfcbdcc915380b64bec0f00752fb4c5373b5f6",
+    "release_sha256": "104f4267aaed87cd8bd11c74c0bfcbdcc915380b64bec0f00752fb4c5373b5f6"
+  },
+  {
+    "path": "tools/duck_autod/isaac_single_leg.py",
+    "source": "tools/duck_autod/isaac_single_leg.py",
+    "sha256": "a87e0d088a6a8a17747d31739bfe2c55dd5bc88b37c9fffdcf647b80ea87ab44",
+    "release_sha256": "a87e0d088a6a8a17747d31739bfe2c55dd5bc88b37c9fffdcf647b80ea87ab44"
+  },
+  {
+    "path": "tools/duck_autod/isaac_skills.py",
+    "source": "tools/duck_autod/isaac_skills.py",
+    "sha256": "98e61788de26a4feb6fd6998386004ba2dff6d4cea174ab84d07ef7cfc1ef21b",
+    "release_sha256": "fa769c0dc30a925a0423f04d96a1611efdd236a65344c031152d64fc0690f68a"
+  },
+  {
+    "path": "tools/duck_autod/isaac_validate.py",
+    "source": "tools/duck_autod/isaac_validate.py",
+    "sha256": "06b59ee20b6a104b808da5e4bac67056ad5d79390af2ed37bec9c376a6db30ff",
+    "release_sha256": "4a53d9d4763816bbbd0299fce0d6601094210de54e92f0d84a0a5411063b983f"
+  },
+  {
+    "path": "tools/duck_autod/known_obstacles.py",
+    "source": "tools/duck_autod/known_obstacles.py",
+    "sha256": "ee446904ce76c388ef1f94c04f4be26005aaa24ffba5ab410b2522af1b63aca7",
+    "release_sha256": "c24594ebd438aa307598a1a1d75e7c361bcdda1a797af80d846c3be6f2d6a22a"
+  },
+  {
+    "path": "tools/duck_autod/manual_priority.py",
+    "source": "tools/duck_autod/manual_priority.py",
+    "sha256": "54ad36fced91de1ab4e5449b42592d05df4ec0dd352b33136ca29c299bddb9f8",
+    "release_sha256": "cc3d3fba074990a424234cfd3048e401eb4c30d50adf7b5cbde4f6fc11eb27e0"
+  },
+  {
+    "path": "tools/duck_autod/native/Cargo.toml",
+    "source": "tools/duck_autod/native/Cargo.toml",
+    "sha256": "6a159d4b7d3ed005f97bfa71384fbaa7c3874f231f118ad4177342e5c9343b28",
+    "release_sha256": "6a159d4b7d3ed005f97bfa71384fbaa7c3874f231f118ad4177342e5c9343b28"
+  },
+  {
+    "path": "tools/duck_autod/native_actions.py",
+    "source": "tools/duck_autod/native_actions.py",
+    "sha256": "a5f241b17ae49948daf4af4e997759e30115d4b2d67d4120593838c7f04cbb80",
+    "release_sha256": "24828687d8114632818968a80beca59009cf06a4812de67c5da66a4ae5598871"
+  },
+  {
+    "path": "tools/duck_autod/native_telemetry.py",
+    "source": "tools/duck_autod/native_telemetry.py",
+    "sha256": "f0ec79090aaa83bb1e22b8d87b1a0623f8c87af6e56f069abf56fecefa0216df",
+    "release_sha256": "f0ec79090aaa83bb1e22b8d87b1a0623f8c87af6e56f069abf56fecefa0216df"
+  },
+  {
+    "path": "tools/duck_autod/package_complete.py",
+    "source": "tools/duck_autod/package_complete.py",
+    "sha256": "d316082120f01b8b41363f35ca684897bffd8402e617db29a464c5909a189d9c",
+    "release_sha256": "fcd6d671176b7d9da6690e955fe879f9cc3428549cfd8a31c419a3e64973d951"
+  },
+  {
+    "path": "tools/duck_autod/package_field_v24.py",
+    "source": "tools/duck_autod/package_field_v24.py",
+    "sha256": "af026dacaa4b1da2442de102b20212b3862f327c1d5304a1f5746439e7fb84d9",
+    "release_sha256": "af026dacaa4b1da2442de102b20212b3862f327c1d5304a1f5746439e7fb84d9"
+  },
+  {
+    "path": "tools/duck_autod/package_field_v25.py",
+    "source": "tools/duck_autod/package_field_v25.py",
+    "sha256": "aa9194ed31decfd43a463ab711f11cfb5736599f16792a73fd691cd2f2cd5a81",
+    "release_sha256": "4425006a3aa3083e925ed805bfe584b00851079747c2b9accd1ba1ad53569b89"
+  },
+  {
+    "path": "tools/duck_autod/package_full.py",
+    "source": "tools/duck_autod/package_full.py",
+    "sha256": "823d83e37de5f2203515d954905a0090176b07d105dc46154421bb2fde0946f4",
+    "release_sha256": "823d83e37de5f2203515d954905a0090176b07d105dc46154421bb2fde0946f4"
+  },
+  {
+    "path": "tools/duck_autod/package_modes.py",
+    "source": "tools/duck_autod/package_modes.py",
+    "sha256": "f17d8d01e224ba6b5eb4c1771cc63a60b3789465d60abe8f099ac8f78f323ae3",
+    "release_sha256": "f17d8d01e224ba6b5eb4c1771cc63a60b3789465d60abe8f099ac8f78f323ae3"
+  },
+  {
+    "path": "tools/duck_autod/package_release.py",
+    "source": "tools/duck_autod/package_release.py",
+    "sha256": "cab06988052ada34b22314b47f8e0f39a9577d36a3070cf3d8d37455b4ac933a",
+    "release_sha256": "cab06988052ada34b22314b47f8e0f39a9577d36a3070cf3d8d37455b4ac933a"
+  },
+  {
+    "path": "tools/duck_autod/package_sensor.py",
+    "source": "tools/duck_autod/package_sensor.py",
+    "sha256": "b08ee56c689d326fe9611e41566a2660149976c15c2d65774c3e095183bfc747",
+    "release_sha256": "d74881131883de005a14c0b04e15bf107ea3d7a9c8b420d97d58e6e780f44184"
+  },
+  {
+    "path": "tools/duck_autod/package_voice_cruise.py",
+    "source": "tools/duck_autod/package_voice_cruise.py",
+    "sha256": "0ed84e30a297342f1379d0bb6fbf60ceb8b5d6e9d10b75e62e1934afc99cdcaa",
+    "release_sha256": "0ed84e30a297342f1379d0bb6fbf60ceb8b5d6e9d10b75e62e1934afc99cdcaa"
+  },
+  {
+    "path": "tools/duck_autod/profile_contract.py",
+    "source": "tools/duck_autod/profile_contract.py",
+    "sha256": "359f3acbf3af32703999a84ef8c857a30333dd68ade74458a42e909d034b2407",
+    "release_sha256": "359f3acbf3af32703999a84ef8c857a30333dd68ade74458a42e909d034b2407"
+  },
+  {
+    "path": "tools/duck_autod/render_behaviour.py",
+    "source": "tools/duck_autod/render_behaviour.py",
+    "sha256": "a09a10f92edf9e71dee03f3de9475da03d0749254dc2c6ac2e958ea4a3139d58",
+    "release_sha256": "a09a10f92edf9e71dee03f3de9475da03d0749254dc2c6ac2e958ea4a3139d58"
+  },
+  {
+    "path": "tools/duck_autod/render_skills.py",
+    "source": "tools/duck_autod/render_skills.py",
+    "sha256": "a1face2a4859b97d59566c77be58587a73fc73a69213a90c39542275dcb2c19b",
+    "release_sha256": "a1face2a4859b97d59566c77be58587a73fc73a69213a90c39542275dcb2c19b"
+  },
+  {
+    "path": "tools/duck_autod/review_isaac.py",
+    "source": "tools/duck_autod/review_isaac.py",
+    "sha256": "1059e4f25c6c635c40cd017300d75f986bd2dcba29efc9f2aa33cdda646a8826",
+    "release_sha256": "1059e4f25c6c635c40cd017300d75f986bd2dcba29efc9f2aa33cdda646a8826"
+  },
+  {
+    "path": "tools/duck_autod/review_personality.py",
+    "source": "tools/duck_autod/review_personality.py",
+    "sha256": "6844a2be325491ed4a0f5ac38736d17d915ded793612f7c749352891b868a09a",
+    "release_sha256": "6844a2be325491ed4a0f5ac38736d17d915ded793612f7c749352891b868a09a"
+  },
+  {
+    "path": "tools/duck_autod/review_skills.py",
+    "source": "tools/duck_autod/review_skills.py",
+    "sha256": "4dfd7e020df136bb9422632cbc44a26ac47c33fb6b9705fedb1eb1dcee618cfa",
+    "release_sha256": "4dfd7e020df136bb9422632cbc44a26ac47c33fb6b9705fedb1eb1dcee618cfa"
+  },
+  {
+    "path": "tools/duck_autod/service.py",
+    "source": "tools/duck_autod/service.py",
+    "sha256": "c4049358fb0c7fd8269afe4babaf708d0626034d140cba920ecdf6193b95bd9d",
+    "release_sha256": "625298c36f210571d3e3bec712b82389913e272375b6f30104558ad429f42461"
+  },
+  {
+    "path": "tools/duck_autod/sim_full_service.py",
+    "source": "tools/duck_autod/sim_full_service.py",
+    "sha256": "88a5df620bc6c2bcdccd7dcd4a2dfe47546600e5ec4e82e338448882103bcd4f",
+    "release_sha256": "88a5df620bc6c2bcdccd7dcd4a2dfe47546600e5ec4e82e338448882103bcd4f"
+  },
+  {
+    "path": "tools/duck_autod/sim_tof.py",
+    "source": "tools/duck_autod/sim_tof.py",
+    "sha256": "299be8bae65b7fb10f405e7f5bb8b77b1f5e21e295abd0db9c71778d90586bba",
+    "release_sha256": "299be8bae65b7fb10f405e7f5bb8b77b1f5e21e295abd0db9c71778d90586bba"
+  },
+  {
+    "path": "tools/duck_autod/sim_wander.py",
+    "source": "tools/duck_autod/sim_wander.py",
+    "sha256": "0904c1087942d776e8446155bd2fcb4963573d9832e7b42583437b557ff3a093",
+    "release_sha256": "0904c1087942d776e8446155bd2fcb4963573d9832e7b42583437b557ff3a093"
+  },
+  {
+    "path": "tools/duck_autod/tick_rpc.py",
+    "source": "tools/duck_autod/tick_rpc.py",
+    "sha256": "57151f84129fd41e4de0d15fde40e9f6a27f2840d5eb3101de9203209710944d",
+    "release_sha256": "57151f84129fd41e4de0d15fde40e9f6a27f2840d5eb3101de9203209710944d"
+  },
+  {
+    "path": "tools/duck_autod/tof_health.py",
+    "source": "tools/duck_autod/tof_health.py",
+    "sha256": "d6c52f1932b43ddfa3951f55c5dd994fa5b4c3ab9b74235ccffd9e1716c844f3",
+    "release_sha256": "d6c52f1932b43ddfa3951f55c5dd994fa5b4c3ab9b74235ccffd9e1716c844f3"
+  },
+  {
+    "path": "tools/duck_autod/wander.py",
+    "source": "tools/duck_autod/wander.py",
+    "sha256": "f4ee71e88b3bbfc930eec57d2e6c3862bf5b77c742d2ec652362e06971b508f9",
+    "release_sha256": "f4ee71e88b3bbfc930eec57d2e6c3862bf5b77c742d2ec652362e06971b508f9"
+  },
+  {
+    "path": "tools/duck_navigation/azure_vlm.py",
+    "source": "tools/duck_navigation/azure_vlm.py",
+    "sha256": "87e2a2c78ace07c36765cd7ecdc071bf2a635cc69d63f9437d28ac3179bad9b8",
+    "release_sha256": "87e2a2c78ace07c36765cd7ecdc071bf2a635cc69d63f9437d28ac3179bad9b8"
+  },
+  {
+    "path": "tools/duck_navigation/chair_fusion.py",
+    "source": "tools/duck_navigation/chair_fusion.py",
+    "sha256": "a21bac4e76c065eb876d049539e8b14d24aec63b71f7157e19379c1fc30b6ffe",
+    "release_sha256": "a21bac4e76c065eb876d049539e8b14d24aec63b71f7157e19379c1fc30b6ffe"
+  },
+  {
+    "path": "tools/duck_navigation/chair_report.py",
+    "source": "tools/duck_navigation/chair_report.py",
+    "sha256": "30b2fbb9b37d787d471e2e9207dd1f68d4ad7d4433e72daff3f756857caf0a10",
+    "release_sha256": "30b2fbb9b37d787d471e2e9207dd1f68d4ad7d4433e72daff3f756857caf0a10"
+  },
+  {
+    "path": "tools/duck_navigation/core.py",
+    "source": "tools/duck_navigation/core.py",
+    "sha256": "197daff6a6cf5a77be120cecae6a6fb5b68994d45d8f97a34892b1a04e83b5cd",
+    "release_sha256": "197daff6a6cf5a77be120cecae6a6fb5b68994d45d8f97a34892b1a04e83b5cd"
+  },
+  {
+    "path": "tools/duck_navigation/hub_vlm.py",
+    "source": "tools/duck_navigation/hub_vlm.py",
+    "sha256": "dd671b4f1d7ef3d5bc512f9ea3e06c7f05e9dfc4f32092f057e28510c62c1de2",
+    "release_sha256": "8a35a3ca6860b6a232be0025f16ae12883689ac74cdeed426a5fd024281a79d6"
+  },
+  {
+    "path": "tools/duck_navigation/index.html",
+    "source": "tools/duck_navigation/index.html",
+    "sha256": "842e10c6b4e086193ab5046d0369100529f03ff293ba75f9d0bf3a375bfaaf43",
+    "release_sha256": "e1d4fc2bd5a56f751d13c27738329627106a022a1767a81bbf8f699960c1551b"
+  },
+  {
+    "path": "tools/duck_navigation/isaac_door.py",
+    "source": "tools/duck_navigation/isaac_door.py",
+    "sha256": "a52f3cbb4f2224baf3a532a21eab1f1fae4aabaa45c133083249abba0a6140b6",
+    "release_sha256": "a52f3cbb4f2224baf3a532a21eab1f1fae4aabaa45c133083249abba0a6140b6"
+  },
+  {
+    "path": "tools/duck_navigation/proposals.py",
+    "source": "tools/duck_navigation/proposals.py",
+    "sha256": "c3d9717ba0c4c772f3f7a4c166433d041547c050206d9e3bca12bf6290d82c66",
+    "release_sha256": "c3d9717ba0c4c772f3f7a4c166433d041547c050206d9e3bca12bf6290d82c66"
+  },
+  {
+    "path": "tools/duck_navigation/sensors.py",
+    "source": "tools/duck_navigation/sensors.py",
+    "sha256": "55ddd377aadbf79a921d5f5528ac83d3ff84043cd7800824f473761f1833f6fc",
+    "release_sha256": "55ddd377aadbf79a921d5f5528ac83d3ff84043cd7800824f473761f1833f6fc"
+  },
+  {
+    "path": "tools/duck_navigation/server.py",
+    "source": "tools/duck_navigation/server.py",
+    "sha256": "f7902c01c453975425737d5acac59f07029fd05c0b1f1772a40e7eabaea60936",
+    "release_sha256": "f7902c01c453975425737d5acac59f07029fd05c0b1f1772a40e7eabaea60936"
+  },
+  {
+    "path": "tools/duck_navigation/storage.py",
+    "source": "tools/duck_navigation/storage.py",
+    "sha256": "6b3de4568739addc384d47fc9dacba0c46c0aaf2be68e7a5ca7ffdea203de62d",
+    "release_sha256": "6b3de4568739addc384d47fc9dacba0c46c0aaf2be68e7a5ca7ffdea203de62d"
+  },
+  {
+    "path": "tools/duck_navigation/validate_scenarios.py",
+    "source": "tools/duck_navigation/validate_scenarios.py",
+    "sha256": "1df72ddba12bb28b544b9e79d4db29fecf671605aee94c7dc99e16676174e70e",
+    "release_sha256": "1df72ddba12bb28b544b9e79d4db29fecf671605aee94c7dc99e16676174e70e"
+  },
+  {
+    "path": "tools/duck_navigation/vlm.py",
+    "source": "tools/duck_navigation/vlm.py",
+    "sha256": "4b6ae211d9f9d0c67f5bf059f0190108fe4fa26438217ab7743c9ec8be63fddc",
+    "release_sha256": "4b6ae211d9f9d0c67f5bf059f0190108fe4fa26438217ab7743c9ec8be63fddc"
+  },
+  {
+    "path": "tools/duck_web_voice/NOTICE.txt",
+    "source": "tools/duck_web_voice/NOTICE.txt",
+    "sha256": "4988c07b55489f4e7bc9037657eca08931ae6e4bf7b7dcb1b218f55849be36cb",
+    "release_sha256": "4988c07b55489f4e7bc9037657eca08931ae6e4bf7b7dcb1b218f55849be36cb"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/camera-panel.html",
+    "source": "tools/duck_web_voice/assets/camera-panel.html",
+    "sha256": "8d37e4bc2eae68ab6f8c1290853adfc28871f056998357a53537100653132e6d",
+    "release_sha256": "8d37e4bc2eae68ab6f8c1290853adfc28871f056998357a53537100653132e6d"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/camera.css",
+    "source": "tools/duck_web_voice/assets/camera.css",
+    "sha256": "72c0dd96ee3b5539e7d2c8a192ed8ac4099310b8e74009d97f3979c84f933725",
+    "release_sha256": "72c0dd96ee3b5539e7d2c8a192ed8ac4099310b8e74009d97f3979c84f933725"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/camera.js",
+    "source": "tools/duck_web_voice/assets/camera.js",
+    "sha256": "40336a9acf0428307dc772942c6c6d8247b8626a0da26ff58d41149820043a1a",
+    "release_sha256": "1f8ebcb1780bf9c7c1b03929b443c1c0e99dc7b7602c6af5332baf0162c25b61"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/core.js",
+    "source": "tools/duck_web_voice/assets/core.js",
+    "sha256": "f8522486d6e7acb8088a6255b823d4211d84d34d88d8a92487d7899f58576b50",
+    "release_sha256": "f8522486d6e7acb8088a6255b823d4211d84d34d88d8a92487d7899f58576b50"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/mic-worklet.js",
+    "source": "tools/duck_web_voice/assets/mic-worklet.js",
+    "sha256": "cc36247ee481638210492ef9b157b4d95fc84bbf4e6cf91fd440cf286a49285c",
+    "release_sha256": "cc36247ee481638210492ef9b157b4d95fc84bbf4e6cf91fd440cf286a49285c"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/panel.html",
+    "source": "tools/duck_web_voice/assets/panel.html",
+    "sha256": "fe04a5d459ce27664dd0f6eede3429d3cc299ddaafc8f6c206bb787cd6ad25e4",
+    "release_sha256": "9414df8b85e836783ddd67158220e5bf1fe8612bf3c87d0ddb948245f74117b6"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/sounds/alarm.wav",
+    "source": "tools/duck_web_voice/assets/sounds/alarm.wav",
+    "sha256": "7a72bdbeae5d3586d127e198d471e0fda4d2ee05d841728930881ecf8d67f36b",
+    "release_sha256": "7a72bdbeae5d3586d127e198d471e0fda4d2ee05d841728930881ecf8d67f36b"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/sounds/chirp.wav",
+    "source": "tools/duck_web_voice/assets/sounds/chirp.wav",
+    "sha256": "b1bffd27e3129e557e632458bdfa977bb6cf4438cf93b479e2b45d1af66faf7c",
+    "release_sha256": "b1bffd27e3129e557e632458bdfa977bb6cf4438cf93b479e2b45d1af66faf7c"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/sounds/coo.wav",
+    "source": "tools/duck_web_voice/assets/sounds/coo.wav",
+    "sha256": "a73f540219e8bba8fe9f90dc729148e176e1215d537c21e6027a066a8b350896",
+    "release_sha256": "a73f540219e8bba8fe9f90dc729148e176e1215d537c21e6027a066a8b350896"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/sounds/greet.wav",
+    "source": "tools/duck_web_voice/assets/sounds/greet.wav",
+    "sha256": "e06015d1b25590fad1de3b86249d74e02c2b66054e8a2503f50d6347ab695aef",
+    "release_sha256": "e06015d1b25590fad1de3b86249d74e02c2b66054e8a2503f50d6347ab695aef"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/sounds/inquire.wav",
+    "source": "tools/duck_web_voice/assets/sounds/inquire.wav",
+    "sha256": "3f52573ceebb78a375fc35fa66270ff4ae7f4472150dbd054ac268758da8ba0c",
+    "release_sha256": "3f52573ceebb78a375fc35fa66270ff4ae7f4472150dbd054ac268758da8ba0c"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/sounds/little_bee.wav",
+    "source": "tools/duck_web_voice/assets/sounds/little_bee.wav",
+    "sha256": "d0794099533bcc8be74c7beae661d6b11ff2698a33a25fd0ba8060ee8748ff21",
+    "release_sha256": "d0794099533bcc8be74c7beae661d6b11ff2698a33a25fd0ba8060ee8748ff21"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/sounds/manifest.json",
+    "source": "tools/duck_web_voice/assets/sounds/manifest.json",
+    "sha256": "cd2984ac57ebfb916f5183b54a1069331df128e02d55d327a48bbb8d75b0d083",
+    "release_sha256": "63057bc2d05122728c2468f6d7dfb73f3443cce4da83bb596a62d97fb48993e0"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/sounds/peck.wav",
+    "source": "tools/duck_web_voice/assets/sounds/peck.wav",
+    "sha256": "f90bb261310e2478a9a30501dd0cba281e89cf94ce685ac6a89b5c248e7d0802",
+    "release_sha256": "f90bb261310e2478a9a30501dd0cba281e89cf94ce685ac6a89b5c248e7d0802"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/sounds/sing.wav",
+    "source": "tools/duck_web_voice/assets/sounds/sing.wav",
+    "sha256": "63e036a62082fa983b6efac0b026bbd0fa9356023fcbf345bdc11f9f52f8c51f",
+    "release_sha256": "63e036a62082fa983b6efac0b026bbd0fa9356023fcbf345bdc11f9f52f8c51f"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/sounds/songs.json",
+    "source": "tools/duck_web_voice/assets/sounds/songs.json",
+    "sha256": "afb40d87d9608a58a9e033e7404855db8b607d438cf922d946a7171dd32fa8af",
+    "release_sha256": "01a9b99ce8812d01bcdf9445f22b9b8d8fb5625a2fd14167d63b653f4c42ce03"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/sounds/two_tigers.wav",
+    "source": "tools/duck_web_voice/assets/sounds/two_tigers.wav",
+    "sha256": "9f9882f71bceafc57498508c05cfb366419bd42a5041e5b6229a0486b75f8387",
+    "release_sha256": "9f9882f71bceafc57498508c05cfb366419bd42a5041e5b6229a0486b75f8387"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/sounds/wheee.wav",
+    "source": "tools/duck_web_voice/assets/sounds/wheee.wav",
+    "sha256": "a324a928b5cc89bac1e01c20f09c538b25204e25e697d8f9bddbce34b2d458fd",
+    "release_sha256": "a324a928b5cc89bac1e01c20f09c538b25204e25e697d8f9bddbce34b2d458fd"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/tabs.js",
+    "source": "tools/duck_web_voice/assets/tabs.js",
+    "sha256": "04fe27a425194304425be8c016bd4f64d380971964064eb2034b2aa81c4ff540",
+    "release_sha256": "04fe27a425194304425be8c016bd4f64d380971964064eb2034b2aa81c4ff540"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/voice.css",
+    "source": "tools/duck_web_voice/assets/voice.css",
+    "sha256": "eab4f40d57575941dc5bb548def5d593b8149746c6e26c1ba438adf81e1548be",
+    "release_sha256": "eab4f40d57575941dc5bb548def5d593b8149746c6e26c1ba438adf81e1548be"
+  },
+  {
+    "path": "tools/duck_web_voice/assets/voice.js",
+    "source": "tools/duck_web_voice/assets/voice.js",
+    "sha256": "37d2452a2cbebd732190dd3247612bb397702618b559fdcc7fea6bfe705da7ab",
+    "release_sha256": "deb2b388c71fd7332e16dd672dcd92541c78bff52d236e10e161ce27d7dfd126"
+  },
+  {
+    "path": "tools/duck_web_voice/audio_stream.py",
+    "source": "tools/duck_web_voice/audio_stream.py",
+    "sha256": "e30e72efa2b776339c954ef4898035cca37f8995e745ae5e70c4257a47aebeb7",
+    "release_sha256": "e30e72efa2b776339c954ef4898035cca37f8995e745ae5e70c4257a47aebeb7"
+  },
+  {
+    "path": "tools/duck_web_voice/camera_audio.py",
+    "source": "tools/duck_web_voice/camera_audio.py",
+    "sha256": "de7c31fcc550863016b596b1f095e7b5a236ff7f3be34733f6f007ba4db4d432",
+    "release_sha256": "de7c31fcc550863016b596b1f095e7b5a236ff7f3be34733f6f007ba4db4d432"
+  },
+  {
+    "path": "tools/duck_web_voice/camera_board_actions.py",
+    "source": "tools/duck_web_voice/camera_board_actions.py",
+    "sha256": "b03a1b1a8a33d610c26c8b939cdc5f18cedcde2545096d824b0e114a82a2c5e9",
+    "release_sha256": "b03a1b1a8a33d610c26c8b939cdc5f18cedcde2545096d824b0e114a82a2c5e9"
+  },
+  {
+    "path": "tools/duck_web_voice/camera_bridge.py",
+    "source": "tools/duck_web_voice/camera_bridge.py",
+    "sha256": "e6436e0b83978becbc1ae1c989ad680ba666111f8fcd0d0b1e5ac1609c0aff10",
+    "release_sha256": "e6436e0b83978becbc1ae1c989ad680ba666111f8fcd0d0b1e5ac1609c0aff10"
+  },
+  {
+    "path": "tools/duck_web_voice/camera_cloud.py",
+    "source": "tools/duck_web_voice/camera_cloud.py",
+    "sha256": "fd5aac281019adf1dd0789a87b479d6d4cec724628ec9e1f8e853abd41d8d85a",
+    "release_sha256": "1812fd00898f46d65b7e9600b8668680a97ee81bdf1eaeb606ef1ea863982fb7"
+  },
+  {
+    "path": "tools/duck_web_voice/camera_device.py",
+    "source": "tools/duck_web_voice/camera_device.py",
+    "sha256": "24e0691ffdcd191cbf98d3850af75c4aa070570f2fbfcc73f333ce2f271ff1c1",
+    "release_sha256": "24e0691ffdcd191cbf98d3850af75c4aa070570f2fbfcc73f333ce2f271ff1c1"
+  },
+  {
+    "path": "tools/duck_web_voice/camera_dsp.py",
+    "source": "tools/duck_web_voice/camera_dsp.py",
+    "sha256": "9860418320b55557ddf45e64199e37a312710968513ed0b06c9475f8cf46767b",
+    "release_sha256": "9860418320b55557ddf45e64199e37a312710968513ed0b06c9475f8cf46767b"
+  },
+  {
+    "path": "tools/duck_web_voice/camera_joycon.py",
+    "source": "tools/duck_web_voice/camera_joycon.py",
+    "sha256": "86fbc3e4e5ae321164f952982da7edf98a453ca25d7f1ac9cacde2bbcd29f2f6",
+    "release_sha256": "86fbc3e4e5ae321164f952982da7edf98a453ca25d7f1ac9cacde2bbcd29f2f6"
+  },
+  {
+    "path": "tools/duck_web_voice/camera_reaction.py",
+    "source": "tools/duck_web_voice/camera_reaction.py",
+    "sha256": "e2e04541a7f68979d3d7a7f360d2d9d60f7ba4b3862e4ff7aa272dc1cabfc9ec",
+    "release_sha256": "e2e04541a7f68979d3d7a7f360d2d9d60f7ba4b3862e4ff7aa272dc1cabfc9ec"
+  },
+  {
+    "path": "tools/duck_web_voice/camera_routes.py",
+    "source": "tools/duck_web_voice/camera_routes.py",
+    "sha256": "a17965af48fa7f2b99d712288a2a0739e226a7c435e8ceb303692782fda0ecf5",
+    "release_sha256": "3950f83e4ef8d3fd84ab06e0bd2ef69acf168cedf6464618ab96f9e9f185e6d4"
+  },
+  {
+    "path": "tools/duck_web_voice/camera_runtime.py",
+    "source": "tools/duck_web_voice/camera_runtime.py",
+    "sha256": "fc9c6c452c25726418f966e381fda49df2b95215ad778b14e7dcf3dae2d8c997",
+    "release_sha256": "fc9c6c452c25726418f966e381fda49df2b95215ad778b14e7dcf3dae2d8c997"
+  },
+  {
+    "path": "tools/duck_web_voice/camera_sound.py",
+    "source": "tools/duck_web_voice/camera_sound.py",
+    "sha256": "61c33c40178606f518b1c06c3c90348c183b9406836cf0b13f6ac1c4eb6d331d",
+    "release_sha256": "61c33c40178606f518b1c06c3c90348c183b9406836cf0b13f6ac1c4eb6d331d"
+  },
+  {
+    "path": "tools/duck_web_voice/camera_streaming.py",
+    "source": "tools/duck_web_voice/camera_streaming.py",
+    "sha256": "56f28ca0e82c7b8acc1f553d04a6bd6ac88266942c4f72926b869074b968b7ee",
+    "release_sha256": "56f28ca0e82c7b8acc1f553d04a6bd6ac88266942c4f72926b869074b968b7ee"
+  },
+  {
+    "path": "tools/duck_web_voice/camera_transport.py",
+    "source": "tools/duck_web_voice/camera_transport.py",
+    "sha256": "bf71a51f981a811d97f751e5204afafb7e83c7e6987e695cf0cdac29674ddf63",
+    "release_sha256": "bf71a51f981a811d97f751e5204afafb7e83c7e6987e695cf0cdac29674ddf63"
+  },
+  {
+    "path": "tools/duck_web_voice/camera_wake_gate.py",
+    "source": "tools/duck_web_voice/camera_wake_gate.py",
+    "sha256": "10a54a67006591e6bb14d0d257c452de84a44231c85b616a109b77f75b079c0d",
+    "release_sha256": "10a54a67006591e6bb14d0d257c452de84a44231c85b616a109b77f75b079c0d"
+  },
+  {
+    "path": "tools/duck_web_voice/control_gate.py",
+    "source": "tools/duck_web_voice/control_gate.py",
+    "sha256": "9b209f59a3ea244c5f40f2c921d36fa5d03fa07c6ddd1aa8ce7ea13e6c8c3bf3",
+    "release_sha256": "9b209f59a3ea244c5f40f2c921d36fa5d03fa07c6ddd1aa8ce7ea13e6c8c3bf3"
+  },
+  {
+    "path": "tools/duck_web_voice/demo_server.py",
+    "source": "tools/duck_web_voice/demo_server.py",
+    "sha256": "3e75dbd6cea6d7abc9d4d8d7abe7a94e99c0e443ae064b8173fe1f99113586e6",
+    "release_sha256": "3e75dbd6cea6d7abc9d4d8d7abe7a94e99c0e443ae064b8173fe1f99113586e6"
+  },
+  {
+    "path": "tools/duck_web_voice/duck-voice-network.service",
+    "source": "tools/duck_web_voice/duck-voice-network.service",
+    "sha256": "7635bb0b76dad22b5e7dc3e4295bed0cc44255466387c607c8b82b1970eaff46",
+    "release_sha256": "7635bb0b76dad22b5e7dc3e4295bed0cc44255466387c607c8b82b1970eaff46"
+  },
+  {
+    "path": "tools/duck_web_voice/melody.py",
+    "source": "tools/duck_web_voice/melody.py",
+    "sha256": "76765b0a5162ee0acf29af1b28914c5184e4a21eaa85148eb6559627d107e163",
+    "release_sha256": "76765b0a5162ee0acf29af1b28914c5184e4a21eaa85148eb6559627d107e163"
+  },
+  {
+    "path": "tools/duck_web_voice/mobile_setup.html",
+    "source": "tools/duck_web_voice/mobile_setup.html",
+    "sha256": "08809ba0234dad1b73865b893a56ab379aa04a3c4feb6aeea92211787a757ba3",
+    "release_sha256": "08809ba0234dad1b73865b893a56ab379aa04a3c4feb6aeea92211787a757ba3"
+  },
+  {
+    "path": "tools/duck_web_voice/owner_demo.py",
+    "source": "tools/duck_web_voice/owner_demo.py",
+    "sha256": "15305d7b5291c22f5221086958385b07d21dd46eddbbcfa436f90d6e71cdf43a",
+    "release_sha256": "15305d7b5291c22f5221086958385b07d21dd46eddbbcfa436f90d6e71cdf43a"
+  },
+  {
+    "path": "tools/duck_web_voice/requirements-camera.txt",
+    "source": "tools/duck_web_voice/requirements-camera.txt",
+    "sha256": "75745d7ec69145de20ea627da825a681814a9dccd4de2414bb7ea7e1720afadb",
+    "release_sha256": "75745d7ec69145de20ea627da825a681814a9dccd4de2414bb7ea7e1720afadb"
+  },
+  {
+    "path": "tools/duck_web_voice/requirements-uno.txt",
+    "source": "tools/duck_web_voice/requirements-uno.txt",
+    "sha256": "acb3a0da4ba114c7b85da1aebb68d5a819e044f92ec2af27122da8533ed683ab",
+    "release_sha256": "acb3a0da4ba114c7b85da1aebb68d5a819e044f92ec2af27122da8533ed683ab"
+  },
+  {
+    "path": "tools/duck_web_voice/requirements.txt",
+    "source": "tools/duck_web_voice/requirements.txt",
+    "sha256": "1972ffc7f36fd15fbbdd6abe9aa99fe35ad3e739691cd05a13e73d93c81ab414",
+    "release_sha256": "1972ffc7f36fd15fbbdd6abe9aa99fe35ad3e739691cd05a13e73d93c81ab414"
+  },
+  {
+    "path": "tools/duck_web_voice/scores/little_bee.duckscore",
+    "source": "tools/duck_web_voice/scores/little_bee.duckscore",
+    "sha256": "4ded748cc84ac09f9a1d2d34c69151495f229dabbb8f11220c6346c8d472986f",
+    "release_sha256": "0c7d00ab4caa2ff6d5e93d5ec832600a0bb7e0e8ed87db5ff6f4b569d4780000"
+  },
+  {
+    "path": "tools/duck_web_voice/scores/two_tigers.duckscore",
+    "source": "tools/duck_web_voice/scores/two_tigers.duckscore",
+    "sha256": "dae1c56dca1064acd5b804d9faa7943c0998b39c80337755280bed2b3ca488d2",
+    "release_sha256": "fd9e207f175cd70e58581d36d70c3d55a712b2bac02167670c77d844d8f456cb"
+  },
+  {
+    "path": "tools/duck_web_voice/server.py",
+    "source": "tools/duck_web_voice/server.py",
+    "sha256": "c49628a0282b22d3c40e47ff3d202e5af55816219dd1143e87133b26c30572cb",
+    "release_sha256": "c49628a0282b22d3c40e47ff3d202e5af55816219dd1143e87133b26c30572cb"
+  },
+  {
+    "path": "tools/duck_web_voice/setup_server.py",
+    "source": "tools/duck_web_voice/setup_server.py",
+    "sha256": "fd96622e880db18042d1ced56e7fd94c71e06ce13b6fded20844d820004b0482",
+    "release_sha256": "fd96622e880db18042d1ced56e7fd94c71e06ce13b6fded20844d820004b0482"
+  },
+  {
+    "path": "tools/duck_web_voice/uno_remote.py",
+    "source": "tools/duck_web_voice/uno_remote.py",
+    "sha256": "f801cd256f47bdc056decaaca221d7273bdf063b4ffd56f8c1daee10659fa0b8",
+    "release_sha256": "f801cd256f47bdc056decaaca221d7273bdf063b4ffd56f8c1daee10659fa0b8"
+  },
+  {
+    "path": "tools/radxa_media/Start-Mobile-Local.ps1",
+    "source": "tools/radxa_media/Start-Mobile-Local.ps1",
+    "sha256": "9323e85ed6e8a6ff132961c884a07493abce26ad80758e3d5ed4b535d59c9cf0",
+    "release_sha256": "8b7fe4d00c7685a870f70ae9041ed591ae899aa2d96d70ec954c5d8713687962"
+  },
+  {
+    "path": "tools/radxa_media/agent-harness.html",
+    "source": "tools/radxa_media/agent-harness.html",
+    "sha256": "4fd746caf0c194d55ad5c4e118a733e90969907d0c3a32ae64edbeedff4d4dba",
+    "release_sha256": "4fd746caf0c194d55ad5c4e118a733e90969907d0c3a32ae64edbeedff4d4dba"
+  },
+  {
+    "path": "tools/radxa_media/agent-harness.js",
+    "source": "tools/radxa_media/agent-harness.js",
+    "sha256": "be4ae8478617494c0e91b5a8cce67a32767a6300d56911835bc459a4b7e12215",
+    "release_sha256": "be4ae8478617494c0e91b5a8cce67a32767a6300d56911835bc459a4b7e12215"
+  },
+  {
+    "path": "tools/radxa_media/agent_harness.py",
+    "source": "tools/radxa_media/agent_harness.py",
+    "sha256": "9329993e293c026be2007137a5627c8df26d672ea88adf0b0019b0f963c7f4d1",
+    "release_sha256": "9329993e293c026be2007137a5627c8df26d672ea88adf0b0019b0f963c7f4d1"
+  },
+  {
+    "path": "tools/radxa_media/agent_harness_http.py",
+    "source": "tools/radxa_media/agent_harness_http.py",
+    "sha256": "6b1678ac412af9e3e895b1b2bda9c6c37a49f742debe4e4c88185ec66e6a0083",
+    "release_sha256": "6b1678ac412af9e3e895b1b2bda9c6c37a49f742debe4e4c88185ec66e6a0083"
+  },
+  {
+    "path": "tools/radxa_media/app.py",
+    "source": "tools/radxa_media/app.py",
+    "sha256": "fccec1eacaf76d074d74bf9951b209608a3b0e529b8a14c25be0bbc840620fb9",
+    "release_sha256": "fccec1eacaf76d074d74bf9951b209608a3b0e529b8a14c25be0bbc840620fb9"
+  },
+  {
+    "path": "tools/radxa_media/assets/controller-bg.jpg",
+    "source": "tools/radxa_media/assets/controller-bg.jpg",
+    "sha256": "e1a1e8501efb7d86ffe105245bf902e9f6f3758a2adf0b91f9bd24a8e553c7f8",
+    "release_sha256": "e1a1e8501efb7d86ffe105245bf902e9f6f3758a2adf0b91f9bd24a8e553c7f8"
+  },
+  {
+    "path": "tools/radxa_media/assets/flamingo.html",
+    "source": "output/duck1_kniebeuge_20261211/integration/ui/assets/flamingo.html",
+    "sha256": "fe3548ef0dcce5deb38d83daf9e997071c01a34a08e5f2749eaa30be94737847",
+    "release_sha256": "97e6cca628db7f3863f6684611ede8242a5e9cc4c5682b7afdeb14e2b229514d"
+  },
+  {
+    "path": "tools/radxa_media/assets/mobile-call.js",
+    "source": "tools/radxa_media/assets/mobile-call.js",
+    "sha256": "8a2e41cc46364ce54896f16a4a28d650b2247f735324e35f7b22cb9f6d9e8805",
+    "release_sha256": "8a2e41cc46364ce54896f16a4a28d650b2247f735324e35f7b22cb9f6d9e8805"
+  },
+  {
+    "path": "tools/radxa_media/assets/mobile-laser.js",
+    "source": "tools/radxa_media/assets/mobile-laser.js",
+    "sha256": "dcaaabe49598263115c0d96f2054f47fcf0081b548aeba099a72299c23ba2ef1",
+    "release_sha256": "dcaaabe49598263115c0d96f2054f47fcf0081b548aeba099a72299c23ba2ef1"
+  },
+  {
+    "path": "tools/radxa_media/assets/mobile-stream-worklet.js",
+    "source": "tools/radxa_media/assets/mobile-stream-worklet.js",
+    "sha256": "8484651ea5a35aef1809e8485577e2cab3481ba0471af67c2097a01a6e12ab18",
+    "release_sha256": "8484651ea5a35aef1809e8485577e2cab3481ba0471af67c2097a01a6e12ab18"
+  },
+  {
+    "path": "tools/radxa_media/assets/mobile-worklet.js",
+    "source": "tools/radxa_media/assets/mobile-worklet.js",
+    "sha256": "6ef67c01e9001ef58b2de9f4b92abbe04f02ca3acc585633ba13d8c8d9b20f4e",
+    "release_sha256": "6ef67c01e9001ef58b2de9f4b92abbe04f02ca3acc585633ba13d8c8d9b20f4e"
+  },
+  {
+    "path": "tools/radxa_media/assets/mobile.css",
+    "source": "tools/radxa_media/assets/mobile.css",
+    "sha256": "99a996dac37619c5efedac4290589ec07c5744e1b493da87d662a6f5fc7a7411",
+    "release_sha256": "3b0c287bbfc75c355f7e1542654457469e81bb3f338a8cc2618845826df48aad"
+  },
+  {
+    "path": "tools/radxa_media/assets/mobile.html",
+    "source": "output/duck1_forward_handstand_20261211/shell-capture-board/new-ui/assets/mobile.html",
+    "sha256": "35073c94cf655007661152442b02376c7861bafcb2289c6fe3e5e6c1c8a617fc",
+    "release_sha256": "c3e223e3e9e970ab3124533da4b7ff1e97ef040e9633b0313199f5d44f5f9f58"
+  },
+  {
+    "path": "tools/radxa_media/assets/mobile.js",
+    "source": "output/duck1_forward_handstand_20261211/shell-capture-board/new-ui/assets/mobile.js",
+    "sha256": "aa7540716d2d96690215e72b0098eed1701b536bfb27b44a152fa801bd54b8ca",
+    "release_sha256": "8837b12aef5ea0c17a58dca6d8d8fdf8013e71e01dd1e3fb36628f3ff5dbac67"
+  },
+  {
+    "path": "tools/radxa_media/assets/pose-reach.png",
+    "source": "tools/radxa_media/assets/pose-reach.png",
+    "sha256": "d3d9217055a7e188b27ab72a015272f9fd002b6ce86947db93ef49f1cfbbb9c6",
+    "release_sha256": "d3d9217055a7e188b27ab72a015272f9fd002b6ce86947db93ef49f1cfbbb9c6"
+  },
+  {
+    "path": "tools/radxa_media/assets/pose-roll.png",
+    "source": "tools/radxa_media/assets/pose-roll.png",
+    "sha256": "2055aaba613d476caf2ddeb8c349217bb94fafcbbd567a7eafe40478ca50bcc2",
+    "release_sha256": "2055aaba613d476caf2ddeb8c349217bb94fafcbbd567a7eafe40478ca50bcc2"
+  },
+  {
+    "path": "tools/radxa_media/assets/pose-sit.png",
+    "source": "tools/radxa_media/assets/pose-sit.png",
+    "sha256": "d30667ea6bd5d882aca371bbc2e0fdba84700cbaa90cb9fdd8222076c2d5faa6",
+    "release_sha256": "d30667ea6bd5d882aca371bbc2e0fdba84700cbaa90cb9fdd8222076c2d5faa6"
+  },
+  {
+    "path": "tools/radxa_media/assets/pose-stand.png",
+    "source": "tools/radxa_media/assets/pose-stand.png",
+    "sha256": "5692f89e48ad274ff625af12fccddff76254b0bc590aa7e94b218f1163857f56",
+    "release_sha256": "5692f89e48ad274ff625af12fccddff76254b0bc590aa7e94b218f1163857f56"
+  },
+  {
+    "path": "tools/radxa_media/assets/pose-walk.png",
+    "source": "tools/radxa_media/assets/pose-walk.png",
+    "sha256": "90b15dfed3c2cf5680eb7a03e1546a2b2b94c00552e8738ac9ea48e5d14ce2ea",
+    "release_sha256": "90b15dfed3c2cf5680eb7a03e1546a2b2b94c00552e8738ac9ea48e5d14ce2ea"
+  },
+  {
+    "path": "tools/radxa_media/autod_arbiter.py",
+    "source": "tools/radxa_media/autod_arbiter.py",
+    "sha256": "82894ee63b4b05808fd3bc12648a97fbf872f22987c807b5ca91b9a98390051d",
+    "release_sha256": "82894ee63b4b05808fd3bc12648a97fbf872f22987c807b5ca91b9a98390051d"
+  },
+  {
+    "path": "tools/radxa_media/autod_button.py",
+    "source": "tools/radxa_media/autod_button.py",
+    "sha256": "e79e8cef53301d94bac3b08c97699fd59426319bfe5804b017b01bdb941ca241",
+    "release_sha256": "e79e8cef53301d94bac3b08c97699fd59426319bfe5804b017b01bdb941ca241"
+  },
+  {
+    "path": "tools/radxa_media/autod_voice.py",
+    "source": "tools/radxa_media/autod_voice.py",
+    "sha256": "7e213b874ce4255b35d1f6194d029fa2ac962661c210d80d78def97d63304095",
+    "release_sha256": "7e213b874ce4255b35d1f6194d029fa2ac962661c210d80d78def97d63304095"
+  },
+  {
+    "path": "tools/radxa_media/board_camera_stream.py",
+    "source": "tools/radxa_media/board_camera_stream.py",
+    "sha256": "d532e570d82b6b6ce8ca3dfde63d61ba776d5265232512cb254636af4719a574",
+    "release_sha256": "37454bd809812637401c6b5a7286d9806175f8610518bf6170105e678bca4d90"
+  },
+  {
+    "path": "tools/radxa_media/board_tof_counts.py",
+    "source": "tools/radxa_media/board_tof_counts.py",
+    "sha256": "af3d7adeffbc75e4bde54adb73fa5021740406ec3cdeb4c7b7cf84c92bbcf342",
+    "release_sha256": "185622584b6edadae7bb84d93a587436060980fbff36c887c8d52a7a6b3c30d1"
+  },
+  {
+    "path": "tools/radxa_media/board_voice_agent.py",
+    "source": "tools/radxa_media/board_voice_agent.py",
+    "sha256": "36a5e99c8b3bd3109c87ed6b95e8b29a16146c9d11b238d6166b5e5f2d592f1f",
+    "release_sha256": "7a8516a588411056bcb481097d51b64fdc643c773eb5c40ce92b3871e21b7c3c"
+  },
+  {
+    "path": "tools/radxa_media/board_web_access.py",
+    "source": "tools/radxa_media/board_web_access.py",
+    "sha256": "f90315487ee71ceb7ad42f324d5d685477895d3d69f25658a8b15660318ffa51",
+    "release_sha256": "f90315487ee71ceb7ad42f324d5d685477895d3d69f25658a8b15660318ffa51"
+  },
+  {
+    "path": "tools/radxa_media/board_web_tabs.py",
+    "source": "tools/radxa_media/board_web_tabs.py",
+    "sha256": "a786c8f85bc763153f2156bb8e2662942d1135fb8a48fb1a8f2549647266bec3",
+    "release_sha256": "2984303e93c4d98c46ca77b70201077d171ada8cf1d6d452729203dd7a6e9373"
+  },
+  {
+    "path": "tools/radxa_media/camera_inspection.py",
+    "source": "tools/radxa_media/camera_inspection.py",
+    "sha256": "cf57dc8121c8717164babf09c49e2c677892d30bd9673d4e90b14e0d654f59e2",
+    "release_sha256": "cf57dc8121c8717164babf09c49e2c677892d30bd9673d4e90b14e0d654f59e2"
+  },
+  {
+    "path": "tools/radxa_media/camera_prepare.sh",
+    "source": "tools/radxa_media/camera_prepare.sh",
+    "sha256": "34241eec920eb551a385cfba74bfd57953b35c6887d0c9b213596cf26e30fa52",
+    "release_sha256": "34241eec920eb551a385cfba74bfd57953b35c6887d0c9b213596cf26e30fa52"
+  },
+  {
+    "path": "tools/radxa_media/camera_stream.py",
+    "source": "tools/radxa_media/camera_stream.py",
+    "sha256": "c1eeb83039f854cb6c2de50d7a750179081c1f3305abfd68e6e99f1708f8cee0",
+    "release_sha256": "358b7f52b2b0a6f82535bc106cb15c05972ba8ce2fe5401db4fe65d22bb69ee6"
+  },
+  {
+    "path": "tools/radxa_media/capture_rgb_stream.c",
+    "source": "tools/radxa_media/capture_rgb_stream.c",
+    "sha256": "a96d57e127631290b16a6d246ae9eea8ba886cd4b46c94d158f0e5e6af7065c6",
+    "release_sha256": "f1c7f503d8b6ce8e9d14d2b3d6fb13eaa37de029ef717703200cda6f4783e7e3"
+  },
+  {
+    "path": "tools/radxa_media/duck-web-entry.service",
+    "source": "tools/radxa_media/duck-web-entry.service",
+    "sha256": "72229457f84bd9978114b1764beed8cff9e017a6e66597fd1547cf4c8719798e",
+    "release_sha256": "72229457f84bd9978114b1764beed8cff9e017a6e66597fd1547cf4c8719798e"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/__init__.py",
+    "source": "tools/radxa_media/duck1_harness/__init__.py",
+    "sha256": "b40bf58d23bff62601ac60c2f6cd95d912ccc3b4e74edd64a0a02e0d61857d1e",
+    "release_sha256": "b40bf58d23bff62601ac60c2f6cd95d912ccc3b4e74edd64a0a02e0d61857d1e"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/approach_io.py",
+    "source": "tools/radxa_media/duck1_harness/approach_io.py",
+    "sha256": "4e3d6bcda75e3e21b31411873bb2dd660ddafc424df1e332e114f6ff9ac41584",
+    "release_sha256": "170e7c3f4e8e929f51584af3be2057f3f37bfbe0870c19b89fa228d094782391"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/approach_motion.py",
+    "source": "tools/radxa_media/duck1_harness/approach_motion.py",
+    "sha256": "4cb9affc8c4c6d9f00f2452a27b07eaf7b643f92042ad7f57a5614b1099a419a",
+    "release_sha256": "f3d5c021039317278485989f2e3d033b96cc343a1b5bb369ca4bac68c7b7a219"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/approach_sensors.py",
+    "source": "tools/radxa_media/duck1_harness/approach_sensors.py",
+    "sha256": "74ea3a3547fe0b1d4000c4062d449631f316369934755e6465203416859e1e31",
+    "release_sha256": "74ea3a3547fe0b1d4000c4062d449631f316369934755e6465203416859e1e31"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/carton_reframe.py",
+    "source": "tools/radxa_media/duck1_harness/carton_reframe.py",
+    "sha256": "8b166b2d24a3e08efc2f2bfa625ac79a7d3ea697284f44b82808357b7b751af7",
+    "release_sha256": "a5341767fb90451adfeee17569a7400d6fd0929c5780dff552cb13afbaa42562"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/console.html",
+    "source": "tools/radxa_media/duck1_harness/console.html",
+    "sha256": "5c0fb614358b221124a2caacf9b53950e306284dae3c79f7b61fc4f0372f0ed5",
+    "release_sha256": "bab749f65fecfcf6b89b2c24405a2eb615f0b9c5f11da24c9fce0a96b885c444"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/devices.py",
+    "source": "tools/radxa_media/duck1_harness/devices.py",
+    "sha256": "cba945308c9b75265c9bf7a83639644ffea18145ebb2b5315ad4d0f7b5ffd312",
+    "release_sha256": "cba945308c9b75265c9bf7a83639644ffea18145ebb2b5315ad4d0f7b5ffd312"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/gateway.py",
+    "source": "tools/radxa_media/duck1_harness/gateway.py",
+    "sha256": "2eae714e5dc4e6a81126f977a675f0a2b65f28971df3ad8d13c1663830856711",
+    "release_sha256": "770e0a367cf78ce49912bd6ac116ffe26e6eedb131163ed304ba26f540ba6825"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/head_sweep.py",
+    "source": "tools/radxa_media/duck1_harness/head_sweep.py",
+    "sha256": "bb7106b40d911251d3b3bbb7bfd5aeb84de5ccc27f3c5e8123d71459e37c3372",
+    "release_sha256": "bb7106b40d911251d3b3bbb7bfd5aeb84de5ccc27f3c5e8123d71459e37c3372"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/install_board_modes.py",
+    "source": "tools/radxa_media/duck1_harness/install_board_modes.py",
+    "sha256": "fec07cb9ab691818fe876715ba6fdbff28b62463441f7b2fc8b484787ff2972e",
+    "release_sha256": "0ec28c4b95f5c4ee4ddda13f9b481107159163a9facb6eeaf2ce4ff4068c0eb5"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/isaac.py",
+    "source": "tools/radxa_media/duck1_harness/isaac.py",
+    "sha256": "88d9124aca04b23037af770a1803422ba7d7da2a94b52cd8b8ae7668bbc77a5f",
+    "release_sha256": "88d9124aca04b23037af770a1803422ba7d7da2a94b52cd8b8ae7668bbc77a5f"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/mjpeg.py",
+    "source": "tools/radxa_media/duck1_harness/mjpeg.py",
+    "sha256": "ebea38554812131cc58358e72b289c0303dcd1ff84736e3c67fc4f707801eafb",
+    "release_sha256": "ebea38554812131cc58358e72b289c0303dcd1ff84736e3c67fc4f707801eafb"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/modes.py",
+    "source": "tools/radxa_media/duck1_harness/modes.py",
+    "sha256": "09b2002fcdb22244148bc74324ae793da4f2ba390bf1744854c180b3d99fcfda",
+    "release_sha256": "09b2002fcdb22244148bc74324ae793da4f2ba390bf1744854c180b3d99fcfda"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/motion_limits.py",
+    "source": "tools/radxa_media/duck1_harness/motion_limits.py",
+    "sha256": "91d3b71b4bfbf2201235b071607fa92d342821a266152c5e890e34344fb8a413",
+    "release_sha256": "aab6e5d828d83f78583ac2ee93246cb47856d96f87d4a1c18e83f181020cc2b4"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/moving_face.py",
+    "source": "tools/radxa_media/duck1_harness/moving_face.py",
+    "sha256": "c7a309ba5e3c5f3b047692e749db7f4df8c6b78c433f6b4a6dd93322d9008221",
+    "release_sha256": "c7a309ba5e3c5f3b047692e749db7f4df8c6b78c433f6b4a6dd93322d9008221"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/object_motion.py",
+    "source": "tools/radxa_media/duck1_harness/object_motion.py",
+    "sha256": "f4922e5bf58ea5d6a414e14b97b4cf3e4b8d1afb98fd50ac87338755677c81f1",
+    "release_sha256": "f4922e5bf58ea5d6a414e14b97b4cf3e4b8d1afb98fd50ac87338755677c81f1"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/operator.py",
+    "source": "tools/radxa_media/duck1_harness/operator.py",
+    "sha256": "1612aaa7a007235858c715c5f4bb89995cecd41f049dcc050ef39cd18d8c6ca8",
+    "release_sha256": "abd7965f0fb872606b97cd998e65b3e8a3d5f6ea97c491ff2871b575f5002b07"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/plan.py",
+    "source": "tools/radxa_media/duck1_harness/plan.py",
+    "sha256": "10450b7073b74e1f77cceb562c4622000d291914122738c5e2e0137d3512da8a",
+    "release_sha256": "0f2f1555ebf703e0eacba91964c7aca62ec6993cd93ce5c1a1eaef62932f082b"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/portable.py",
+    "source": "tools/radxa_media/duck1_harness/portable.py",
+    "sha256": "6e8c0b874f4459db6359fb89df167e48fd2b7f94c205c508d55160e4e1c2f01d",
+    "release_sha256": "6e8c0b874f4459db6359fb89df167e48fd2b7f94c205c508d55160e4e1c2f01d"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/preflight.py",
+    "source": "tools/radxa_media/duck1_harness/preflight.py",
+    "sha256": "bce83025f283a949f19e9133d299df63c45fd1ebdf485f9a676d73362a9e57c2",
+    "release_sha256": "2bfa7e8c7d00aa12353964ef4460bb409b7ed68c2c213a0ef89f5f91d7bae727"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/registry.py",
+    "source": "tools/radxa_media/duck1_harness/registry.py",
+    "sha256": "058ca99e07002dff50cf72e3a7c37b77dba36d84a1417adf402e110eb5bd0954",
+    "release_sha256": "fe8d928f3464d37de4504eb9824160f46a5523b8f6b966432d8546ec9e1a7468"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/target_range.py",
+    "source": "tools/radxa_media/duck1_harness/target_range.py",
+    "sha256": "6739620d154f11c3c89e58a1c0c9f4d952d57372564ebc39e129e6e3ed320487",
+    "release_sha256": "1d7c97a29008c7436464409309516002944d3d348c2202565d86debe5a289ff7"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/upright_range.py",
+    "source": "tools/radxa_media/duck1_harness/upright_range.py",
+    "sha256": "8a23a481b449c976c5124d7e04f2e11b6f82840e69f1b61c58b6c03b9f4eb3ed",
+    "release_sha256": "8a23a481b449c976c5124d7e04f2e11b6f82840e69f1b61c58b6c03b9f4eb3ed"
+  },
+  {
+    "path": "tools/radxa_media/duck1_harness/verify_parity.py",
+    "source": "tools/radxa_media/duck1_harness/verify_parity.py",
+    "sha256": "59bb89b20c9318059227a5574a36e790e8ea981d86f9b4521bdb3adb851fba46",
+    "release_sha256": "59bb89b20c9318059227a5574a36e790e8ea981d86f9b4521bdb3adb851fba46"
+  },
+  {
+    "path": "tools/radxa_media/flamingo_record.py",
+    "source": "tools/radxa_media/flamingo_record.py",
+    "sha256": "a02f8675519938e14f99a2197fa4a24bf73802b15710e555caec0ea5f4d3b773",
+    "release_sha256": "501b3a36fb95173c0b1252bb7876bceeecb96d0be2fb6a81a9698782c120af10"
+  },
+  {
+    "path": "tools/radxa_media/flamingo_web.py",
+    "source": "tools/radxa_media/flamingo_web.py",
+    "sha256": "32077fb3a3cd7329655c380b686357cc08efe357a8d87c8b529a724dadaf4ae5",
+    "release_sha256": "cc6b63bf0c7eecc69203b1235a0266851a6854197fd4d95c2c6cd7f003a05199"
+  },
+  {
+    "path": "tools/radxa_media/forward_assist.py",
+    "source": "tools/radxa_media/forward_assist.py",
+    "sha256": "1ba1e10e631ce4405a247cad86091d054e1cccf169cf34a296759048f50ff9b7",
+    "release_sha256": "35f1176e4a6d6acb20f2020affb0829d82fa14031249279c2c01e2fc685066ba"
+  },
+  {
+    "path": "tools/radxa_media/ground_filter.py",
+    "source": "tools/radxa_media/ground_filter.py",
+    "sha256": "1421aba9490653183a24bb19554d649fc535b202b62c4b2c6ee9717cf4b5fd13",
+    "release_sha256": "508095f478818e6a4cbdef1a71651424bdee18d7dbf30018b055f94bef527f5b"
+  },
+  {
+    "path": "tools/radxa_media/ground_plane.py",
+    "source": "tools/radxa_media/ground_plane.py",
+    "sha256": "53a96e8755b83eff143f3ee059c0a9f1416a1076da003e02ce6e24abc486c25b",
+    "release_sha256": "53a96e8755b83eff143f3ee059c0a9f1416a1076da003e02ce6e24abc486c25b"
+  },
+  {
+    "path": "tools/radxa_media/ground_tracker.py",
+    "source": "tools/radxa_media/ground_tracker.py",
+    "sha256": "65f6e594a0f3dcd35adf06cb9fa039e71752579351c0838d895c83eaeedccdca",
+    "release_sha256": "c48ea314d74bf34629956705abd6e6d028c26d3142ea72d52667cb574b7242e7"
+  },
+  {
+    "path": "tools/radxa_media/harness_dev.py",
+    "source": "tools/radxa_media/harness_dev.py",
+    "sha256": "aee3d0624a9662dd5bc0fb3ccca222bf7b21cb3a6844250c166823a433449021",
+    "release_sha256": "aee3d0624a9662dd5bc0fb3ccca222bf7b21cb3a6844250c166823a433449021"
+  },
+  {
+    "path": "tools/radxa_media/http_entry.py",
+    "source": "tools/radxa_media/http_entry.py",
+    "sha256": "03e7f8d74b6e2ddac171e1ff8e35c7b83bdc92b9b8ae7d9e798cd8013a4e0ec8",
+    "release_sha256": "03e7f8d74b6e2ddac171e1ff8e35c7b83bdc92b9b8ae7d9e798cd8013a4e0ec8"
+  },
+  {
+    "path": "tools/radxa_media/laser_visibility.py",
+    "source": "tools/radxa_media/laser_visibility.py",
+    "sha256": "667ce2046c3fc0caf0e26716aaa3ef604bd6d823f9f43cbf64944765e76e1423",
+    "release_sha256": "667ce2046c3fc0caf0e26716aaa3ef604bd6d823f9f43cbf64944765e76e1423"
+  },
+  {
+    "path": "tools/radxa_media/live_monitor.py",
+    "source": "tools/radxa_media/live_monitor.py",
+    "sha256": "56317de3805c5c090aafb66f4afba21c62b9a3f4a3bedc54744a2369dd246ad0",
+    "release_sha256": "56317de3805c5c090aafb66f4afba21c62b9a3f4a3bedc54744a2369dd246ad0"
+  },
+  {
+    "path": "tools/radxa_media/local_transport.py",
+    "source": "tools/radxa_media/local_transport.py",
+    "sha256": "d93b4d7e5577ea32c8f86a584af3e97608514acf172e631b42d312c7b80649ab",
+    "release_sha256": "d93b4d7e5577ea32c8f86a584af3e97608514acf172e631b42d312c7b80649ab"
+  },
+  {
+    "path": "tools/radxa_media/mobile_laser.py",
+    "source": "tools/radxa_media/mobile_laser.py",
+    "sha256": "bf2ca10299e161da2268e605350b39319a05780e9648f10030b5e3546a344263",
+    "release_sha256": "bf2ca10299e161da2268e605350b39319a05780e9648f10030b5e3546a344263"
+  },
+  {
+    "path": "tools/radxa_media/mobile_local.py",
+    "source": "tools/radxa_media/mobile_local.py",
+    "sha256": "e67fec3d9c8994122bcdbb556ba1d4c3d33b1a34e6e43bc5d5833f132b0c8d77",
+    "release_sha256": "84ddbfcf6264d85b14d07f9f5459bc31af741192ff9587cb309c580544843654"
+  },
+  {
+    "path": "tools/radxa_media/mobile_remote.py",
+    "source": "output/duck1_forward_handstand_20261211/shell-capture-board/new-ui/mobile_remote.py",
+    "sha256": "45adb6653261ff7c0bb48f36d7f788bc62a68cb8db9e3e6346cd909e68ac154a",
+    "release_sha256": "e69f162b74fe20ebd6ac3bb13d9b6b6e27d13bf84f123b23c1230fcc1c93ce72"
+  },
+  {
+    "path": "tools/radxa_media/motion_client.py",
+    "source": "tools/radxa_media/motion_client.py",
+    "sha256": "0290589a2a685f3f8bcebe0ad6e31ca849cdce0348d422eb7e1a81f443d15fda",
+    "release_sha256": "0290589a2a685f3f8bcebe0ad6e31ca849cdce0348d422eb7e1a81f443d15fda"
+  },
+  {
+    "path": "tools/radxa_media/motion_core.py",
+    "source": "tools/radxa_media/motion_core.py",
+    "sha256": "1ab2b55fe1cfee4ad2105eb8e424c08f4e05afa168945cd95199a159cf1db1bd",
+    "release_sha256": "8750f1ce61a563f7b4149fcf71d5dadcb6e3cccf8da9b6b767c3840706d4aaca"
+  },
+  {
+    "path": "tools/radxa_media/mouth_hold.py",
+    "source": "tools/radxa_media/mouth_hold.py",
+    "sha256": "1f81c73cc9241a231add03202c5f1dd6bcd13a7cc77fa8a6984867246f4bc38f",
+    "release_sha256": "1f81c73cc9241a231add03202c5f1dd6bcd13a7cc77fa8a6984867246f4bc38f"
+  },
+  {
+    "path": "tools/radxa_media/move_spec.py",
+    "source": "tools/radxa_media/move_spec.py",
+    "sha256": "7d7778befefdd23b0af6ce598725ddf3d3106881c9edcabd13ec7d293cac338f",
+    "release_sha256": "7d7778befefdd23b0af6ce598725ddf3d3106881c9edcabd13ec7d293cac338f"
+  },
+  {
+    "path": "tools/radxa_media/native.js",
+    "source": "tools/radxa_media/native.js",
+    "sha256": "23aa3f3afae4f1af48e0c807ce71d632871a6436309be0b12653fc0e53df34b7",
+    "release_sha256": "c1b7b65be07d81c5639136b26bfef0000599b1779e98f2426a864f3c174b19b5"
+  },
+  {
+    "path": "tools/radxa_media/native_device.py",
+    "source": "tools/radxa_media/native_device.py",
+    "sha256": "602c80498f19afc7fed60060cfb93292631eedbb31426a1b1af4550fb4c201b2",
+    "release_sha256": "602c80498f19afc7fed60060cfb93292631eedbb31426a1b1af4550fb4c201b2"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/Cargo.toml",
+    "source": "tools/radxa_media/native_laser/Cargo.toml",
+    "sha256": "f2ff13d46a06192f5460706bc08428dd3181a3923df9008f72988d6352ec7f01",
+    "release_sha256": "ec70e0c27beb6a37c2953b1e433cba872d6a36058b7b2be8a6f51ce3ff90e8db"
+  },
+  {
+    "path": "tools/radxa_media/native_laser/vendor/kinematics/Cargo.toml",
+    "source": "tools/radxa_media/native_laser/vendor/kinematics/Cargo.toml",
+    "sha256": "4c5b226711b65656d4b585ce9c700a5e924d52e306eea98d2cbad276c5125d38",
+    "release_sha256": "7b868a5e663a0ca1ff0a226d13ed3f13c22d8b39c40e0b5b5ed46a71dc66e1de"
+  },
+  {
+    "path": "tools/radxa_media/navila_adapter.py",
+    "source": "tools/radxa_media/navila_adapter.py",
+    "sha256": "c3eafecddc9589902c9a6f77806bac2bcbf84f0df33319d9cf3874147efb6181",
+    "release_sha256": "c3eafecddc9589902c9a6f77806bac2bcbf84f0df33319d9cf3874147efb6181"
+  },
+  {
+    "path": "tools/radxa_media/nooa_catalog.py",
+    "source": "tools/radxa_media/nooa_catalog.py",
+    "sha256": "48ef0d6d7a4578f512fff370369556d94d05183261795f9d81ad8569089fb708",
+    "release_sha256": "48ef0d6d7a4578f512fff370369556d94d05183261795f9d81ad8569089fb708"
+  },
+  {
+    "path": "tools/radxa_media/nooa_model.py",
+    "source": "tools/radxa_media/nooa_model.py",
+    "sha256": "ef9645cf07c23f569b132950f786d06a02542630bf158423bf5f72863b5ea2f0",
+    "release_sha256": "ef9645cf07c23f569b132950f786d06a02542630bf158423bf5f72863b5ea2f0"
+  },
+  {
+    "path": "tools/radxa_media/nooa_modes.py",
+    "source": "tools/radxa_media/nooa_modes.py",
+    "sha256": "867aa3e5cbf3c29c381ba80545a9cf8bc7c9836c42cf5d486a8800aa03732232",
+    "release_sha256": "867aa3e5cbf3c29c381ba80545a9cf8bc7c9836c42cf5d486a8800aa03732232"
+  },
+  {
+    "path": "tools/radxa_media/nooa_worker.py",
+    "source": "tools/radxa_media/nooa_worker.py",
+    "sha256": "bba06f95dede0c00b0b5b2c284fa345006431600359960aa5a041086ed6a3240",
+    "release_sha256": "14ff22b7b7d0de64f505f7a952d8d6f3fa18e570edb42da080f80f7ec95254cf"
+  },
+  {
+    "path": "tools/radxa_media/obstacle.js",
+    "source": "tools/radxa_media/obstacle.js",
+    "sha256": "1187cc151fbcebb2cb2e16fe901f4a88e030ee62be5e74d0c616bf4abb311ebf",
+    "release_sha256": "ec60c8291cf08d42de6c5ad1c9532ac3012177383c79acbcfd341aef0fe19beb"
+  },
+  {
+    "path": "tools/radxa_media/obstacle_guard.py",
+    "source": "tools/radxa_media/obstacle_guard.py",
+    "sha256": "9802b5a5353e282df3944b8cca7e8d48826f580976f7224b415f86884ebf4c72",
+    "release_sha256": "9802b5a5353e282df3944b8cca7e8d48826f580976f7224b415f86884ebf4c72"
+  },
+  {
+    "path": "tools/radxa_media/obstacle_voice.py",
+    "source": "tools/radxa_media/obstacle_voice.py",
+    "sha256": "761d2f7ca7a788252eb6ad14298ff465060f859032e754bdac68dcde7e9da3d3",
+    "release_sha256": "761d2f7ca7a788252eb6ad14298ff465060f859032e754bdac68dcde7e9da3d3"
+  },
+  {
+    "path": "tools/radxa_media/ooa-harness.html",
+    "source": "tools/radxa_media/ooa-harness.html",
+    "sha256": "a1048fb4fbc989039e2cd5937d8b7341d6d109475e319ec376d7904ca21fe190",
+    "release_sha256": "d435d590a615b165f4bf9c300b605688936ed9caf6a18ba4943dd460bcad343d"
+  },
+  {
+    "path": "tools/radxa_media/ooa_audio.py",
+    "source": "tools/radxa_media/ooa_audio.py",
+    "sha256": "994939d2a2808ef1770372107e58cde876ed2acfbbeb1a25bf5342075479e7a6",
+    "release_sha256": "994939d2a2808ef1770372107e58cde876ed2acfbbeb1a25bf5342075479e7a6"
+  },
+  {
+    "path": "tools/radxa_media/ooa_bridge.py",
+    "source": "tools/radxa_media/ooa_bridge.py",
+    "sha256": "83301451f061436e6dd374752c8d455a7866e0c30e48d0f8514455ab3a2afa32",
+    "release_sha256": "83301451f061436e6dd374752c8d455a7866e0c30e48d0f8514455ab3a2afa32"
+  },
+  {
+    "path": "tools/radxa_media/ooa_capabilities.py",
+    "source": "tools/radxa_media/ooa_capabilities.py",
+    "sha256": "5e1fa99257f13bb11e6f648de1bee7efd5368db54fea55f0870d3169c115c1e5",
+    "release_sha256": "5e1fa99257f13bb11e6f648de1bee7efd5368db54fea55f0870d3169c115c1e5"
+  },
+  {
+    "path": "tools/radxa_media/ooa_controller.py",
+    "source": "tools/radxa_media/ooa_controller.py",
+    "sha256": "73561a9a3cc5c440f47b70fe0326666808bbb824081442dec83710460c735afd",
+    "release_sha256": "73561a9a3cc5c440f47b70fe0326666808bbb824081442dec83710460c735afd"
+  },
+  {
+    "path": "tools/radxa_media/ooa_dev.py",
+    "source": "tools/radxa_media/ooa_dev.py",
+    "sha256": "4ed2f1fda58d2d3d20fdfd1fa008b6f0d5c9245063e81b712b8644f47d5623a6",
+    "release_sha256": "4ed2f1fda58d2d3d20fdfd1fa008b6f0d5c9245063e81b712b8644f47d5623a6"
+  },
+  {
+    "path": "tools/radxa_media/ooa_geometry.py",
+    "source": "tools/radxa_media/ooa_geometry.py",
+    "sha256": "5b54f4407a3c3d88da90cbb8c273eef247cb13e35c463cb19dbf67e6f2e141cf",
+    "release_sha256": "5b54f4407a3c3d88da90cbb8c273eef247cb13e35c463cb19dbf67e6f2e141cf"
+  },
+  {
+    "path": "tools/radxa_media/ooa_runtime.py",
+    "source": "tools/radxa_media/ooa_runtime.py",
+    "sha256": "f92aa9a3c12e1e6f07b969906d8c50106629bee79e2ea8377c31d1b9b6258530",
+    "release_sha256": "f92aa9a3c12e1e6f07b969906d8c50106629bee79e2ea8377c31d1b9b6258530"
+  },
+  {
+    "path": "tools/radxa_media/ooa_validate.py",
+    "source": "tools/radxa_media/ooa_validate.py",
+    "sha256": "c7375fedee8ab87ab1f5f19922554afc6ec9a0f5c55c34fe78db869e5a5e4592",
+    "release_sha256": "c7375fedee8ab87ab1f5f19922554afc6ec9a0f5c55c34fe78db869e5a5e4592"
+  },
+  {
+    "path": "tools/radxa_media/phone_audio.py",
+    "source": "tools/radxa_media/phone_audio.py",
+    "sha256": "616608f2b8b51eb6140e4c3fed3fef855a7079e0db109f8a04e6151f9d0833f8",
+    "release_sha256": "616608f2b8b51eb6140e4c3fed3fef855a7079e0db109f8a04e6151f9d0833f8"
+  },
+  {
+    "path": "tools/radxa_media/phone_realtime.py",
+    "source": "tools/radxa_media/phone_realtime.py",
+    "sha256": "0bbbef5e487260ffb680623e9a056fdef10b18631fd7bc2533669cd1afa675f0",
+    "release_sha256": "0bbbef5e487260ffb680623e9a056fdef10b18631fd7bc2533669cd1afa675f0"
+  },
+  {
+    "path": "tools/radxa_media/phone_stream.py",
+    "source": "tools/radxa_media/phone_stream.py",
+    "sha256": "21ae265704d8e8703d09184f5e0742ea022b2d2379c63c34164a2f443737fbb9",
+    "release_sha256": "21ae265704d8e8703d09184f5e0742ea022b2d2379c63c34164a2f443737fbb9"
+  },
+  {
+    "path": "tools/radxa_media/phone_stream_demo.py",
+    "source": "tools/radxa_media/phone_stream_demo.py",
+    "sha256": "0b3b104d9833ed295574a9ee208226dd739a20c8dc513051e0fdd9afa252dc01",
+    "release_sha256": "0b3b104d9833ed295574a9ee208226dd739a20c8dc513051e0fdd9afa252dc01"
+  },
+  {
+    "path": "tools/radxa_media/radxa-camera-prepare.service",
+    "source": "tools/radxa_media/radxa-camera-prepare.service",
+    "sha256": "e264b4b045f9c0b40c4ea2c15e30c3e83bfd6f6223ac1ba6601d38870130e639",
+    "release_sha256": "e264b4b045f9c0b40c4ea2c15e30c3e83bfd6f6223ac1ba6601d38870130e639"
+  },
+  {
+    "path": "tools/radxa_media/radxa-conversation.service",
+    "source": "tools/radxa_media/radxa-conversation.service",
+    "sha256": "3f4a72c31ea10740316ad12187d15eef78a35701bb101dc07a58cae4885819f8",
+    "release_sha256": "9cb8cf7502b51420ff74a047a2c38fa208566edb2aa0ccbecf7ab3d4198372a7"
+  },
+  {
+    "path": "tools/radxa_media/radxa-voice-agent.service",
+    "source": "tools/radxa_media/radxa-voice-agent.service",
+    "sha256": "c2830419da74d7de501b8c08863ec695e3d68ea5d1ea652a03ecf4ad30a00987",
+    "release_sha256": "c2830419da74d7de501b8c08863ec695e3d68ea5d1ea652a03ecf4ad30a00987"
+  },
+  {
+    "path": "tools/radxa_media/radxa-web-tabs.service",
+    "source": "tools/radxa_media/radxa-web-tabs.service",
+    "sha256": "ccbfcb1caa5764e290e239d3f027022636f42aca21105618a79c1af976b863c9",
+    "release_sha256": "f5d624f59762d890d622fb3478b94b539a79ffc5fcd280b506ca48cabb32dc2e"
+  },
+  {
+    "path": "tools/radxa_media/radxa_tof_i2c.c",
+    "source": "tools/radxa_media/radxa_tof_i2c.c",
+    "sha256": "f3da7d19874498af730399dfb940f13df9352911f5c228d13dd172d75254c5b5",
+    "release_sha256": "f3da7d19874498af730399dfb940f13df9352911f5c228d13dd172d75254c5b5"
+  },
+  {
+    "path": "tools/radxa_media/remote.py",
+    "source": "tools/radxa_media/remote.py",
+    "sha256": "3109ac6ddc6ef04595555e38431f01aa0cfafcef0b99217b6c3686889ca9a655",
+    "release_sha256": "ffaa71ed613df7a1a926a1f0c720cc98743ee5e60cc1db09753ab8884a547fe7"
+  },
+  {
+    "path": "tools/radxa_media/requirements-board.txt",
+    "source": "tools/radxa_media/requirements-board.txt",
+    "sha256": "c1e23777c1fd4f5c8577e883fb3d4d9e71d2ac7ba83fdbb206b03ffbffb481da",
+    "release_sha256": "c1e23777c1fd4f5c8577e883fb3d4d9e71d2ac7ba83fdbb206b03ffbffb481da"
+  },
+  {
+    "path": "tools/radxa_media/requirements-nooa.txt",
+    "source": "tools/radxa_media/requirements-nooa.txt",
+    "sha256": "0d589ec7544ae000d68f79799d6ce0527b53ab7aca1634a7da1c1f91c3ebbfd4",
+    "release_sha256": "0d589ec7544ae000d68f79799d6ce0527b53ab7aca1634a7da1c1f91c3ebbfd4"
+  },
+  {
+    "path": "tools/radxa_media/rgbd.html",
+    "source": "tools/radxa_media/rgbd.html",
+    "sha256": "93016a7cc22fca0cac8db1c232d952b5cd967a3cbb8d283cf2588b45baf7e47b",
+    "release_sha256": "f6a1ad1b6986040fc7ae38fe04c5d9dcb5c11a284a6d3b64360da5fbed2b3cc1"
+  },
+  {
+    "path": "tools/radxa_media/rgbd_fusion.py",
+    "source": "tools/radxa_media/rgbd_fusion.py",
+    "sha256": "276a09663ca91d8ee2fea83b47857d998ec1f19c9ed1d32d11eabbcfc8db4dbf",
+    "release_sha256": "276a09663ca91d8ee2fea83b47857d998ec1f19c9ed1d32d11eabbcfc8db4dbf"
+  },
+  {
+    "path": "tools/radxa_media/rgbd_outline.py",
+    "source": "tools/radxa_media/rgbd_outline.py",
+    "sha256": "8156492682d5f34f9009b83504edee6433a8f62930b985b35c24c291b3463bb2",
+    "release_sha256": "8156492682d5f34f9009b83504edee6433a8f62930b985b35c24c291b3463bb2"
+  },
+  {
+    "path": "tools/radxa_media/robot.js",
+    "source": "tools/radxa_media/robot.js",
+    "sha256": "19c0da34d13659271478f68c3c0c822ad4bd2982c37f655d1e1d76d1cde82660",
+    "release_sha256": "4beac3d89ad397c62e5a5e94a249d67147cb74684773e1f952c071973be956a8"
+  },
+  {
+    "path": "tools/radxa_media/standalone_web_tunnel.py",
+    "source": "tools/radxa_media/standalone_web_tunnel.py",
+    "sha256": "d1008f4ad7a0ec022935980ed27378577eda1e4b607e38da0761aa03f76523ff",
+    "release_sha256": "aaf56dea1fac52bc6a3d5a24c84244ccdfea53fde8ae5d8804bfbff5a03d5033"
+  },
+  {
+    "path": "tools/radxa_media/start_tof_rviz_wsl.sh",
+    "source": "tools/radxa_media/start_tof_rviz_wsl.sh",
+    "sha256": "e3921e89d405a4647e79246effd518d9881f0f525797773c3878dda0c1b845e0",
+    "release_sha256": "e3921e89d405a4647e79246effd518d9881f0f525797773c3878dda0c1b845e0"
+  },
+  {
+    "path": "tools/radxa_media/test_local_transport.py",
+    "source": "tools/radxa_media/test_local_transport.py",
+    "sha256": "09e8de03fb44b377c17b959cb3a0797f58f9d60df155c4038d40d578b4a5051c",
+    "release_sha256": "09e8de03fb44b377c17b959cb3a0797f58f9d60df155c4038d40d578b4a5051c"
+  },
+  {
+    "path": "tools/radxa_media/test_mobile_remote.py",
+    "source": "tools/radxa_media/test_mobile_remote.py",
+    "sha256": "a3090d7780ae3664d430bf4d46ef3553d99f482bff5b8d0cc3a7e71c75f5e1b4",
+    "release_sha256": "5ea8507f6bab40c33aefdff92479cdec4fd1ac67956eb88746c9888f2d348f2b"
+  },
+  {
+    "path": "tools/radxa_media/tof.css",
+    "source": "tools/radxa_media/tof.css",
+    "sha256": "4c6abc096795d8129d6a0d2e23cd5ef59999b9acdf5257f2f6df204623814411",
+    "release_sha256": "0950e129a6265faa1bc027090cfe14fb1d7271163796a5ffc0933d65ea224781"
+  },
+  {
+    "path": "tools/radxa_media/tof.js",
+    "source": "tools/radxa_media/tof.js",
+    "sha256": "064e2843b602ffd8ab29c1c0c53bfc410ea361df2381fde021fb7b673292f5c1",
+    "release_sha256": "eded8e6905579ab615564cbdfb0fce029b395bb425df7bd7d522f5cf4bd789d6"
+  },
+  {
+    "path": "tools/radxa_media/tof3d.html",
+    "source": "tools/radxa_media/tof3d.html",
+    "sha256": "24db8e75d3d96dd9f0a60db73ccb9d092be5214b7a931a0ff7535a34d8c3124e",
+    "release_sha256": "ab2829beec3f26ea2fd66f03f67524e53c4728ca290b4af3cf2dbbac4b4afdb9"
+  },
+  {
+    "path": "tools/radxa_media/tof_count_driver/platform.c",
+    "source": "tools/radxa_media/tof_count_driver/platform.c",
+    "sha256": "b85b7e04e3a25308430d64675598319643b272f192fb76b0724109ee0b1a442c",
+    "release_sha256": "b85b7e04e3a25308430d64675598319643b272f192fb76b0724109ee0b1a442c"
+  },
+  {
+    "path": "tools/radxa_media/tof_count_driver/platform.h",
+    "source": "tools/radxa_media/tof_count_driver/platform.h",
+    "sha256": "db5b9334519ea7ce3d69791082eaf9e879d1143c108261aa8f0c06a45ff2b799",
+    "release_sha256": "db5b9334519ea7ce3d69791082eaf9e879d1143c108261aa8f0c06a45ff2b799"
+  },
+  {
+    "path": "tools/radxa_media/tof_count_driver/shim.c",
+    "source": "tools/radxa_media/tof_count_driver/shim.c",
+    "sha256": "85b48d0ad720cc578cce5dc66f0d1b068a780767ca7b84d2c53203f8d9f66ed3",
+    "release_sha256": "85b48d0ad720cc578cce5dc66f0d1b068a780767ca7b84d2c53203f8d9f66ed3"
+  },
+  {
+    "path": "tools/radxa_media/tof_count_driver/vl53l5cx_api.c",
+    "source": "tools/radxa_media/tof_count_driver/vl53l5cx_api.c",
+    "sha256": "b25e88ab76836bfe46745401811aa92250a31d7f4d0802b197391eb4770a4dee",
+    "release_sha256": "b25e88ab76836bfe46745401811aa92250a31d7f4d0802b197391eb4770a4dee"
+  },
+  {
+    "path": "tools/radxa_media/tof_count_driver/vl53l5cx_api.h",
+    "source": "tools/radxa_media/tof_count_driver/vl53l5cx_api.h",
+    "sha256": "49438c5f892d690b34229290b64990dd7aa96b1b51fe588be06eef6c46a486b3",
+    "release_sha256": "49438c5f892d690b34229290b64990dd7aa96b1b51fe588be06eef6c46a486b3"
+  },
+  {
+    "path": "tools/radxa_media/tof_count_driver/vl53l5cx_buffers.h",
+    "source": "tools/radxa_media/tof_count_driver/vl53l5cx_buffers.h",
+    "sha256": "c4e2b6738dfc9bb313020ce550cfbe7a60137e8ebc73f6957700d54e08864853",
+    "release_sha256": "c4e2b6738dfc9bb313020ce550cfbe7a60137e8ebc73f6957700d54e08864853"
+  },
+  {
+    "path": "tools/radxa_media/tof_geometry.py",
+    "source": "tools/radxa_media/tof_geometry.py",
+    "sha256": "77a3b7ac4aebd131850f7ecf0143d987cf0fb931be3230c47b6a3e0e62d59f05",
+    "release_sha256": "77a3b7ac4aebd131850f7ecf0143d987cf0fb931be3230c47b6a3e0e62d59f05"
+  },
+  {
+    "path": "tools/radxa_media/tof_kinematics.py",
+    "source": "tools/radxa_media/tof_kinematics.py",
+    "sha256": "99ddf1575670738ffbfaa9396db7872cdccd71b59f69568edf0071e1d49cab77",
+    "release_sha256": "99ddf1575670738ffbfaa9396db7872cdccd71b59f69568edf0071e1d49cab77"
+  },
+  {
+    "path": "tools/radxa_media/tof_mask.py",
+    "source": "tools/radxa_media/tof_mask.py",
+    "sha256": "2b3fe0281d3a84d2cc538eba529a93b3ebe82a4aa38391d52371eabf6aa52200",
+    "release_sha256": "2b3fe0281d3a84d2cc538eba529a93b3ebe82a4aa38391d52371eabf6aa52200"
+  },
+  {
+    "path": "tools/radxa_media/tof_mesh_analysis.py",
+    "source": "tools/radxa_media/tof_mesh_analysis.py",
+    "sha256": "ad667947004ce807dea5c0d2e3fe42aed45c5994df4e40ba39707e2c9b472a4e",
+    "release_sha256": "ad667947004ce807dea5c0d2e3fe42aed45c5994df4e40ba39707e2c9b472a4e"
+  },
+  {
+    "path": "tools/radxa_media/tof_recovery.py",
+    "source": "tools/radxa_media/tof_recovery.py",
+    "sha256": "c7780a33ca1a39e560b548deba90ab18ad1e840c9cf5fe0a11b4ad40d616e7c6",
+    "release_sha256": "c7780a33ca1a39e560b548deba90ab18ad1e840c9cf5fe0a11b4ad40d616e7c6"
+  },
+  {
+    "path": "tools/radxa_media/tof_ros_bridge.py",
+    "source": "tools/radxa_media/tof_ros_bridge.py",
+    "sha256": "a35443ae6e587e8b8731ff8e4b2a826def845dfb63f25014e26c361641e58822",
+    "release_sha256": "29c114b72087337f237c2f0eb2b88dc6b85715b8f18f7c1ab340dcbc8fae7451"
+  },
+  {
+    "path": "tools/radxa_media/tof_view.py",
+    "source": "tools/radxa_media/tof_view.py",
+    "sha256": "261006b7a02ede8e2b96b20b3f51c2c5f3f4d48c5b3e26aadb9d468fa03731b4",
+    "release_sha256": "c011f6d64ab2ed6918e44d306de4d01bca060aecd7a65b7dbae2c1f0b5614478"
+  },
+  {
+    "path": "tools/radxa_media/visual_games.py",
+    "source": "tools/radxa_media/visual_games.py",
+    "sha256": "6f29aaf06b04fc9e7c5b42aad47d7b69080a8e64c1af479320193026ceaad4b0",
+    "release_sha256": "6f29aaf06b04fc9e7c5b42aad47d7b69080a8e64c1af479320193026ceaad4b0"
+  },
+  {
+    "path": "tools/radxa_media/voice-hub.env.example",
+    "source": "tools/radxa_media/voice-hub.env.example",
+    "sha256": "a041de314efc0c314d6d27df9a0c4882840b1a8340f8221534c95ddfcbb56b0a",
+    "release_sha256": "a041de314efc0c314d6d27df9a0c4882840b1a8340f8221534c95ddfcbb56b0a"
+  },
+  {
+    "path": "tools/radxa_media/voice-model.js",
+    "source": "tools/radxa_media/voice-model.js",
+    "sha256": "f844490c659f2a9588c5cb27600728d2f9f343361440dec10c8586e0bedd0d58",
+    "release_sha256": "f844490c659f2a9588c5cb27600728d2f9f343361440dec10c8586e0bedd0d58"
+  },
+  {
+    "path": "tools/radxa_media/voice_backup.py",
+    "source": "tools/radxa_media/voice_backup.py",
+    "sha256": "414294086fb5af7ed1614285dfaacbc486ec3fbae3558e62c8aa57cefe67f580",
+    "release_sha256": "414294086fb5af7ed1614285dfaacbc486ec3fbae3558e62c8aa57cefe67f580"
+  },
+  {
+    "path": "tools/radxa_media/voice_hub.py",
+    "source": "tools/radxa_media/voice_hub.py",
+    "sha256": "b4aa46baa6bbed79b6d15a2e815d741538d395e5cf4639dd60b2e43bde3c3c46",
+    "release_sha256": "d2b57aa963397d5af11efb23e820a19182f6971216c49d39254ab1f8a330be9d"
+  },
+  {
+    "path": "tools/radxa_media/voice_models.py",
+    "source": "tools/radxa_media/voice_models.py",
+    "sha256": "2bac32f439f9291aca40c6918858ae3b777b59f0138aac47801aacd4f90f9e40",
+    "release_sha256": "2bac32f439f9291aca40c6918858ae3b777b59f0138aac47801aacd4f90f9e40"
+  }
+]

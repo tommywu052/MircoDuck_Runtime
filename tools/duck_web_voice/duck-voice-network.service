@@ -1,0 +1,8 @@
+[Unit]
+Description=Update Duck voice URL and certificate for the current Wi-Fi address
+After=NetworkManager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/lib/duck-web-voice/sync_network.py
+TimeoutStartSec=90

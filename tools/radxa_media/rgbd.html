@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>小鴨 RGB＋深度融合</title>
+<style>
+body{margin:0;background:#101923;color:#e4edf5;font:16px system-ui}main{max-width:1380px;margin:auto;padding:24px}a{color:#8cceff}
+button,select{font:inherit;padding:9px 14px;margin:4px;border:1px solid #52728b;border-radius:6px;background:#20384c;color:white}button:disabled{opacity:.5}
+p{line-height:1.65}.muted{color:#afbfcc}.notice{padding:12px 16px;border-left:4px solid #edb95c;background:#302c23}
+.views{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}.views section{min-width:0}canvas{display:block;width:100%;background:#152332;border:1px solid #405267;border-radius:10px;touch-action:none}
+#rgb{width:auto;max-width:100%;height:auto;max-height:640px}#cloud{height:400px}#status,#distance{font-variant-numeric:tabular-nums}#distance{padding:12px;background:#1b3142;border-radius:8px}
+label{display:inline-flex;gap:6px;align-items:center;margin:7px}input[type=number]{width:86px;padding:6px;background:#142535;border:1px solid #52728b;color:white;font:inherit}
+details{border:1px solid #405267;padding:14px;border-radius:8px;margin:20px 0}summary{cursor:pointer}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:8px;border-bottom:1px solid #334655}
+@media(max-width:900px){.views{grid-template-columns:1fr}main{padding:15px}}
+</style><main><a href="/">← 控制頁</a> · <a href="/tof/3d">ToF 深度點雲</a>
+<h1>RGB＋稀疏深度融合</h1>
+<p>在影像中查看實物，以可靠 ToF 測距點標出距離；右側點雲取用 RGB 畫面對應位置的顏色。</p>
+<p class="notice">目前是 CAD 基線＋估算鏡頭內參的對齊預覽，尚未實機校正。最多 64 個深度樣本；沒有量到的像素保持未知。標記位置與區域距離暫供比對，不能視為已確認的物體距離。</p>
+<button id="start">開始融合檢視</button><button id="stop">停止取像</button>
+<label>影像 <select id="image-mode"><option value="overlay">RGB＋距離標記</option><option value="rgb">原始 RGB</option></select></label>
+<label><input id="outline-enabled" type="checkbox" checked> 粗略外輪廓</label><label><input id="show-groups" type="checkbox"> 深度群黃框</label>
+<p id="status" role="status">尚未啟動相機</p>
+<p id="near-field" role="status"></p>
+<p id="outline-state" role="status"></p>
+<details open><summary>避障離地高度診斷</summary>
+<p id="ground-diagnostic">讀取板端避障狀態中…</p>
+<p class="muted">以下為板端最新控制幀，與 RGB 配對幀可能不同。格子編號沿用原始 8×8；高度由 CAD、實測關節與 IMU 計算，尚需核對光學安裝方向。極近回波仍保留，不因落在地板照片上自動排除。</p>
+<table><thead><tr><th>原始格子</th><th>測距 mm</th><th>離地 mm</th><th>預期地板測距 mm</th><th>判讀</th></tr></thead><tbody id="ground-diagnostic-rows"></tbody></table>
+</details>
+<div class="views"><section><h2>影像與距離</h2><canvas id="rgb" width="640" height="360" aria-label="RGB 深度疊圖與框選測距"></canvas>
+<p class="muted">綠線是 RGB 估計的粗略外輪廓；可先框住目標，再按「以框選找輪廓」。標記距離為 mm；黃框 G 仍是深度分群，不是物體邊緣。</p>
+<button id="outline-select">以框選找輪廓</button><button id="outline-auto">自動選擇近物</button>
+<p id="distance">請框選一個區域。</p><table><thead><tr><th>距離群</th><th>樣本數</th><th>最近</th><th>中位數</th></tr></thead><tbody id="groups"></tbody></table></section>
+<section><h2>彩色 3D 點雲</h2><canvas id="cloud" aria-label="RGB 取色的三維點雲"></canvas>
+<button id="front">正面</button><button id="side">側面</button><button id="orbit">斜視</button><button id="save">匯出彩色 PLY</button>
+<p class="muted">拖曳旋轉、滾輪縮放。單位：公尺；相機座標 X 向右、Y 向下、Z 向前。只使用本次配對的可靠深度點，不累積成不存在的表面。</p></section></div>
+<details><summary>對齊參數與校正資料</summary>
+<p>CAD：ToF 在相機左側 22.5 mm、下方 2 mm，名目光軸平行。以下方向以相機向外看為準；手動調整仍屬估算。</p>
+<form id="calibration">
+<label>原始相機水平視野 ° <input id="hfov_deg" type="number" min="30" max="140" step=".1"></label>
+<label>近場分開顯示界線 mm <input id="near_field_mm" type="number" min="0" max="200" step="1"></label>
+<label>影像順時針旋轉 <select id="image_rotate_cw"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+<label>ToF 左負／右正 mm <input id="dx_mm" type="number" min="-200" max="200" step=".1"></label>
+<label>上負／下正 mm <input id="dy_mm" type="number" min="-200" max="200" step=".1"></label>
+<label>後負／前正 mm <input id="dz_mm" type="number" min="-200" max="200" step=".1"></label><br>
+<label>Yaw ° <input id="yaw_deg" type="number" min="-180" max="180" step=".1"></label>
+<label>Pitch ° <input id="pitch_deg" type="number" min="-180" max="180" step=".1"></label>
+<label>Roll ° <input id="roll_deg" type="number" min="-180" max="180" step=".1"></label>
+<label><input id="flip_x" type="checkbox"> 翻轉 ToF 左右</label><label><input id="flip_y" type="checkbox"> 翻轉 ToF 上下</label><br>
+<button type="submit">套用並保存</button><button type="button" id="cad">恢復 CAD 預設</button>
+</form>
+<label>載入校正 JSON（640×360）<input id="import" type="file" accept=".json,application/json"></label>
+<p id="config-state" role="status">未載入實拍鏡頭校正；預設水平視野 70° 為估算。</p>
+<p class="muted">小於近場界線的回波仍會顯示警示，但不配到 RGB 物體上；可能是機身遮擋或真正近物，不能忽略碰撞風險。設為 0 可包含所有正距離，原始 ToF 頁面仍保留完整資料。</p>
+<p class="muted">JSON 可提供 camera_matrix（3×3）及 distortion（4／5／8／12／14 個係數）；載入後仍需以已知距離與左右位置驗證。時間配對採 PC 收到資料的時間，允許差值 ≤250 ms，未做硬體曝光同步。</p></details>
+<p class="muted">相機只在融合檢視開啟時取像。停止、離開或切到其他分頁會釋放本頁需求；若另一個 RGB-D／RViz 視窗仍在訂閱，相機會繼續供應該視窗。</p>
+</main><script>
+const $=id=>document.getElementById(id),rgb=$('rgb'),rc=rgb.getContext('2d'),canvas=$('cloud'),ctx=canvas.getContext('2d');
+const keys=['hfov_deg','dx_mm','dy_mm','dz_mm','yaw_deg','pitch_deg','roll_deg','near_field_mm'];
+let enabled=false,timer=null,packet={points:[]},picture=null,roi=null,roiStart=null,drag=null,yaw=.6,pitch=-.35,scale=300,configLoaded=false,lastConfig={};
+function message(t){$('status').textContent=t;}
+async function control(action,data){const r=await fetch('/native/rgbd/'+action,{method:'POST',headers:{'X-Duck-Camera':'1',...(data?{'Content-Type':'application/json'}:{})},body:data?JSON.stringify(data):undefined});if(!r.ok)throw Error(await r.text());return r.json();}
+function form(config){lastConfig=config;for(const key of keys)$(key).value=config[key];$('image_rotate_cw').value=config.image_rotate_cw;$('flip_x').checked=config.flip_x;$('flip_y').checked=config.flip_y;$('outline-enabled').checked=config.outline_enabled;$('show-groups').checked=config.show_groups;$('config-state').textContent=config.camera_matrix?'已載入鏡頭參數；外參與投影仍待實機確認。':'鏡頭視野為估算，尚未載入實拍內參。';}
+function drawRGB(){rc.clearRect(0,0,rgb.width,rgb.height);if(picture)rc.drawImage(picture,0,0,rgb.width,rgb.height);if(roi){rc.strokeStyle='#fff';rc.lineWidth=2;rc.setLineDash([6,4]);rc.strokeRect(roi[0],roi[1],roi[2]-roi[0],roi[3]-roi[1]);rc.setLineDash([]);}distance();}
+function distance(){if(!roi){$('distance').textContent='請框選一個區域。';return;}if(!packet.fresh){$('distance').textContent='目前沒有時間配對的可靠深度。';return;}let p=packet.points.filter(p=>p.u>=roi[0]&&p.u<=roi[2]&&p.v>=roi[1]&&p.v<=roi[3]);if(!p.length){$('distance').textContent='此區域沒有可靠深度樣本；不能推論沒有障礙物。';return;}let d=p.map(p=>p.tof_mm).sort((a,b)=>a-b),n=d.length,median=n%2?d[(n-1)/2]:(d[n/2-1]+d[n/2])/2;$('distance').textContent=`投影落入框內 ${n} 點 · ToF 最近 ${d[0]} mm · 中位數 ${Math.round(median)} mm（對齊尚未校正）`;}
+function project(p){let x=p.x,y=-p.y,z=p.z-.6,a=x*Math.cos(yaw)+z*Math.sin(yaw),b=-x*Math.sin(yaw)+z*Math.cos(yaw);return [canvas.clientWidth/2+a*scale,canvas.clientHeight/2-(y*Math.cos(pitch)-b*Math.sin(pitch))*scale,b];}
+function draw3D(){const ratio=devicePixelRatio||1;canvas.width=canvas.clientWidth*ratio;canvas.height=canvas.clientHeight*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);
+function line(a,b,color,label){a=project(a);b=project(b);ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();if(label){ctx.fillStyle=color;ctx.fillText(label,b[0]+3,b[1]);}}
+for(let v=-1;v<=1.001;v+=.2){line({x:v,y:0,z:0},{x:v,y:0,z:2},'#263c4d');line({x:-1,y:0,z:v+1},{x:1,y:0,z:v+1},'#263c4d');}
+line({x:0,y:0,z:0},{x:.2,y:0,z:0},'#ff7979','X');line({x:0,y:0,z:0},{x:0,y:.2,z:0},'#7de5a0','Y');line({x:0,y:0,z:0},{x:0,y:0,z:.2},'#85baff','Z');
+if(packet.fresh)for(const p of [...packet.points].sort((a,b)=>project(b)[2]-project(a)[2])){let q=project(p);ctx.fillStyle=`rgb(${p.r},${p.g},${p.b})`;ctx.beginPath();ctx.arc(q[0],q[1],6,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#b8cad7';ctx.stroke();}}
+function render(value){packet=value;if(value.config&&!configLoaded){form(value.config);configLoaded=true;}message(value.error||`${value.message} · RGB #${value.seq??'—'} · ToF #${value.tof_seq??'—'} · 配對差 ${value.skew_ms??'—'} ms · 投影可靠點 ${value.points?.length??0}/64 · ${value.age_s??'—'} 秒前`);
+$('near-field').textContent=value.near_field?.count?`近場回波 ${value.near_field.count} 格 · 最近 ${value.near_field.nearest_mm} mm；已與 RGB 物體距離分開，請確認是否為機身或近物。`:'';
+const o=value.outline;$('outline-state').textContent=o?.available?`RGB 粗略外輪廓（${o.mode==='selected'?'框選範圍':'自動前景，可能包含地面或手部'}） · 輪廓內 ToF ${o.samples} 點`+(o.median_mm!==null?` · 約 ${Math.round(o.median_mm)} mm`:' · 此輪廓內沒有可靠距離'):(o?.reason||'');
+if(value.width&&value.height&&(rgb.width!==value.width||rgb.height!==value.height)){rgb.width=value.width;rgb.height=value.height;roi=null;}
+if(value.rgb_jpeg_b64){const seq=value.seq,im=new Image();im.onload=()=>{if(packet.seq===seq){picture=im;drawRGB();}};im.src='data:image/jpeg;base64,'+($('image-mode').value==='overlay'?value.overlay_jpeg_b64:value.rgb_jpeg_b64);}else{picture=null;drawRGB();}
+$('groups').replaceChildren();for(const group of value.fresh?value.regions||[]:[]){let tr=document.createElement('tr');for(const text of [`G${group.id}`,group.count,`${group.nearest_mm} mm`,`${Math.round(group.median_mm)} mm`]){let td=document.createElement('td');td.textContent=text;tr.append(td);}$('groups').append(tr);}draw3D();}
+async function tick(){if(!enabled)return;try{const value=await control('poll');render(value);if(!value.running)enabled=false;}catch(e){packet={points:[]};picture=null;drawRGB();draw3D();message(e.message);enabled=false;}if(enabled)timer=setTimeout(tick,200);}
+$('start').onclick=async()=>{if(enabled)return;try{render(await control('start'));enabled=true;tick();}catch(e){message(e.message);}};
+function halt(){enabled=false;clearTimeout(timer);packet={points:[]};picture=null;drawRGB();draw3D();$('near-field').textContent='';$('outline-state').textContent='';message('融合取像已停止');fetch('/native/rgbd/stop',{method:'POST',keepalive:true,headers:{'X-Duck-Camera':'1'}}).catch(()=>{});}
+$('stop').onclick=halt;document.addEventListener('visibilitychange',()=>{if(document.hidden)halt();});window.addEventListener('pagehide',halt);
+$('image-mode').onchange=()=>render(packet);
+async function outlineOptions(){try{const value=await control('config',{...lastConfig,outline_enabled:$('outline-enabled').checked,show_groups:$('show-groups').checked});form(value.config);render(value);}catch(e){message(e.message);}}
+$('outline-enabled').onchange=outlineOptions;$('show-groups').onchange=outlineOptions;
+$('outline-select').onclick=async()=>{if(!roi||roi[2]-roi[0]<5||roi[3]-roi[1]<5){message('請先在 RGB 影像上拖曳框住目標。');return;}try{await control('outline',{roi:[roi[0]/rgb.width,roi[1]/rgb.height,roi[2]/rgb.width,roi[3]/rgb.height]});message('已設定輪廓搜尋範圍，等待下一幀。');}catch(e){message(e.message);}};
+$('outline-auto').onclick=async()=>{try{await control('outline',{roi:null});message('已切回自動近物輪廓。');}catch(e){message(e.message);}};
+function coords(e){let b=rgb.getBoundingClientRect();return [Math.max(0,Math.min(rgb.width-1,(e.clientX-b.left)*rgb.width/b.width)),Math.max(0,Math.min(rgb.height-1,(e.clientY-b.top)*rgb.height/b.height))];}
+rgb.onpointerdown=e=>{roiStart=coords(e);roi=[...roiStart,...roiStart];rgb.setPointerCapture(e.pointerId);};rgb.onpointermove=e=>{if(!roiStart)return;let q=coords(e);roi=[Math.min(q[0],roiStart[0]),Math.min(q[1],roiStart[1]),Math.max(q[0],roiStart[0]),Math.max(q[1],roiStart[1])];drawRGB();};rgb.onpointerup=()=>roiStart=null;rgb.onpointercancel=()=>roiStart=null;
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);};canvas.onpointerup=()=>drag=null;canvas.onpointercancel=()=>drag=null;canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.008;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];draw3D();};canvas.onwheel=e=>{e.preventDefault();scale=Math.max(50,Math.min(2000,scale*Math.exp(-e.deltaY*.001)));draw3D();};
+$('front').onclick=()=>{yaw=0;pitch=0;draw3D();};$('side').onclick=()=>{yaw=Math.PI/2;pitch=0;draw3D();};$('orbit').onclick=()=>{yaw=.6;pitch=-.35;draw3D();};window.addEventListener('resize',draw3D);
+$('calibration').onsubmit=async e=>{e.preventDefault();let config={};for(const key of keys)config[key]=Number($(key).value);config.image_rotate_cw=Number($('image_rotate_cw').value);config.flip_x=$('flip_x').checked;config.flip_y=$('flip_y').checked;config.outline_enabled=$('outline-enabled').checked;config.show_groups=$('show-groups').checked;try{const value=await control('config',config);form(value.config);render(value);message('已保存估算對齊參數；仍需實機校正。');}catch(error){message(error.message);}};
+$('cad').onclick=async()=>{try{const value=await control('config',{});form(value.config);render(value);}catch(e){message(e.message);}};
+$('import').onchange=async()=>{try{let file=$('import').files[0];if(!file||file.size>65536)throw Error('請選擇小於 64 KB 的校正 JSON');let value=await control('config',JSON.parse(await file.text()));form(value.config);render(value);}catch(e){message(e.message);}};
+$('save').onclick=()=>{if(!packet.fresh||!packet.points.length){message('目前沒有可匯出的彩色點');return;}let data=`ply\nformat ascii 1.0\ncomment camera_optical_frame metres approximate_alignment\nelement vertex ${packet.points.length}\nproperty float x\nproperty float y\nproperty float z\nproperty uchar red\nproperty uchar green\nproperty uchar blue\nend_header\n`+packet.points.map(p=>`${p.x} ${p.y} ${p.z} ${p.r} ${p.g} ${p.b}`).join('\n');let url=URL.createObjectURL(new Blob([data],{type:'text/plain'})),a=document.createElement('a');a.href=url;a.download=`rgbd-${packet.seq}.ply`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+fetch('/native/rgbd/status').then(r=>r.json()).then(s=>{form(s.config);configLoaded=true;}).catch(()=>{});draw3D();
+async function groundDiagnostic(){
+ if(document.hidden)return;
+ try{
+  const r=await fetch('/native/obstacle',{cache:'no-store'});if(!r.ok)throw Error(await r.text());const s=await r.json(),g=s.ground||{};
+  $('ground-diagnostic').textContent=`控制幀 #${s.seq??'—'} · ${s.fresh?'即時':'資料過期'} · ${g.message||'地面排除關閉'} · ToF 離地 ${g.sensor_height_mm?.toFixed(1)??'—'} mm · 姿態年齡 ${g.pose_age_s??'—'} s · ${s.level==='blocked'?'阻擋前進':s.level==='unknown'?'判讀未知':'未觸發停步'}`;
+  const rows=$('ground-diagnostic-rows');rows.replaceChildren();
+  const blocked=new Map((s.blocking_cells||[]).map(c=>[c.index,c]));
+  for(const i of [...new Set([...(g.excluded_cells||[]),...blocked.keys()])].sort((a,b)=>a-b)){
+   const c=blocked.get(i),tr=document.createElement('tr');
+   for(const text of [`R${Math.floor(i/8)+1} C${i%8+1}`,c?.distance_mm??'—',g.height_above_ground_mm?.[i]??'—',g.expected_floor_range_mm?.[i]??'—',c?(c.confirmed?'連續確認近回波':'待確認回波'):'地面排除']){
+    const td=document.createElement('td');td.textContent=text;tr.appendChild(td);
+   }
+   rows.appendChild(tr);
+  }
+ }catch(e){$('ground-diagnostic').textContent='避障診斷無法讀取：'+e.message;}
+}
+groundDiagnostic();setInterval(groundDiagnostic,1500);
+</script></html>

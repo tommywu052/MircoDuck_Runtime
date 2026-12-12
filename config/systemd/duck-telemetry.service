@@ -1,0 +1,15 @@
+[Unit]
+Description=MicroDuck read-only state recorder for action evidence
+After=robotd.service
+[Service]
+Type=simple
+User=radxa
+Group=robot
+WorkingDirectory=/opt/microduck-runtime
+EnvironmentFile=-/etc/microduck-runtime.env
+ExecStart=/opt/microduck-runtime/.venv/bin/python scripts/record_telemetry.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+[Install]
+WantedBy=multi-user.target
