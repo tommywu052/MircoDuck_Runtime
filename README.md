@@ -4,8 +4,7 @@ OpenMicroDuck 的控制器 UI、Rust robot controller、動作 policies 與影�
 GitHub repo 名稱沿用 `MircoDuck_Runtime`；專案名稱為 MicroDuck Runtime。
 
 此版本整理自 2026-12-12 本機保存的 Duck 1 P15 controller 原始碼，以及 2026-12-11
-shell-capture / Flamingo 掌上 UI。這是可檢查、可建置的原始碼快照，並非完整 SD 卡映像。
-本次無法連線 Duck，因此沒有將離線測試標示成新的實機驗證。
+shell-capture / Flamingo 掌上 UI。
 
 ## 功能與範圍
 
@@ -19,8 +18,6 @@ shell-capture / Flamingo 掌上 UI。這是可檢查、可建置的原始碼快�
 | 鏡頭、手機麥克風、Duck 同步播放、張嘴長音、叫聲 | Python media / voice adapters；需 ALSA、相機及語音服務設定 |
 | 追紅點、額外導航／自主模式 | 保留 adapter 原始碼；依賴額外感測器與部署服務，見功能文件 |
 
-「後段回中倒立＋五秒有條件續平衡（單次）」與「後段回中倒立（單次）」已從 UI 移除。
-底層 API 與策略保留，方便研究與重現；更多功能中的原版三拍倒立也保留。
 
 ## 快速開始
 
