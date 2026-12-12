@@ -18,6 +18,8 @@ fields added by local extensions. Those fixtures were brought up to date; the mo
 Missing original webd static assets were restored from the preserved controller base. The first
 Flamingo candidate did not match the native controller's digest; it was replaced with the archived,
 exact R8.3 actor before release. Dated Python experiment tests requiring private fixtures are excluded.
+The first clean CI run also identified an undeclared Pillow import used by the workbench gateway;
+Pillow is now declared in the base requirements rather than relying on the developer machine's packages.
 
 Current public UI keeps headstand_capture and removes headstand_sustain / headstand_crown buttons.
 The underlying IPC capabilities and models remain. Offline preview HTTP serves assets and returns 503

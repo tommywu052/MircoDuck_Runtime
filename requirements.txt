@@ -2,3 +2,4 @@
 aiohttp>=3.12.13,<4
 numpy>=1.26.4,<2
 paramiko>=3.5,<5
+Pillow>=11,<13
